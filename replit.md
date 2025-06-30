@@ -1,0 +1,132 @@
+# 3 Peat Limited - AI Consultancy Website
+
+## Overview
+
+This is a modern, full-stack web application for 3 Peat Limited, an AI consultancy specializing in making Small and Medium Enterprises (SMEs) "AI-Ready". The application is built with React/TypeScript on the frontend, Express.js on the backend, and uses PostgreSQL with Drizzle ORM for data management.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React 18 with TypeScript
+- **Routing**: Wouter for client-side routing
+- **Styling**: Tailwind CSS with shadcn/ui component library
+- **State Management**: TanStack Query for server state management
+- **Forms**: React Hook Form with Zod validation
+- **Build Tool**: Vite for development and production builds
+
+### Backend Architecture
+- **Framework**: Express.js with TypeScript
+- **Database**: PostgreSQL with Drizzle ORM
+- **Validation**: Zod schemas for type-safe data validation
+- **Session Management**: Built-in session handling
+- **API Design**: RESTful endpoints with proper error handling
+
+### UI Design System
+- **Design Language**: Professional, trustworthy, and action-oriented
+- **Color Palette**: 
+  - Primary: Deep professional blue (#0A2342)
+  - Secondary: Clean light grey (#F4F6F8)
+  - Accent: Vibrant green (#2CA58D) for CTAs
+  - Text: Dark readable grey (#333333)
+- **Typography**: Poppins for headings, Open Sans for body text
+- **Component Library**: shadcn/ui with Radix UI primitives
+
+## Key Components
+
+### Pages Structure
+- **Home**: Hero section with value propositions and testimonials
+- **Approach**: Detailed methodology explanation with visual steps
+- **Services**: Comprehensive service offerings and packages
+- **About**: Team information, company values, and statistics
+- **Resources**: Blog/articles with newsletter subscription
+- **Contact**: Contact form with service selection
+- **Privacy**: Privacy policy and data handling information
+
+### Shared Components
+- **Header**: Sticky navigation with responsive mobile menu
+- **Footer**: Contact information, links, and social media
+- **Forms**: Contact form and newsletter subscription with validation
+
+### Database Schema
+- **users**: User authentication (future expansion)
+- **contact_inquiries**: Contact form submissions with service tracking
+- **newsletter_subscriptions**: Email subscription management
+
+## Data Flow
+
+### Contact Form Flow
+1. User fills out contact form with personal details and service selection
+2. Frontend validates data using Zod schema
+3. Data sent to `/api/contact` endpoint
+4. Backend validates and stores in PostgreSQL
+5. Success/error response sent back to frontend
+6. User feedback displayed via toast notifications
+
+### Newsletter Subscription Flow
+1. User enters email address
+2. Frontend validation ensures proper email format
+3. Data sent to `/api/newsletter` endpoint
+4. Backend checks for duplicates and stores subscription
+5. Confirmation message displayed to user
+
+## External Dependencies
+
+### Core Dependencies
+- **@neondatabase/serverless**: PostgreSQL serverless driver
+- **drizzle-orm**: Type-safe ORM for database operations
+- **@tanstack/react-query**: Server state management
+- **@hookform/resolvers**: Form validation integration
+- **wouter**: Lightweight React routing
+- **zod**: Runtime type validation
+
+### UI Dependencies
+- **@radix-ui/***: Accessible UI primitives
+- **tailwindcss**: Utility-first CSS framework
+- **lucide-react**: Icon library
+- **class-variance-authority**: Utility for component variants
+
+### Development Dependencies
+- **vite**: Build tool and development server
+- **typescript**: Type checking and development
+- **tsx**: TypeScript execution for development
+
+## Deployment Strategy
+
+### Build Process
+1. **Frontend Build**: Vite compiles React app to static assets
+2. **Backend Build**: esbuild bundles Express server for production
+3. **Database**: Drizzle migrations applied via `db:push` command
+
+### Environment Configuration
+- **Development**: `npm run dev` - runs with tsx and Vite dev server
+- **Production**: `npm run build && npm start` - builds and runs compiled assets
+- **Database**: Requires `DATABASE_URL` environment variable
+
+### File Structure
+```
+├── client/          # React frontend
+│   ├── src/
+│   │   ├── components/  # Reusable UI components
+│   │   ├── pages/       # Route components
+│   │   ├── hooks/       # Custom React hooks
+│   │   └── lib/         # Utilities and configurations
+├── server/          # Express backend
+│   ├── routes.ts    # API route definitions
+│   ├── storage.ts   # Database operations
+│   └── vite.ts      # Development server setup
+├── shared/          # Shared TypeScript types and schemas
+└── migrations/      # Database migration files
+```
+
+## Changelog
+
+```
+Changelog:
+- June 30, 2025. Initial setup
+```
+
+## User Preferences
+
+```
+Preferred communication style: Simple, everyday language.
+```
