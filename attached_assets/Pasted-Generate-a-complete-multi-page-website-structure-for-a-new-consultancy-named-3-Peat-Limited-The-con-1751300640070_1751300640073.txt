@@ -1,0 +1,72 @@
+Generate a complete multi-page website structure for a new consultancy named 3 Peat Limited. The consultancy specializes in making Small and Medium-sized Enterprises (SMEs) 'AI-Ready'.
+
+The website's primary goal is to build trust with SME owners and decision-makers who are curious about AI but often feel intimidated by the cost, complexity, and lack of in-house expertise. Therefore, the entire design and structure must be professional, authoritative, and clear, while the tone should be accessible and empowering.   
+
+1. Create the File Structure:
+Generate the following HTML files, each linked to a single, global CSS file named style.css:
+
+index.html (Homepage)
+
+approach.html (Our Approach)
+
+services.html (Services)
+
+about.html (About Us)
+
+resources.html (Resources/Blog)
+
+contact.html (Contact Us)
+
+privacy.html (Privacy Policy)
+
+2. Define the Global CSS (style.css):
+Create a style.css file that establishes the core brand identity.
+
+Persona & Tone: The design must feel Professional, Trustworthy, and Action-Oriented. It should demystify AI, not complicate it.
+
+Color Palette:
+
+Primary Color (for headings, footers, structural elements): A deep, professional blue (#0A2342).
+
+Secondary/Background Color: A clean, light grey (#F4F6F8).
+
+Accent/CTA Color (for all buttons and links): A vibrant, optimistic green (#2CA58D).
+
+Text Color: A dark, readable grey (#333333).
+
+Typography:
+
+Headings (h1, h2, h3): Use the 'Poppins' font.
+
+Body Text (p, li): Use the 'Open Sans' font.
+
+Imagery Philosophy: The design should accommodate imagery that is human-centric. The visual focus must be on people, collaboration, and strategy—not abstract AI graphics like glowing brains or robots. This is crucial to address SME concerns about AI replacing the human touch.   
+
+Layout: Ensure the entire design is fully responsive for desktop, tablet, and mobile devices using media queries.
+
+3. Create Reusable Global Components:
+Within each HTML file, include the following two components:
+
+A. Sticky Header:
+
+Create a <header> element that is fixed to the top of the page.
+
+On the left, include the text logo: 3 Peat Limited.
+
+On the right, create a navigation menu (<nav>) with these links: Home, Our Approach, Services, About Us, Resources.
+
+To the far right of the navigation, add a primary Call-to-Action button styled with the accent green background. The button text should be 'Contact Us' and it should link to contact.html.
+
+B. Three-Column Footer:
+
+Create a <footer> element with the primary deep blue background and white text.
+
+Column 1 (About & Contact): Include the company name, a one-sentence mission statement ('Empowering SMEs with practical, results-driven AI solutions.'), and placeholder contact details.
+
+Column 2 (Quick Links): Include a list of links mirroring the main navigation.
+
+Column 3 (Connect & Legal): Include placeholder icons for social media (LinkedIn) and a link to privacy.html.
+
+Below the columns, add a centered copyright notice: © 2025 3 Peat Limited. All Rights Reserved.
+
+Execute this prompt to generate the complete, styled, and structured website foundation.
