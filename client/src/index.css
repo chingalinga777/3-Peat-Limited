@@ -13,22 +13,22 @@
   --card-foreground: hsl(0, 0%, 20%);
   --border: hsl(214.3, 31.8%, 91.4%);
   --input: hsl(214.3, 31.8%, 91.4%);
-  --primary: hsl(207, 90%, 14%);
+  --primary: hsl(207, 86%, 13%);
   --primary-foreground: hsl(0, 0%, 98%);
-  --secondary: hsl(213, 27%, 96%);
+  --secondary: hsl(210, 20%, 96%);
   --secondary-foreground: hsl(0, 0%, 20%);
-  --accent: hsl(164, 35%, 46%);
+  --accent: hsl(164, 49%, 42%);
   --accent-foreground: hsl(0, 0%, 98%);
   --destructive: hsl(0, 84.2%, 60.2%);
   --destructive-foreground: hsl(60, 9.1%, 97.8%);
-  --ring: hsl(207, 90%, 14%);
+  --ring: hsl(207, 86%, 13%);
   --radius: 0.5rem;
   
-  /* Custom brand colors */
-  --brand-primary: hsl(207, 90%, 14%);
-  --brand-secondary: hsl(213, 27%, 96%);
-  --brand-accent: hsl(164, 35%, 46%);
-  --brand-text: hsl(0, 0%, 20%);
+  /* Exact brand colors as specified */
+  --brand-primary: hsl(207, 86%, 13%); /* #0A2342 */
+  --brand-secondary: hsl(210, 20%, 96%); /* #F4F6F8 */
+  --brand-accent: hsl(164, 49%, 42%); /* #2CA58D */
+  --brand-text: hsl(0, 0%, 20%); /* #333333 */
 }
 
 .dark {
@@ -42,20 +42,20 @@
   --card-foreground: hsl(0, 0%, 98%);
   --border: hsl(240, 3.7%, 15.9%);
   --input: hsl(240, 3.7%, 15.9%);
-  --primary: hsl(207, 90%, 54%);
+  --primary: hsl(207, 86%, 54%);
   --primary-foreground: hsl(211, 100%, 99%);
   --secondary: hsl(240, 3.7%, 15.9%);
   --secondary-foreground: hsl(0, 0%, 98%);
-  --accent: hsl(164, 35%, 46%);
+  --accent: hsl(164, 49%, 42%);
   --accent-foreground: hsl(0, 0%, 98%);
   --destructive: hsl(0, 62.8%, 30.6%);
   --destructive-foreground: hsl(0, 0%, 98%);
   --ring: hsl(240, 4.9%, 83.9%);
   
-  /* Custom brand colors for dark mode */
-  --brand-primary: hsl(207, 90%, 54%);
+  /* Exact brand colors for dark mode */
+  --brand-primary: hsl(207, 86%, 54%);
   --brand-secondary: hsl(240, 3.7%, 15.9%);
-  --brand-accent: hsl(164, 35%, 46%);
+  --brand-accent: hsl(164, 49%, 42%); /* #2CA58D */
   --brand-text: hsl(0, 0%, 98%);
 }
 
@@ -70,13 +70,13 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Montserrat', sans-serif;
   }
 }
 
 @layer components {
   .gradient-bg {
-    background: linear-gradient(135deg, hsl(207, 90%, 14%) 0%, hsl(207, 60%, 24%) 100%);
+    background: linear-gradient(135deg, #0A2342 0%, hsl(207, 86%, 24%) 100%);
   }
 
   .hero-overlay {
@@ -84,19 +84,19 @@
   }
 
   .brand-primary {
-    color: hsl(207, 90%, 14%);
+    color: #0A2342;
   }
 
   .brand-secondary {
-    background-color: hsl(213, 27%, 96%);
+    background-color: #F4F6F8;
   }
 
   .brand-accent {
-    background-color: hsl(164, 35%, 46%);
+    background-color: #2CA58D;
     color: white;
   }
 
   .brand-text {
-    color: hsl(0, 0%, 20%);
+    color: #333333;
   }
 }

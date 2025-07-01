@@ -24,7 +24,7 @@ const Header = () => {
           {/* Logo */}
           <div className="flex items-center">
             <Link href="/">
-              <h1 className="font-bold text-xl text-[hsl(207,90%,14%)] cursor-pointer hover:opacity-80 transition-opacity">
+              <h1 className="font-bold text-xl text-[#0A2342] cursor-pointer hover:opacity-80 transition-opacity">
                 3 Peat Limited
               </h1>
             </Link>
@@ -36,15 +36,15 @@ const Header = () => {
               <Link key={item.path} href={item.path}>
                 <span className={`font-medium transition-colors duration-200 cursor-pointer ${
                   isActive(item.path) 
-                    ? "text-[hsl(164,35%,46%)] font-semibold" 
-                    : "text-[hsl(0,0%,20%)] hover:text-[hsl(164,35%,46%)]"
+                    ? "text-[#2CA58D] font-semibold" 
+                    : "text-[#333333] hover:text-[#2CA58D]"
                 }`}>
                   {item.name}
                 </span>
               </Link>
             ))}
             <Link href="/contact">
-              <Button className="bg-[hsl(164,35%,46%)] text-white hover:bg-[hsl(164,35%,36%)] transition-colors duration-200">
+              <Button className="bg-[#2CA58D] text-white hover:bg-[#249677] transition-colors duration-200">
                 Contact Us
               </Button>
             </Link>
@@ -56,9 +56,9 @@ const Header = () => {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             {mobileMenuOpen ? (
-              <X className="h-6 w-6 text-[hsl(0,0%,20%)]" />
+              <X className="h-6 w-6 text-[#333333]" />
             ) : (
-              <Menu className="h-6 w-6 text-[hsl(0,0%,20%)]" />
+              <Menu className="h-6 w-6 text-[#333333]" />
             )}
           </button>
         </div>
