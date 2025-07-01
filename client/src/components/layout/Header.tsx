@@ -73,8 +73,8 @@ const Header = () => {
                 <span 
                   className={`block px-3 py-2 font-medium cursor-pointer ${
                     isActive(item.path) 
-                      ? "text-[hsl(164,35%,46%)]" 
-                      : "text-[hsl(0,0%,20%)] hover:text-[hsl(164,35%,46%)]"
+                      ? "text-[#2CA58D]" 
+                      : "text-[#333333] hover:text-[#2CA58D]"
                   }`}
                   onClick={() => setMobileMenuOpen(false)}
                 >
@@ -84,7 +84,7 @@ const Header = () => {
             ))}
             <Link href="/contact">
               <Button 
-                className="w-full mt-2 bg-[hsl(164,35%,46%)] text-white hover:bg-[hsl(164,35%,36%)]"
+                className="w-full mt-2 bg-[#2CA58D] text-white hover:bg-[#249677]"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Contact Us
