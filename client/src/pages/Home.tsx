@@ -162,11 +162,11 @@ const Home = () => {
                   ))}
                 </div>
               </div>
-              <p className="text-[hsl(0,0%,20%)] italic mb-4">
+              <p className="text-[#333333] italic mb-4">
                 "3 Peat Limited transformed our understanding of AI. What seemed impossible is now driving 30% efficiency gains in our operations."
               </p>
               <div>
-                <p className="font-semibold text-[hsl(207,90%,14%)]">Sarah Mitchell</p>
+                <p className="font-semibold text-[#0A2342]">Sarah Mitchell</p>
                 <p className="text-sm text-gray-600">CEO, Mitchell Manufacturing</p>
               </div>
             </div>
@@ -179,11 +179,11 @@ const Home = () => {
                   ))}
                 </div>
               </div>
-              <p className="text-[hsl(0,0%,20%)] italic mb-4">
+              <p className="text-[#333333] italic mb-4">
                 "The team's practical approach made AI adoption seamless. Our customer service quality improved dramatically."
               </p>
               <div>
-                <p className="font-semibold text-[hsl(207,90%,14%)]">James Rodriguez</p>
+                <p className="font-semibold text-[#0A2342]">James Rodriguez</p>
                 <p className="text-sm text-gray-600">Operations Director, TechServe Solutions</p>
               </div>
             </div>
@@ -196,11 +196,11 @@ const Home = () => {
                   ))}
                 </div>
               </div>
-              <p className="text-[hsl(0,0%,20%)] italic mb-4">
+              <p className="text-[#333333] italic mb-4">
                 "Finally, an AI consultancy that understands SME challenges. Their roadmap was realistic and achievable."
               </p>
               <div>
-                <p className="font-semibold text-[hsl(207,90%,14%)]">Emma Thompson</p>
+                <p className="font-semibold text-[#0A2342]">Emma Thompson</p>
                 <p className="text-sm text-gray-600">Founder, Thompson Logistics</p>
               </div>
             </div>
@@ -219,7 +219,7 @@ const Home = () => {
             Let's discuss how we can make your business AI-ready.
           </p>
           <Link href="/contact">
-            <Button className="bg-[hsl(164,35%,46%)] text-white px-8 py-4 text-lg hover:bg-[hsl(164,35%,36%)]">
+            <Button className="bg-[#2CA58D] text-white px-8 py-4 text-lg hover:bg-[#249677]">
               Start Your AI Journey Today
             </Button>
           </Link>

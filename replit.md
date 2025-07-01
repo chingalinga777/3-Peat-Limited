@@ -24,11 +24,12 @@ This is a modern, full-stack web application for 3 Peat Limited, an AI consultan
 ### UI Design System
 - **Design Language**: Professional, trustworthy, and action-oriented
 - **Color Palette**: 
-  - Primary: Deep professional blue (#0A2342)
-  - Secondary: Clean light grey (#F4F6F8)
-  - Accent: Vibrant green (#2CA58D) for CTAs
-  - Text: Dark readable grey (#333333)
-- **Typography**: Poppins for headings, Open Sans for body text
+  - Primary: Deep professional blue (#0A2342) - for headings, footers, and key structural elements
+  - Secondary: Clean light grey (#F4F6F8) - for section backgrounds to create visual separation
+  - Accent: Vibrant green (#2CA58D) - for all buttons and interactive links to draw the eye and encourage action
+  - Text: Dark readable grey (#333333) - for body copy for maximum readability
+- **Typography**: Montserrat for headings (modern, sans-serif conveying stability), Open Sans for body text (clean, readable)
+- **Imagery**: Human-centric authentic photography focusing on diverse teams, collaboration, avoiding generic AI imagery
 - **Component Library**: shadcn/ui with Radix UI primitives
 
 ## Key Components
