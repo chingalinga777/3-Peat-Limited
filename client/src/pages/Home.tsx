@@ -37,13 +37,13 @@ const Home = () => {
       </section>
 
       {/* Value Proposition Section */}
-      <section className="py-20 bg-[#F4F6F8]">
+      <section className="py-20 bg-gradient-to-br from-purple-900 to-purple-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="font-bold text-3xl md:text-4xl text-[#0A2342] mb-4">
+            <h2 className="font-bold text-3xl md:text-4xl text-white mb-4">
               Why Choose 3 Peat Limited?
             </h2>
-            <p className="text-lg text-[#333333] max-w-3xl mx-auto">
+            <p className="text-lg text-gray-200 max-w-3xl mx-auto">
               We understand that AI can feel overwhelming. That's why we've built our consultancy around making AI accessible, practical, and profitable for SMEs.
             </p>
           </div>
@@ -83,14 +83,14 @@ const Home = () => {
       </section>
 
       {/* Services Overview */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-gradient-to-br from-purple-900 to-purple-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="font-bold text-3xl md:text-4xl text-[#0A2342] mb-6">
+              <h2 className="font-bold text-3xl md:text-4xl text-white mb-6">
                 Comprehensive AI Readiness Services
               </h2>
-              <p className="text-lg text-[#333333] mb-8">
+              <p className="text-lg text-gray-200 mb-8">
                 From initial assessment to full implementation, we guide your journey to becoming AI-ready with services tailored specifically for SMEs.
               </p>
               
@@ -98,24 +98,24 @@ const Home = () => {
                 <div className="flex items-start space-x-3">
                   <CheckCircle className="text-[#2CA58D] h-6 w-6 mt-1" />
                   <div>
-                    <h4 className="font-semibold text-[#0A2342]">AI Readiness Assessment</h4>
-                    <p className="text-[#333333]">Comprehensive evaluation of your current capabilities and AI potential.</p>
+                    <h4 className="font-semibold text-white">AI Readiness Assessment</h4>
+                    <p className="text-gray-200">Comprehensive evaluation of your current capabilities and AI potential.</p>
                   </div>
                 </div>
                 
                 <div className="flex items-start space-x-3">
                   <CheckCircle className="text-[#2CA58D] h-6 w-6 mt-1" />
                   <div>
-                    <h4 className="font-semibold text-[#0A2342]">Strategic Implementation</h4>
-                    <p className="text-[#333333]">Step-by-step roadmap for integrating AI into your business processes.</p>
+                    <h4 className="font-semibold text-white">Strategic Implementation</h4>
+                    <p className="text-gray-200">Step-by-step roadmap for integrating AI into your business processes.</p>
                   </div>
                 </div>
                 
                 <div className="flex items-start space-x-3">
                   <CheckCircle className="text-[#2CA58D] h-6 w-6 mt-1" />
                   <div>
-                    <h4 className="font-semibold text-[#0A2342]">Team Training & Support</h4>
-                    <p className="text-[#333333]">Ongoing education and support to ensure your team maximizes AI benefits.</p>
+                    <h4 className="font-semibold text-white">Team Training & Support</h4>
+                    <p className="text-gray-200">Ongoing education and support to ensure your team maximizes AI benefits.</p>
                   </div>
                 </div>
               </div>
@@ -139,13 +139,13 @@ const Home = () => {
       </section>
 
       {/* Testimonials */}
-      <section className="py-20 bg-[#F4F6F8]">
+      <section className="py-20 bg-gradient-to-br from-purple-900 to-purple-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="font-bold text-3xl md:text-4xl text-[#0A2342] mb-4">
+            <h2 className="font-bold text-3xl md:text-4xl text-white mb-4">
               What Our Clients Say
             </h2>
-            <p className="text-lg text-[#333333]">
+            <p className="text-lg text-gray-200">
               Hear from SME leaders who've successfully implemented AI with our guidance.
             </p>
           </div>
