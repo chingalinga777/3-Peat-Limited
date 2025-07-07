@@ -25,7 +25,7 @@ const Home = () => {
       {/* Hero Section */}
       <section className="relative min-h-[60vh] sm:min-h-[70vh] md:min-h-screen flex items-center bg-gradient-to-br from-purple-900 to-purple-800">
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl pt-8 sm:pt-0">
+          <div className="max-w-4xl pt-8 sm:pt-0 mx-auto text-center">
             <h1 className="font-bold text-4xl sm:text-5xl md:text-7xl text-white leading-tight mb-6">
               <em>We are</em>{" "}
               <span className={`text-cyan-400 transition-all duration-300 ease-in-out ${isAnimating ? 'opacity-0 transform scale-95' : 'opacity-100 transform scale-100'}`}>
