@@ -32,14 +32,6 @@ const Home = () => {
                 {phrases[currentPhrase]}
               </span>
             </h1>
-            
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link href="/approach">
-                <Button variant="outline" className="border-2 border-white text-white px-8 py-4 text-lg hover:bg-white hover:text-[#0A2342]">
-                  Learn Our Approach
-                </Button>
-              </Link>
-            </div>
           </div>
         </div>
       </section>
