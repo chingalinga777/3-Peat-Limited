@@ -5,12 +5,17 @@ import { useState, useEffect } from "react";
 
 const Home = () => {
   const [currentPhrase, setCurrentPhrase] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
   const phrases = ["AI Automation", "Workflow Automation", "AI Auditing"];
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentPhrase((prev) => (prev + 1) % phrases.length);
-    }, 2000);
+      setIsAnimating(true);
+      setTimeout(() => {
+        setCurrentPhrase((prev) => (prev + 1) % phrases.length);
+        setIsAnimating(false);
+      }, 200);
+    }, 2500);
 
     return () => clearInterval(interval);
   }, []);
@@ -23,17 +28,8 @@ const Home = () => {
           <div className="max-w-4xl">
             <h1 className="font-bold text-5xl md:text-7xl text-white leading-tight mb-6">
               We are{" "}
-              <span className="inline-block relative h-20 overflow-hidden align-top">
-                <span 
-                  className="text-cyan-400 absolute top-0 left-0 rotating-text"
-                  style={{
-                    transform: `translateY(${currentPhrase * -100}%)`,
-                  }}
-                >
-                  <span className="block h-20 flex items-center">{phrases[0]}</span>
-                  <span className="block h-20 flex items-center">{phrases[1]}</span>
-                  <span className="block h-20 flex items-center">{phrases[2]}</span>
-                </span>
+              <span className={`text-cyan-400 transition-all duration-300 ease-in-out ${isAnimating ? 'opacity-0 transform scale-95' : 'opacity-100 transform scale-100'}`}>
+                {phrases[currentPhrase]}
               </span>
             </h1>
             <p className="text-xl text-gray-200 mb-8 leading-relaxed">
