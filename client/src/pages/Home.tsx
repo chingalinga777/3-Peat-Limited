@@ -1,23 +1,40 @@
 import { Link } from "wouter";
 import { Handshake, ServerCog, TrendingUp, CheckCircle, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useState, useEffect } from "react";
 
 const Home = () => {
+  const [currentPhrase, setCurrentPhrase] = useState(0);
+  const phrases = ["AI Automation", "Workflow Automation", "AI Auditing"];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentPhrase((prev) => (prev + 1) % phrases.length);
+    }, 2000);
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center">
-        <div className="absolute inset-0 hero-overlay">
-          <img 
-            src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&h=1080" 
-            alt="Professional business team in strategic meeting" 
-            className="w-full h-full object-cover"
-          />
-        </div>
+      <section className="relative min-h-screen flex items-center bg-gradient-to-br from-purple-900 to-purple-800">
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <h1 className="font-bold text-4xl md:text-6xl text-white leading-tight mb-6">
-              Make Your SME <span className="text-[#2CA58D]">AI-Ready</span>
+          <div className="max-w-4xl">
+            <h1 className="font-bold text-5xl md:text-7xl text-white leading-tight mb-6">
+              We are{" "}
+              <span className="inline-block relative h-20 overflow-hidden align-top">
+                <span 
+                  className="text-cyan-400 absolute top-0 left-0 rotating-text"
+                  style={{
+                    transform: `translateY(${currentPhrase * -100}%)`,
+                  }}
+                >
+                  <span className="block h-20 flex items-center">{phrases[0]}</span>
+                  <span className="block h-20 flex items-center">{phrases[1]}</span>
+                  <span className="block h-20 flex items-center">{phrases[2]}</span>
+                </span>
+              </span>
             </h1>
             <p className="text-xl text-gray-200 mb-8 leading-relaxed">
               Empowering Small and Medium Enterprises with practical, results-driven AI solutions. 
