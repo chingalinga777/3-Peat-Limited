@@ -32,10 +32,7 @@ const Home = () => {
                 {phrases[currentPhrase]}
               </span>
             </h1>
-            <p className="text-xl text-gray-200 mb-8 leading-relaxed">
-              Empowering Small and Medium Enterprises with practical, results-driven AI solutions. 
-              We demystify AI technology and make it accessible for your business growth.
-            </p>
+            
             <div className="flex flex-col sm:flex-row gap-4">
               <Link href="/contact">
                 <Button className="bg-[#2CA58D] text-white px-8 py-4 text-lg hover:bg-[#249677]">
