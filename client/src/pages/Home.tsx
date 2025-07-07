@@ -34,11 +34,6 @@ const Home = () => {
             </h1>
             
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link href="/contact">
-                <Button className="bg-[#2CA58D] text-white px-8 py-4 text-lg hover:bg-[#249677]">
-                  Get Started Today
-                </Button>
-              </Link>
               <Link href="/approach">
                 <Button variant="outline" className="border-2 border-white text-white px-8 py-4 text-lg hover:bg-white hover:text-[#0A2342]">
                   Learn Our Approach
