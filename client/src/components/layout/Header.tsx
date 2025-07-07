@@ -18,13 +18,13 @@ const Header = () => {
   const isActive = (path: string) => location === path;
 
   return (
-    <header className="fixed top-0 left-0 right-0 bg-white shadow-lg z-50 border-b border-gray-100">
+    <header className="fixed top-0 left-0 right-0 bg-gradient-to-br from-purple-900 to-purple-800 shadow-lg z-50 border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <div className="flex items-center">
             <Link href="/">
-              <h1 className="font-bold text-xl text-[#0A2342] cursor-pointer hover:opacity-80 transition-opacity">
+              <h1 className="font-bold text-xl text-white cursor-pointer hover:opacity-80 transition-opacity">
                 3 Peat Limited
               </h1>
             </Link>
@@ -37,7 +37,7 @@ const Header = () => {
                 <span className={`font-medium transition-colors duration-200 cursor-pointer ${
                   isActive(item.path) 
                     ? "text-[#2CA58D] font-semibold" 
-                    : "text-[#333333] hover:text-[#2CA58D]"
+                    : "text-white hover:text-[#2CA58D]"
                 }`}>
                   {item.name}
                 </span>
@@ -56,9 +56,9 @@ const Header = () => {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             {mobileMenuOpen ? (
-              <X className="h-6 w-6 text-[#333333]" />
+              <X className="h-6 w-6 text-white" />
             ) : (
-              <Menu className="h-6 w-6 text-[#333333]" />
+              <Menu className="h-6 w-6 text-white" />
             )}
           </button>
         </div>
@@ -66,7 +66,7 @@ const Header = () => {
 
       {/* Mobile Navigation */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-t border-gray-100">
+        <div className="md:hidden bg-gradient-to-br from-purple-900 to-purple-800 border-t border-purple-700">
           <div className="px-4 py-2 space-y-1">
             {navItems.map((item) => (
               <Link key={item.path} href={item.path}>
@@ -74,7 +74,7 @@ const Header = () => {
                   className={`block px-3 py-2 font-medium cursor-pointer ${
                     isActive(item.path) 
                       ? "text-[#2CA58D]" 
-                      : "text-[#333333] hover:text-[#2CA58D]"
+                      : "text-white hover:text-[#2CA58D]"
                   }`}
                   onClick={() => setMobileMenuOpen(false)}
                 >
