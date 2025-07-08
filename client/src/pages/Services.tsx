@@ -5,9 +5,6 @@ import { useState } from "react";
 import React from "react";
 
 const Services = () => {
-  const [hoveredService, setHoveredService] = useState(null);
-  const [hoverTimeoutId, setHoverTimeoutId] = useState(null);
-  
   const coreServices = [
     {
       title: "AI Readiness",
@@ -52,92 +49,6 @@ const Services = () => {
     }
   };
 
-  const handleMouseEnter = (index: number) => {
-    if (hoverTimeoutId) {
-      clearTimeout(hoverTimeoutId);
-      setHoverTimeoutId(null);
-    }
-    setHoveredService(index);
-  };
-
-  const handleMouseLeave = () => {
-    const timeoutId = setTimeout(() => {
-      setHoveredService(null);
-    }, 100); // Small delay to prevent flashing
-    setHoverTimeoutId(timeoutId);
-  };
-
-  const cyanShades = ['#22d3ee', '#06b6d4', '#0891b2']; // Different shades of cyan
-
-  const donutSegments = coreServices.map((service, index) => {
-    const startAngle = (index * 120) - 90; // -90 to start from top
-    const endAngle = ((index + 1) * 120) - 90;
-    const largeArcFlag = 120 > 180 ? 1 : 0;
-    
-    const startAngleRad = (startAngle * Math.PI) / 180;
-    const endAngleRad = (endAngle * Math.PI) / 180;
-    
-    const outerRadius = hoveredService === index ? 160 : 140; // Enlarge on hover
-    const innerRadius = 80;
-    
-    // Calculate offset for breakaway effect
-    const offsetDistance = hoveredService === index ? 35 : 0;
-    const centerAngle = (startAngle + endAngle) / 2;
-    const centerAngleRad = (centerAngle * Math.PI) / 180;
-    const offsetX = offsetDistance * Math.cos(centerAngleRad);
-    const offsetY = offsetDistance * Math.sin(centerAngleRad);
-    
-    const centerX = 200 + offsetX;
-    const centerY = 200 + offsetY;
-    
-    const x1 = centerX + outerRadius * Math.cos(startAngleRad);
-    const y1 = centerY + outerRadius * Math.sin(startAngleRad);
-    const x2 = centerX + outerRadius * Math.cos(endAngleRad);
-    const y2 = centerY + outerRadius * Math.sin(endAngleRad);
-    
-    const x3 = centerX + innerRadius * Math.cos(endAngleRad);
-    const y3 = centerY + innerRadius * Math.sin(endAngleRad);
-    const x4 = centerX + innerRadius * Math.cos(startAngleRad);
-    const y4 = centerY + innerRadius * Math.sin(startAngleRad);
-    
-    const pathData = [
-      `M ${x1} ${y1}`,
-      `A ${outerRadius} ${outerRadius} 0 ${largeArcFlag} 1 ${x2} ${y2}`,
-      `L ${x3} ${y3}`,
-      `A ${innerRadius} ${innerRadius} 0 ${largeArcFlag} 0 ${x4} ${y4}`,
-      'Z'
-    ].join(' ');
-    
-    return (
-      <g key={index}>
-        <path
-          d={pathData}
-          fill={cyanShades[index]}
-          stroke="none"
-          className="transition-all duration-500 cursor-pointer"
-          style={{
-            opacity: hoveredService === null || hoveredService === index ? 1 : 0.4,
-            filter: hoveredService === index ? 'drop-shadow(0 10px 20px rgba(0,0,0,0.2))' : 'none'
-          }}
-          onMouseEnter={() => handleMouseEnter(index)}
-          onMouseLeave={handleMouseLeave}
-          onClick={() => scrollToService(index)}
-        />
-        {/* Invisible overlay for better hover detection */}
-        <path
-          d={pathData}
-          fill="transparent"
-          stroke="transparent"
-          strokeWidth="20"
-          className="cursor-pointer"
-          onMouseEnter={() => handleMouseEnter(index)}
-          onMouseLeave={handleMouseLeave}
-          onClick={() => scrollToService(index)}
-        />
-      </g>
-    );
-  });
-
   return (
     <div className="min-h-screen" style={{background: 'linear-gradient(135deg, #611e96 0%, #4a1875 100%)'}}>
       <div className="container mx-auto px-4 py-20">
@@ -148,24 +59,7 @@ const Services = () => {
           </p>
         </div>
 
-        {/* Interactive Donut - Hidden on mobile */}
-        <div className="hidden md:flex flex-col items-center mb-16 relative min-h-[600px]">
-          <div className="relative">
-            <svg 
-              width="400" 
-              height="400" 
-              className="overflow-visible"
-            >
-              {donutSegments}
-            </svg>
-            
-
-            
-            
-          </div>
-          
-
-        </div>
+        
 
         {/* Mobile-friendly service navigation */}
         <div className="md:hidden flex flex-col items-center mb-16 space-y-4">
