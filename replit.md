@@ -42,6 +42,7 @@ This is a modern, full-stack web application for 3 Peat Limited, an AI consultan
 - **Contact**: Contact form with service selection
 - **Privacy**: Privacy policy and data handling information
 - **AI Readiness**: Interactive quiz to assess AI readiness with lead capture
+- **AI ROI Calculator**: Multi-step calculator to estimate ROI from AI implementation with lead capture
 
 ### Shared Components
 - **Header**: Sticky navigation with responsive mobile menu
@@ -135,6 +136,7 @@ Changelog:
 - June 30, 2025. Initial setup
 - January 8, 2025. Removed Approach page completely from site navigation and routing
 - January 8, 2025. Added AI Readiness Quiz page with weighted scoring system, lead capture, and comprehensive assessment across 6 dimensions
+- January 8, 2025. Added AI ROI Calculator page with multi-step form, financial calculations, and lead capture functionality
 ```
 
 ## User Preferences

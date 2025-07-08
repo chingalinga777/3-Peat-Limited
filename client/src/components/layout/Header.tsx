@@ -13,6 +13,7 @@ const Header = () => {
     { name: "About Us", path: "/about" },
     { name: "Resources", path: "/resources" },
     { name: "AI Readiness", path: "/ai-readiness" },
+    { name: "ROI Calculator", path: "/ai-roi-calculator" },
   ];
 
   const isActive = (path: string) => location === path;
