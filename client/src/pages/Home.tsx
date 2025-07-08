@@ -138,10 +138,10 @@ const CoreServicesDonut = () => {
               onMouseLeave={handleMouseLeave}
               onClick={navigateToServices}
             >
-              <div className={`px-4 py-2 rounded-lg transition-all duration-500 text-lg italic ${
+              <div className={`px-4 py-2 rounded-lg transition-all duration-500 text-lg italic bg-transparent text-white ${
                 hoveredService === index 
-                  ? 'bg-white/90 shadow-lg scale-110 text-[#0A2342] font-bold' 
-                  : 'bg-transparent text-white font-semibold'
+                  ? 'scale-110 font-bold' 
+                  : 'font-semibold'
               }`}>
                 {service.title}
               </div>
