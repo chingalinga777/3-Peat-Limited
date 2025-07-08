@@ -192,7 +192,7 @@ const Home = () => {
       <section className="py-20 bg-[#611e97]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="font-bold text-4xl md:text-5xl text-[#0A2342] mb-6">
+            <h2 className="font-bold text-4xl md:text-5xl mb-6 text-[#ffffff]">
               Our Core Services
             </h2>
             <p className="text-xl text-[#333333] max-w-3xl mx-auto">
