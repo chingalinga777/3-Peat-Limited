@@ -352,11 +352,12 @@ const Home = () => {
             Join the growing number of SMEs that have successfully implemented AI solutions. 
             Let's discuss how we can make your business AI-ready.
           </p>
-          <Link href="/contact">
-            <Button className="bg-[#2CA58D] text-white px-8 py-4 text-lg hover:bg-[#249677]">
-              Start Your AI Journey Today
-            </Button>
-          </Link>
+          <Button 
+            onClick={() => setShowProposalForm(true)}
+            className="bg-[#2CA58D] text-white px-8 py-4 text-lg hover:bg-[#249677]"
+          >
+            Start Your AI Journey Today
+          </Button>
         </div>
       </section>
 
@@ -495,7 +496,7 @@ const Home = () => {
               <div>
                 <Label className="text-gray-700 font-medium">What services are you interested in?</Label>
                 <div className="mt-3 space-y-2">
-                  {['AI Readiness Assessment', 'Workflow Automation', 'AI Audit', 'Custom AI Development', 'AI Strategy Consulting'].map((service) => (
+                  {['AI Readiness Assessment', 'Workflow Automation', 'AI Education', 'Custom AI Development', 'AI Strategy Consulting'].map((service) => (
                     <label key={service} className="flex items-center space-x-3 cursor-pointer">
                       <input
                         type="checkbox"
