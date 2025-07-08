@@ -169,7 +169,7 @@ const Services = () => {
       const innerRadius = 80;
       
       // Calculate offset for breakaway effect
-      const offsetDistance = hoveredService === index ? 15 : 0;
+      const offsetDistance = hoveredService === index ? 25 : 0;
       const centerAngle = (startAngle + endAngle) / 2;
       const centerAngleRad = (centerAngle * Math.PI) / 180;
       const offsetX = offsetDistance * Math.cos(centerAngleRad);
@@ -197,25 +197,42 @@ const Services = () => {
       ].join(' ');
       
       return (
-        <path
-          key={index}
-          d={pathData}
-          fill={cyanShades[index]}
-          stroke="white"
-          strokeWidth="4"
-          className="transition-all duration-500 cursor-pointer"
-          style={{
-            opacity: hoveredService === null || hoveredService === index ? 1 : 0.4,
-            filter: hoveredService === index ? 'drop-shadow(0 10px 20px rgba(0,0,0,0.2))' : 'none'
-          }}
-          onMouseEnter={() => setHoveredService(index)}
-          onMouseLeave={() => setHoveredService(null)}
-        />
+        <g key={index}>
+          <path
+            d={pathData}
+            fill={cyanShades[index]}
+            stroke="white"
+            strokeWidth="4"
+            className="transition-all duration-500 cursor-pointer"
+            style={{
+              opacity: hoveredService === null || hoveredService === index ? 1 : 0.4,
+              filter: hoveredService === index ? 'drop-shadow(0 10px 20px rgba(0,0,0,0.2))' : 'none'
+            }}
+            onMouseEnter={() => {
+              console.log('Hovering service:', index);
+              setHoveredService(index);
+            }}
+            onMouseLeave={() => {
+              console.log('Leaving service:', index);
+              setHoveredService(null);
+            }}
+          />
+          {/* Invisible overlay for better hover detection */}
+          <path
+            d={pathData}
+            fill="transparent"
+            stroke="transparent"
+            strokeWidth="20"
+            className="cursor-pointer"
+            onMouseEnter={() => setHoveredService(index)}
+            onMouseLeave={() => setHoveredService(null)}
+          />
+        </g>
       );
     });
 
     return (
-      <div className="flex justify-center items-center mb-16 relative min-h-[500px]">
+      <div className="flex flex-col items-center mb-16 relative min-h-[600px]">
         <div className="relative">
           <svg 
             width="400" 
@@ -226,16 +243,40 @@ const Services = () => {
           </svg>
           
           {/* Center content */}
-          <div className="absolute inset-0 flex items-center justify-center">
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
             <div className="text-center bg-white rounded-full w-32 h-32 flex flex-col items-center justify-center shadow-lg border-4 border-white">
               <div className="text-sm font-bold text-[#0A2342] leading-tight">Core Services</div>
             </div>
           </div>
+          
+          {/* Service titles positioned around the donut */}
+          {coreServices.map((service, index) => {
+            const angle = (index * 120) + 60 - 90; // Center of each segment
+            const labelRadius = 220;
+            const x = 200 + labelRadius * Math.cos((angle * Math.PI) / 180);
+            const y = 200 + labelRadius * Math.sin((angle * Math.PI) / 180);
+            
+            return (
+              <div
+                key={index}
+                className="absolute transform -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none"
+                style={{ left: x, top: y }}
+              >
+                <div className={`px-4 py-2 rounded-lg transition-all duration-500 ${
+                  hoveredService === index 
+                    ? 'bg-white shadow-lg scale-110 text-[#0A2342] font-bold' 
+                    : 'bg-gray-100 text-[#333333] font-semibold'
+                }`}>
+                  {service.title}
+                </div>
+              </div>
+            );
+          })}
         </div>
         
         {/* Service description overlay */}
         {hoveredService !== null && (
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white p-6 rounded-xl shadow-2xl border border-gray-200 max-w-sm z-20 animate-in zoom-in-50 duration-300">
+          <div className="mt-8 bg-white p-6 rounded-xl shadow-2xl border border-gray-200 max-w-md animate-in slide-in-from-bottom-2 duration-300">
             <h3 className="font-bold text-xl text-[#0A2342] mb-3">
               {coreServices[hoveredService].title}
             </h3>
