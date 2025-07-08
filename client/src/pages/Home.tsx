@@ -188,9 +188,8 @@ const Home = () => {
           </div>
         </div>
       </section>
-
       {/* Core Services Donut Section */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-[#611e97]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="font-bold text-4xl md:text-5xl text-[#0A2342] mb-6">
@@ -204,7 +203,6 @@ const Home = () => {
           <CoreServicesDonut />
         </div>
       </section>
-
       {/* Services Overview */}
       <section className="py-20 bg-gradient-to-br from-purple-900 to-purple-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -254,7 +252,6 @@ const Home = () => {
           </div>
         </div>
       </section>
-
       {/* Testimonials */}
       <section className="py-20 bg-gradient-to-br from-purple-900 to-purple-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -321,7 +318,6 @@ const Home = () => {
           </div>
         </div>
       </section>
-
       {/* CTA Section */}
       <section className="py-20 gradient-bg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
