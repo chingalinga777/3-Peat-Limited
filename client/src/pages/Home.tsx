@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Handshake, ServerCog, TrendingUp, CheckCircle, Star, X } from "lucide-react";
+import { Handshake, ServerCog, TrendingUp, CheckCircle, Star, X, Target, Zap, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -17,19 +17,19 @@ const CoreServicesGrid = () => {
     {
       title: "AI Readiness",
       description: "Assess your organization's current state and develop a strategic roadmap for AI implementation.",
-      icon: "🎯",
+      icon: Target,
       color: "from-cyan-500 to-blue-600"
     },
     {
       title: "Workflow Automation",
       description: "Streamline your business processes with intelligent automation solutions.",
-      icon: "⚡",
+      icon: Zap,
       color: "from-purple-500 to-pink-600"
     },
     {
       title: "AI Audit",
       description: "Evaluate your AI systems for performance, compliance, and optimization opportunities.",
-      icon: "📊",
+      icon: BarChart3,
       color: "from-green-500 to-teal-600"
     }
   ];
@@ -47,13 +47,13 @@ const CoreServicesGrid = () => {
             className="group cursor-pointer"
             onClick={navigateToServices}
           >
-            <div className="relative bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all duration-300 transform hover:scale-105 hover:shadow-2xl">
+            <div className="relative bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all duration-300 transform hover:scale-105 hover:shadow-2xl h-full flex flex-col">
               {/* Gradient overlay */}
               <div className={`absolute inset-0 bg-gradient-to-br ${service.color} opacity-0 group-hover:opacity-10 rounded-xl transition-opacity duration-300`} />
               
               {/* Icon */}
-              <div className="text-4xl mb-4 text-center">
-                {service.icon}
+              <div className="flex justify-center mb-4">
+                {React.createElement(service.icon, { className: "h-12 w-12 text-white group-hover:text-cyan-300 transition-colors duration-300" })}
               </div>
               
               {/* Title */}
@@ -62,7 +62,7 @@ const CoreServicesGrid = () => {
               </h3>
               
               {/* Description */}
-              <p className="text-gray-200 text-sm leading-relaxed text-center">
+              <p className="text-gray-200 text-sm leading-relaxed text-center flex-grow">
                 {service.description}
               </p>
               
