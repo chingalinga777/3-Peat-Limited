@@ -109,7 +109,7 @@ const Home = () => {
   });
   const [formErrors, setFormErrors] = useState<string[]>([]);
   
-  const phrases = ["AI Auditing", "AI Readiness", "Workflow Automation"];
+  const phrases = ["AI Education", "AI Readiness", "Workflow Automation"];
   const { toast } = useToast();
 
   // Form submission mutation
