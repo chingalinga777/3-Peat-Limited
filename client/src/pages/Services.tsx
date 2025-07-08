@@ -151,18 +151,11 @@ const Services = () => {
     </div>
   );
 
-  // Design Option 4: Interactive Rotating Donut Chart
+  // Design Option 4: Interactive Static Donut Chart with Breakaway Animation
   const DesignOption4 = () => {
     const [hoveredService, setHoveredService] = useState(null);
-    const [rotation, setRotation] = useState(0);
 
-    // Continuously rotate the donut
-    React.useEffect(() => {
-      const interval = setInterval(() => {
-        setRotation(prev => prev + 0.5);
-      }, 50);
-      return () => clearInterval(interval);
-    }, []);
+    const cyanShades = ['#22d3ee', '#06b6d4', '#0891b2']; // Different shades of cyan
 
     const donutSegments = coreServices.map((service, index) => {
       const startAngle = (index * 120) - 90; // -90 to start from top
@@ -172,18 +165,28 @@ const Services = () => {
       const startAngleRad = (startAngle * Math.PI) / 180;
       const endAngleRad = (endAngle * Math.PI) / 180;
       
-      const outerRadius = 140;
+      const outerRadius = hoveredService === index ? 160 : 140; // Enlarge on hover
       const innerRadius = 80;
       
-      const x1 = 150 + outerRadius * Math.cos(startAngleRad);
-      const y1 = 150 + outerRadius * Math.sin(startAngleRad);
-      const x2 = 150 + outerRadius * Math.cos(endAngleRad);
-      const y2 = 150 + outerRadius * Math.sin(endAngleRad);
+      // Calculate offset for breakaway effect
+      const offsetDistance = hoveredService === index ? 15 : 0;
+      const centerAngle = (startAngle + endAngle) / 2;
+      const centerAngleRad = (centerAngle * Math.PI) / 180;
+      const offsetX = offsetDistance * Math.cos(centerAngleRad);
+      const offsetY = offsetDistance * Math.sin(centerAngleRad);
       
-      const x3 = 150 + innerRadius * Math.cos(endAngleRad);
-      const y3 = 150 + innerRadius * Math.sin(endAngleRad);
-      const x4 = 150 + innerRadius * Math.cos(startAngleRad);
-      const y4 = 150 + innerRadius * Math.sin(startAngleRad);
+      const centerX = 200 + offsetX;
+      const centerY = 200 + offsetY;
+      
+      const x1 = centerX + outerRadius * Math.cos(startAngleRad);
+      const y1 = centerY + outerRadius * Math.sin(startAngleRad);
+      const x2 = centerX + outerRadius * Math.cos(endAngleRad);
+      const y2 = centerY + outerRadius * Math.sin(endAngleRad);
+      
+      const x3 = centerX + innerRadius * Math.cos(endAngleRad);
+      const y3 = centerY + innerRadius * Math.sin(endAngleRad);
+      const x4 = centerX + innerRadius * Math.cos(startAngleRad);
+      const y4 = centerY + innerRadius * Math.sin(startAngleRad);
       
       const pathData = [
         `M ${x1} ${y1}`,
@@ -192,21 +195,18 @@ const Services = () => {
         `A ${innerRadius} ${innerRadius} 0 ${largeArcFlag} 0 ${x4} ${y4}`,
         'Z'
       ].join(' ');
-
-      const colors = ['#3b82f6', '#10b981', '#f59e0b'];
       
       return (
         <path
           key={index}
           d={pathData}
-          fill={colors[index]}
+          fill={cyanShades[index]}
           stroke="white"
-          strokeWidth="3"
-          className="transition-all duration-300 cursor-pointer"
+          strokeWidth="4"
+          className="transition-all duration-500 cursor-pointer"
           style={{
-            opacity: hoveredService === null || hoveredService === index ? 1 : 0.6,
-            transform: hoveredService === index ? 'scale(1.05)' : 'scale(1)',
-            transformOrigin: '150px 150px'
+            opacity: hoveredService === null || hoveredService === index ? 1 : 0.4,
+            filter: hoveredService === index ? 'drop-shadow(0 10px 20px rgba(0,0,0,0.2))' : 'none'
           }}
           onMouseEnter={() => setHoveredService(index)}
           onMouseLeave={() => setHoveredService(null)}
@@ -215,58 +215,28 @@ const Services = () => {
     });
 
     return (
-      <div className="flex justify-center items-center mb-16 relative">
+      <div className="flex justify-center items-center mb-16 relative min-h-[500px]">
         <div className="relative">
           <svg 
-            width="300" 
-            height="300" 
-            className="drop-shadow-lg"
-            style={{ transform: `rotate(${rotation}deg)` }}
+            width="400" 
+            height="400" 
+            className="overflow-visible"
           >
             {donutSegments}
           </svg>
           
           {/* Center content */}
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="text-center bg-white rounded-full w-32 h-32 flex flex-col items-center justify-center shadow-lg">
-              <div className="text-2xl font-bold text-[#0A2342]">3</div>
-              <div className="text-sm text-[#333333]">Core Services</div>
+            <div className="text-center bg-white rounded-full w-32 h-32 flex flex-col items-center justify-center shadow-lg border-4 border-white">
+              <div className="text-sm font-bold text-[#0A2342] leading-tight">Core Services</div>
             </div>
           </div>
-          
-          {/* Service labels */}
-          {coreServices.map((service, index) => {
-            const angle = (index * 120) + 60 - 90; // Center of each segment
-            const labelRadius = 170;
-            const x = 150 + labelRadius * Math.cos((angle * Math.PI) / 180);
-            const y = 150 + labelRadius * Math.sin((angle * Math.PI) / 180);
-            const IconComponent = service.icon;
-            
-            return (
-              <div
-                key={index}
-                className="absolute transform -translate-x-1/2 -translate-y-1/2 text-center"
-                style={{ left: x, top: y }}
-              >
-                <div className={`w-12 h-12 rounded-full flex items-center justify-center mb-2 transition-all duration-300 ${
-                  hoveredService === index ? 'bg-white shadow-lg scale-110' : 'bg-white/90'
-                }`}>
-                  <IconComponent className="h-6 w-6 text-[#0A2342]" />
-                </div>
-                <div className={`text-sm font-semibold transition-all duration-300 ${
-                  hoveredService === index ? 'text-[#0A2342] scale-110' : 'text-[#333333]'
-                }`}>
-                  {service.title}
-                </div>
-              </div>
-            );
-          })}
         </div>
         
-        {/* Popup for hovered service */}
+        {/* Service description overlay */}
         {hoveredService !== null && (
-          <div className="absolute left-full ml-8 bg-white p-6 rounded-xl shadow-xl border border-gray-200 max-w-xs z-10 animate-in slide-in-from-left-2 duration-200">
-            <h3 className="font-bold text-lg text-[#0A2342] mb-3">
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white p-6 rounded-xl shadow-2xl border border-gray-200 max-w-sm z-20 animate-in zoom-in-50 duration-300">
+            <h3 className="font-bold text-xl text-[#0A2342] mb-3">
               {coreServices[hoveredService].title}
             </h3>
             <p className="text-[#333333] text-sm mb-4 leading-relaxed">
