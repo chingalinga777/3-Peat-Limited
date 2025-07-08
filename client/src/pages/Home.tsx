@@ -172,7 +172,7 @@ const Home = () => {
   const [currentPhrase, setCurrentPhrase] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const [showTranscript, setShowTranscript] = useState(false);
-  const phrases = ["AI Automation", "AI Auditing", "AI Auditing"];
+  const phrases = ["AI Auditing", "AI Readiness", "Workflow Automation"];
 
   useEffect(() => {
     const interval = setInterval(() => {
