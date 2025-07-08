@@ -195,9 +195,7 @@ const Home = () => {
             <h2 className="font-bold text-4xl md:text-5xl mb-6 text-[#ffffff]">
               Our Core Services
             </h2>
-            <p className="text-xl text-[#333333] max-w-3xl mx-auto">
-              Three essential services designed to make your business AI-ready, streamline operations, and ensure optimal performance.
-            </p>
+            
           </div>
           
           <CoreServicesDonut />
