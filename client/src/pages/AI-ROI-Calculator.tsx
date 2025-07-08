@@ -617,7 +617,7 @@ const AIROICalculator = () => {
               <div className="flex justify-between mt-8">
                 <Button
                   onClick={handlePreviousStep}
-                  className="bg-purple-800 hover:bg-purple-700 text-white border-0"
+                  className="bg-purple-800 hover:bg-purple-700 text-white border border-white"
                 >
                   Previous
                 </Button>
