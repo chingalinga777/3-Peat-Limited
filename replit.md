@@ -35,8 +35,7 @@ This is a modern, full-stack web application for 3 Peat Limited, an AI consultan
 ## Key Components
 
 ### Pages Structure
-- **Home**: Hero section with value propositions and testimonials
-- **Approach**: Detailed methodology explanation with visual steps
+- **Home**: Hero section with value propositions and case study video
 - **Services**: Comprehensive service offerings and packages
 - **About**: Team information, company values, and statistics
 - **Resources**: Blog/articles with newsletter subscription
@@ -124,6 +123,7 @@ This is a modern, full-stack web application for 3 Peat Limited, an AI consultan
 ```
 Changelog:
 - June 30, 2025. Initial setup
+- January 8, 2025. Removed Approach page completely from site navigation and routing
 ```
 
 ## User Preferences

@@ -4,7 +4,6 @@ import { Mail, Phone, MapPin, Linkedin } from "lucide-react";
 const Footer = () => {
   const navItems = [
     { name: "Home", path: "/" },
-    { name: "Our Approach", path: "/approach" },
     { name: "Services", path: "/services" },
     { name: "About Us", path: "/about" },
     { name: "Resources", path: "/resources" },
