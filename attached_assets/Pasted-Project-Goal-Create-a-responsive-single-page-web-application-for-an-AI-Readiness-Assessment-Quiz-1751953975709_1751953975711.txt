@@ -1,0 +1,149 @@
+Project Goal:
+
+Create a responsive, single-page web application for an "AI Readiness Assessment Quiz". This tool is for Small to Medium-sized Enterprises (SMEs) to evaluate their preparedness for adopting AI technologies. The primary goal is to provide users with a valuable assessment and, in return, capture their email for lead generation purposes.
+
+Technology Stack:
+
+Frontend: HTML, Tailwind CSS for styling, and vanilla JavaScript for the logic.
+
+Deployment: The final output should be a single index.html file with inline or linked CSS and JS, suitable for easy deployment.
+
+Core Functionality & Logic:
+
+The quiz must be based on a weighted scoring system across six distinct dimensions.
+
+Quiz Structure:
+
+The quiz will have 6 sections, one for each dimension.
+
+Each section will contain 3-4 questions.
+
+Questions should be presented one at a time or section by section to keep the user engaged.
+
+Assessment Dimensions & Weighting:
+
+Strategy & Leadership: 20%
+
+Data & Infrastructure: 25%
+
+People & Skills: 20%
+
+Processes & Operations: 15%
+
+Governance & Compliance: 10%
+
+Change Management: 10%
+
+Question & Answer Format:
+
+All questions will use a 1-5 Likert scale for answers:
+
+1: Strongly Disagree / Not at all
+
+2: Disagree / Minimal
+
+3: Neutral / Some
+
+4: Agree / Good
+
+5: Strongly Agree / Excellent
+
+Scoring Calculation:
+
+For each dimension, calculate the average score of its questions.
+
+The final score is calculated as follows: Final Score = ( (Strategy Avg Score * 0.20) + (Data Avg Score * 0.25) + (People Avg Score * 0.20) + (Processes Avg Score * 0.15) + (Governance Avg Score * 0.10) + (Change Mgmt Avg Score * 0.10) ) * 20
+
+The result is a score between 0 and 100.
+
+Results Interpretation:
+
+0-40 (Beginner): "Your organization is at the beginning of its AI journey. Focus on building foundational data practices and strategic alignment."
+
+41-60 (Developing): "You've made some progress, but AI efforts may be fragmented. It's time to formalize your strategy and build team skills."
+
+61-80 (Proficient): "Your organization is effectively using AI and seeing results. The next step is to scale successful initiatives and optimize for greater ROI."
+
+81-100 (Advanced): "Your organization is a leader in AI adoption. Focus on continuous innovation and integrating AI across all business functions."
+
+User Flow & UI Design:
+
+Start Screen:
+
+A clean, professional landing view.
+
+Headline: "Is Your Business Ready for AI?"
+
+Sub-headline: "Take our 2-minute assessment to discover your AI readiness score and unlock a personalized action plan."
+
+A prominent "Start the Quiz" button.
+
+Quiz Interface:
+
+Display a progress bar showing the user's completion percentage.
+
+Present one question at a time with the 5-point scale options clearly displayed as radio buttons or clickable boxes.
+
+"Next" and "Back" buttons for navigation between questions.
+
+Lead Capture Form:
+
+After the last question, display a simple form.
+
+Headline: "Get Your Full Report & Personalized Recommendations!"
+
+Fields: Name, Company Name, Email.
+
+Button: "See My Results"
+
+This form must be submitted before the results are shown.
+
+Results Screen:
+
+Display the final score prominently (e.g., in a large circular gauge).
+
+Show the corresponding readiness level (Beginner, Developing, etc.).
+
+Provide the brief interpretation text for that level.
+
+Include a call-to-action button: "Book a Free AI Strategy Call" which links to a contact page.
+
+Quiz Questions:
+
+Please generate 3-4 questions for each of the following dimensions, using the samples below as a guide.
+
+Strategy & Leadership (20%):
+
+Sample 1: "Our organization has a clearly defined and communicated AI strategy."
+
+Sample 2: "Our executive team actively sponsors and provides resources for AI initiatives."
+
+Data & Infrastructure (25%):
+
+Sample 1: "We have high-quality, accessible, and centralized data suitable for AI applications."
+
+Sample 2: "Our IT infrastructure is modern and scalable enough to support AI and machine learning workloads."
+
+People & Skills (20%):
+
+Sample 1: "Our employees have the necessary skills, or we have a plan to train them, for working with AI."
+
+Sample 2: "Our company culture is open to change and embraces new technologies like AI."
+
+Processes & Operations (15%):
+
+Sample 1: "We have well-documented business processes, making it easy to identify automation opportunities."
+
+Sample 2: "We have clear metrics to measure the impact and ROI of new technology implementations."
+
+Governance & Compliance (10%):
+
+Sample 1: "We have established policies for the ethical and responsible use of AI."
+
+Sample 2: "We are aware of and prepared for the regulatory and compliance requirements related to AI in our industry."
+
+Change Management (10%):
+
+Sample 1: "We have a formal process for managing the changes that new technology brings to employee roles and workflows."
+
+Sample 2: "We effectively communicate the benefits and impact of new technology initiatives to all stakeholders."
