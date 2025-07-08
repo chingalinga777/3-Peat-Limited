@@ -6,6 +6,7 @@ import React from "react";
 
 const Services = () => {
   const [hoveredService, setHoveredService] = useState(null);
+  const [hoverTimeoutId, setHoverTimeoutId] = useState(null);
   
   const coreServices = [
     {
@@ -49,6 +50,21 @@ const Services = () => {
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
+  };
+
+  const handleMouseEnter = (index: number) => {
+    if (hoverTimeoutId) {
+      clearTimeout(hoverTimeoutId);
+      setHoverTimeoutId(null);
+    }
+    setHoveredService(index);
+  };
+
+  const handleMouseLeave = () => {
+    const timeoutId = setTimeout(() => {
+      setHoveredService(null);
+    }, 100); // Small delay to prevent flashing
+    setHoverTimeoutId(timeoutId);
   };
 
   const cyanShades = ['#22d3ee', '#06b6d4', '#0891b2']; // Different shades of cyan
@@ -103,8 +119,8 @@ const Services = () => {
             opacity: hoveredService === null || hoveredService === index ? 1 : 0.4,
             filter: hoveredService === index ? 'drop-shadow(0 10px 20px rgba(0,0,0,0.2))' : 'none'
           }}
-          onMouseEnter={() => setHoveredService(index)}
-          onMouseLeave={() => setHoveredService(null)}
+          onMouseEnter={() => handleMouseEnter(index)}
+          onMouseLeave={handleMouseLeave}
           onClick={() => scrollToService(index)}
         />
         {/* Invisible overlay for better hover detection */}
@@ -114,8 +130,8 @@ const Services = () => {
           stroke="transparent"
           strokeWidth="20"
           className="cursor-pointer"
-          onMouseEnter={() => setHoveredService(index)}
-          onMouseLeave={() => setHoveredService(null)}
+          onMouseEnter={() => handleMouseEnter(index)}
+          onMouseLeave={handleMouseLeave}
           onClick={() => scrollToService(index)}
         />
       </g>
@@ -159,8 +175,8 @@ const Services = () => {
                   key={index}
                   className="absolute transform -translate-x-1/2 -translate-y-1/2 text-center cursor-pointer"
                   style={{ left: x, top: y }}
-                  onMouseEnter={() => setHoveredService(index)}
-                  onMouseLeave={() => setHoveredService(null)}
+                  onMouseEnter={() => handleMouseEnter(index)}
+                  onMouseLeave={handleMouseLeave}
                   onClick={() => scrollToService(index)}
                 >
                   <div className={`px-4 py-2 rounded-lg transition-all duration-500 text-lg italic ${

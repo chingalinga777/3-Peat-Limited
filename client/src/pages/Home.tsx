@@ -7,6 +7,7 @@ import React from "react";
 // Core Services Donut Component
 const CoreServicesDonut = () => {
   const [hoveredService, setHoveredService] = useState(null);
+  const [hoverTimeoutId, setHoverTimeoutId] = useState(null);
   
   const coreServices = [
     {
@@ -25,6 +26,21 @@ const CoreServicesDonut = () => {
 
   const navigateToServices = () => {
     window.location.href = '/services';
+  };
+
+  const handleMouseEnter = (index) => {
+    if (hoverTimeoutId) {
+      clearTimeout(hoverTimeoutId);
+      setHoverTimeoutId(null);
+    }
+    setHoveredService(index);
+  };
+
+  const handleMouseLeave = () => {
+    const timeoutId = setTimeout(() => {
+      setHoveredService(null);
+    }, 100); // Small delay to prevent flashing
+    setHoverTimeoutId(timeoutId);
   };
 
   const cyanShades = ['#22d3ee', '#06b6d4', '#0891b2'];
@@ -78,8 +94,8 @@ const CoreServicesDonut = () => {
             opacity: hoveredService === null || hoveredService === index ? 1 : 0.4,
             filter: hoveredService === index ? 'drop-shadow(0 10px 20px rgba(0,0,0,0.2))' : 'none'
           }}
-          onMouseEnter={() => setHoveredService(index)}
-          onMouseLeave={() => setHoveredService(null)}
+          onMouseEnter={() => handleMouseEnter(index)}
+          onMouseLeave={handleMouseLeave}
           onClick={navigateToServices}
         />
         <path
@@ -88,8 +104,8 @@ const CoreServicesDonut = () => {
           stroke="transparent"
           strokeWidth="20"
           className="cursor-pointer"
-          onMouseEnter={() => setHoveredService(index)}
-          onMouseLeave={() => setHoveredService(null)}
+          onMouseEnter={() => handleMouseEnter(index)}
+          onMouseLeave={handleMouseLeave}
           onClick={navigateToServices}
         />
       </g>
@@ -118,8 +134,8 @@ const CoreServicesDonut = () => {
               key={index}
               className="absolute transform -translate-x-1/2 -translate-y-1/2 text-center cursor-pointer"
               style={{ left: x, top: y }}
-              onMouseEnter={() => setHoveredService(index)}
-              onMouseLeave={() => setHoveredService(null)}
+              onMouseEnter={() => handleMouseEnter(index)}
+              onMouseLeave={handleMouseLeave}
               onClick={navigateToServices}
             >
               <div className={`px-4 py-2 rounded-lg transition-all duration-500 text-lg italic ${
