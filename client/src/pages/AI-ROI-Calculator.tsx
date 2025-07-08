@@ -319,7 +319,7 @@ const AIROICalculator = () => {
                         placeholder="e.g., Invoice Processing, Customer Support Tickets, Data Entry"
                         value={calculationInputs.processName}
                         onChange={(e) => setCalculationInputs({...calculationInputs, processName: e.target.value})}
-                        className="bg-white/10 border-white/20 text-white placeholder-white/60"
+                        className="bg-white/10 border-white/20 text-white placeholder:text-white/80"
                       />
                     </div>
                   </div>
