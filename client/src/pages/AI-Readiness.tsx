@@ -123,14 +123,14 @@ const AIReadiness = () => {
   const currentDimension = dimensions[currentDimensionIndex];
   const currentDimensionQuestions = quizQuestions[currentDimension];
   const totalQuestions = Object.values(quizQuestions).flat().length;
-  const answeredQuestions = Object.keys(answers).length;
+  const currentQuestionNumber = currentDimensionIndex * 4 + currentQuestionIndex + 1;
 
   const calculateResults = () => {
     const dimensionAverages: Record<string, number> = {};
     
     Object.entries(quizQuestions).forEach(([dimension, questions]) => {
       const dimensionAnswers = questions.map((_, index) => 
-        answers[`${dimension}-${index}`] || 0
+        answers[`${dimension}-${index}`] !== undefined ? answers[`${dimension}-${index}`] : 3
       );
       const average = dimensionAnswers.reduce((sum, val) => sum + val, 0) / questions.length;
       dimensionAverages[dimension] = average;
@@ -185,6 +185,12 @@ const AIReadiness = () => {
     }));
   };
 
+  // Get current answer or default to neutral (3)
+  const getCurrentAnswer = () => {
+    const key = `${currentDimension}-${currentQuestionIndex}`;
+    return answers[key] !== undefined ? answers[key] : 3;
+  };
+
   const nextQuestion = () => {
     if (currentQuestionIndex < currentDimensionQuestions.length - 1) {
       setCurrentQuestionIndex(prev => prev + 1);
@@ -226,8 +232,8 @@ const AIReadiness = () => {
     setCurrentStep('results');
   };
 
-  const currentAnswer = answers[`${currentDimension}-${currentQuestionIndex}`];
-  const canProceed = currentAnswer !== undefined;
+  const currentAnswer = getCurrentAnswer();
+  const canProceed = true; // Always allow proceeding since we default to neutral
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-900 to-purple-800">
@@ -282,11 +288,11 @@ const AIReadiness = () => {
                   </h2>
                 </div>
                 <Progress 
-                  value={(answeredQuestions / totalQuestions) * 100} 
+                  value={(currentQuestionNumber / totalQuestions) * 100} 
                   className="w-full h-2 bg-white/20"
                 />
                 <p className="text-white/80 mt-2">
-                  Question {answeredQuestions + 1} of {totalQuestions}
+                  Question {currentQuestionNumber} of {totalQuestions}
                 </p>
               </CardHeader>
               <CardContent className="space-y-6">
@@ -296,13 +302,17 @@ const AIReadiness = () => {
                   </h3>
                   
                   <RadioGroup 
-                    value={currentAnswer?.toString()} 
+                    value={currentAnswer.toString()} 
                     onValueChange={(value) => handleAnswer(parseInt(value))}
                     className="space-y-4"
                   >
                     {scaleOptions.map((option) => (
                       <div key={option.value} className="flex items-center space-x-2 p-4 rounded-lg bg-white/5 hover:bg-white/10 transition-colors">
-                        <RadioGroupItem value={option.value.toString()} id={`option-${option.value}`} />
+                        <RadioGroupItem 
+                          value={option.value.toString()} 
+                          id={`option-${option.value}`} 
+                          className="border-white text-white data-[state=checked]:bg-white data-[state=checked]:text-purple-900"
+                        />
                         <Label htmlFor={`option-${option.value}`} className="text-white cursor-pointer flex-1 text-left">
                           {option.label}
                         </Label>
