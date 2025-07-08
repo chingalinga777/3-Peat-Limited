@@ -1,0 +1,115 @@
+Excellent. Here is a comprehensive prompt for the AI ROI Calculator, tailored for an AI development environment like Replit. It's based directly on the detailed specifications from your project documents.
+
+Just copy and paste the text below into your Replit prompt.
+
+***
+
+### Replit Prompt for AI ROI Calculator
+
+**Project Goal:**
+
+Create a responsive, multi-step web application for an "AI ROI Calculator". This tool will allow Small to Medium-sized Enterprises (SMEs) to estimate the potential return on investment from implementing an AI solution for a specific business process. The primary goals are to provide a tangible business case for potential clients and to capture their contact information for lead generation.
+
+**Technology Stack:**
+
+* **Frontend:** HTML, Tailwind CSS for styling, and vanilla JavaScript for all calculations and interactivity.
+* **Deployment:** The final output should be a single `index.html` file with all necessary CSS and JS, ensuring easy deployment.
+
+**Core Functionality & User Flow:**
+
+The calculator should be a guided, multi-step form to prevent user overwhelm.
+
+1.  **Welcome Screen:**
+    * Headline: "Calculate the ROI of Your AI Investment"
+    * Sub-headline: "Answer a few questions about your business process to see the potential savings and efficiency gains from AI automation."
+    * Button: "Start Calculation"
+
+2.  **Step 1: Company & Process Profile**
+    * A form section to gather basic context.
+    * **Inputs:**
+        * `Industry Sector`: Dropdown (Manufacturing, Financial Services, Healthcare, Retail, Professional Services, Technology, Other).
+        * `Process to Analyze`: Text input (e.g., "Invoice Processing", "Customer Support Tickets", "Data Entry").
+
+3.  **Step 2: Current Process Analysis**
+    * A form section to quantify the existing workflow.
+    * **Inputs:**
+        * `Time per Process (Hours)`: Number input (allows decimals).
+        * `Frequency of Execution`: Dropdown (Daily, Weekly, Monthly, Quarterly).
+        * `Number of Employees Involved`: Number input.
+        * `Average Hourly Wage ($)`: Number input (pre-filled with a sensible default like 25).
+        * `Current Error Rate (%)`: Slider from 0 to 50.
+
+4.  **Step 3: Investment & AI Solution**
+    * A form section for the estimated costs and expected improvements.
+    * **Inputs:**
+        * `Estimated AI Implementation Cost ($)`: Number input.
+        * `Annual AI Maintenance Cost ($)`: Number input.
+        * `Expected Automation Level (%)`: Slider from 0 to 100 (how much of the process will AI handle?).
+        * `Expected Error Reduction (%)`: Slider from 0 to 100.
+        * `Expected Speed Improvement (%)`: Slider from 0 to 500.
+
+5.  **Step 4: Lead Capture**
+    * After the final input step, display a form to gate the results.
+    * Headline: "Your ROI Analysis is Ready!"
+    * Sub-headline: "Enter your email to view your results and receive a detailed PDF report."
+    * Fields: Name, Company Name, Email.
+    * Button: "Calculate & View My ROI"
+
+6.  **Step 5: Results Dashboard**
+    * Display the calculated metrics in a clear, visually appealing dashboard using cards or distinct sections.
+    * **Financial Metrics Section:**
+        * `ROI Percentage (%)`
+        * `Payback Period (months)`
+        * `Total Annual Savings ($)`
+        * `3-Year Net Benefit ($)`
+    * **Operational Metrics Section:**
+        * `Hours Saved per Week`
+        * `Process Speed Improvement (%)`
+        * `Employee Productivity Increase (%)`
+    * **Industry Benchmark Section:**
+        * Display a small note comparing the user's calculated ROI to their selected industry's average (e.g., "Your ROI of X% compares to an average of 150-300% for the Manufacturing sector.").
+    * **Call-to-Action:** A prominent button: "Book a Free Strategy Call to Discuss Your Results".
+
+**Calculation Methodology (Implement in JavaScript):**
+
+* **Frequency Conversion:** Create a helper function to convert the selected frequency into an annual multiplier.
+    * Daily: `260` (5 days * 52 weeks)
+    * Weekly: `52`
+    * Monthly: `12`
+    * Quarterly: `4`
+
+* **1. Calculate Current Annual Costs:**
+    * `annualProcessExecutions` = `frequencyMultiplier`
+    * `currentAnnualHours` = `timePerProcess` * `annualProcessExecutions` * `employeesInvolved`
+    * `currentAnnualLaborCost` = `currentAnnualHours` * `avgHourlyWage`
+    * *Note: For simplicity, we'll focus on labor costs as the primary driver.*
+
+* **2. Calculate Post-AI Costs & Savings:**
+    * `totalAIInvestment` = `implementationCost` + `annualMaintenanceCost`
+    * `annualHoursAfterAI` = `currentAnnualHours` * (1 - (`expectedAutomationLevel` / 100))
+    * `postAILaborCost` = `annualHoursAfterAI` * `avgHourlyWage`
+    * `annualLaborSavings` = `currentAnnualLaborCost` - `postAILaborCost`
+    * *Note: The prompt uses `Total Annual Savings` which we will equate to `annualLaborSavings` for this calculator's purpose.*
+
+* **3. Calculate ROI Metrics:**
+    * `netBenefitYear1` = `annualLaborSavings` - `totalAIInvestment`
+    * `roiPercentage` = (`annualLaborSavings` / `totalAIInvestment`) * 100
+    * `paybackPeriodMonths` = (`totalAIInvestment` / `annualLaborSavings`) * 12
+    * `threeYearNetBenefit` = (`annualLaborSavings` * 3) - `totalAIInvestment`
+
+* **4. Calculate Operational Metrics:**
+    * `hoursSavedPerWeek` = (`currentAnnualHours` - `annualHoursAfterAI`) / 52
+    * `employeeProductivityIncrease` = (`currentAnnualHours` / `annualHoursAfterAI`) - 1 (expressed as a percentage). If `annualHoursAfterAI` is 0, handle the division by zero error gracefully (show as "Infinite" or a very high number).
+    * `processSpeedImprovement` = Use the user's direct input from the slider.
+
+**Industry Benchmarks (Store as a JS object):**
+
+Use this data for the comparison note on the results page.
+
+* `Manufacturing`: "150-300%"
+* `Financial Services`: "200-400%"
+* `Healthcare`: "100-250%"
+* `Retail`: "120-280%"
+* `Professional Services`: "180-320%"
+* `Technology`: "200-350%"
+* `Other`: "150-300%"
