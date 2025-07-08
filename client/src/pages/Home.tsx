@@ -336,7 +336,7 @@ const Home = () => {
         </div>
       </section>
       {/* CTA Section */}
-      <section className="py-20 gradient-bg bg-[#5d1e8f]">
+      <section className="py-20 bg-gradient-to-br from-purple-900 to-purple-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="font-bold text-3xl md:text-4xl text-white mb-6">
             Ready to Transform Your Business with AI?
