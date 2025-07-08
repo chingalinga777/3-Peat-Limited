@@ -41,6 +41,7 @@ This is a modern, full-stack web application for 3 Peat Limited, an AI consultan
 - **Resources**: Blog/articles with newsletter subscription
 - **Contact**: Contact form with service selection
 - **Privacy**: Privacy policy and data handling information
+- **AI Readiness**: Interactive quiz to assess AI readiness with lead capture
 
 ### Shared Components
 - **Header**: Sticky navigation with responsive mobile menu
@@ -51,6 +52,7 @@ This is a modern, full-stack web application for 3 Peat Limited, an AI consultan
 - **users**: User authentication (future expansion)
 - **contact_inquiries**: Contact form submissions with service tracking
 - **newsletter_subscriptions**: Email subscription management
+- **quiz_results**: AI readiness quiz results with lead capture and scoring
 
 ## Data Flow
 
@@ -68,6 +70,14 @@ This is a modern, full-stack web application for 3 Peat Limited, an AI consultan
 3. Data sent to `/api/newsletter` endpoint
 4. Backend checks for duplicates and stores subscription
 5. Confirmation message displayed to user
+
+### AI Readiness Quiz Flow
+1. User starts quiz and answers 24 questions across 6 dimensions
+2. Frontend calculates weighted scores and readiness level
+3. User provides contact information for lead capture
+4. Quiz results and lead data sent to `/api/quiz-result` endpoint
+5. Backend validates and stores comprehensive quiz results
+6. Personalized results displayed with action recommendations
 
 ## External Dependencies
 
@@ -124,6 +134,7 @@ This is a modern, full-stack web application for 3 Peat Limited, an AI consultan
 Changelog:
 - June 30, 2025. Initial setup
 - January 8, 2025. Removed Approach page completely from site navigation and routing
+- January 8, 2025. Added AI Readiness Quiz page with weighted scoring system, lead capture, and comprehensive assessment across 6 dimensions
 ```
 
 ## User Preferences

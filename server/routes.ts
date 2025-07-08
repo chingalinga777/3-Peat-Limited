@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertContactInquirySchema, insertNewsletterSubscriptionSchema } from "@shared/schema";
+import { insertContactInquirySchema, insertNewsletterSubscriptionSchema, insertQuizResultSchema } from "@shared/schema";
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -44,6 +44,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(inquiries);
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch inquiries" });
+    }
+  });
+
+  // Quiz result submission
+  app.post("/api/quiz-result", async (req, res) => {
+    try {
+      const validatedData = insertQuizResultSchema.parse(req.body);
+      const result = await storage.createQuizResult(validatedData);
+      res.json({ success: true, message: "Quiz result saved successfully!" });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ error: "Invalid quiz data", details: error.errors });
+      } else {
+        res.status(500).json({ error: "Failed to save quiz result" });
+      }
     }
   });
 

@@ -1,4 +1,4 @@
-import { users, contactInquiries, newsletterSubscriptions, type User, type InsertUser, type ContactInquiry, type InsertContactInquiry, type NewsletterSubscription, type InsertNewsletterSubscription } from "@shared/schema";
+import { users, contactInquiries, newsletterSubscriptions, quizResults, type User, type InsertUser, type ContactInquiry, type InsertContactInquiry, type NewsletterSubscription, type InsertNewsletterSubscription, type QuizResult, type InsertQuizResult } from "@shared/schema";
 
 export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
@@ -10,23 +10,30 @@ export interface IStorage {
   
   createNewsletterSubscription(subscription: InsertNewsletterSubscription): Promise<NewsletterSubscription>;
   getNewsletterSubscriptions(): Promise<NewsletterSubscription[]>;
+  
+  createQuizResult(result: InsertQuizResult): Promise<QuizResult>;
+  getQuizResults(): Promise<QuizResult[]>;
 }
 
 export class MemStorage implements IStorage {
   private users: Map<number, User>;
   private contactInquiries: Map<number, ContactInquiry>;
   private newsletterSubscriptions: Map<number, NewsletterSubscription>;
+  private quizResults: Map<number, QuizResult>;
   private currentUserId: number;
   private currentInquiryId: number;
   private currentSubscriptionId: number;
+  private currentQuizResultId: number;
 
   constructor() {
     this.users = new Map();
     this.contactInquiries = new Map();
     this.newsletterSubscriptions = new Map();
+    this.quizResults = new Map();
     this.currentUserId = 1;
     this.currentInquiryId = 1;
     this.currentSubscriptionId = 1;
+    this.currentQuizResultId = 1;
   }
 
   async getUser(id: number): Promise<User | undefined> {
@@ -84,6 +91,23 @@ export class MemStorage implements IStorage {
 
   async getNewsletterSubscriptions(): Promise<NewsletterSubscription[]> {
     return Array.from(this.newsletterSubscriptions.values()).sort(
+      (a, b) => b.createdAt.getTime() - a.createdAt.getTime()
+    );
+  }
+
+  async createQuizResult(insertResult: InsertQuizResult): Promise<QuizResult> {
+    const id = this.currentQuizResultId++;
+    const result: QuizResult = { 
+      ...insertResult, 
+      id, 
+      createdAt: new Date() 
+    };
+    this.quizResults.set(id, result);
+    return result;
+  }
+
+  async getQuizResults(): Promise<QuizResult[]> {
+    return Array.from(this.quizResults.values()).sort(
       (a, b) => b.createdAt.getTime() - a.createdAt.getTime()
     );
   }

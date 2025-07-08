@@ -10,6 +10,7 @@ import About from "@/pages/About";
 import Resources from "@/pages/Resources";
 import Contact from "@/pages/Contact";
 import Privacy from "@/pages/Privacy";
+import AIReadiness from "@/pages/AI-Readiness";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 
@@ -25,6 +26,7 @@ function Router() {
           <Route path="/resources" component={Resources} />
           <Route path="/contact" component={Contact} />
           <Route path="/privacy" component={Privacy} />
+          <Route path="/ai-readiness" component={AIReadiness} />
           <Route component={NotFound} />
         </Switch>
       </main>
