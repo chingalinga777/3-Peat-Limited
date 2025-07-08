@@ -163,7 +163,7 @@ const Services = () => {
                   onMouseLeave={() => setHoveredService(null)}
                   onClick={() => scrollToService(index)}
                 >
-                  <div className={`px-4 py-2 rounded-lg transition-all duration-500 ${
+                  <div className={`px-4 py-2 rounded-lg transition-all duration-500 text-lg italic ${
                     hoveredService === index 
                       ? 'bg-white/90 shadow-lg scale-110 text-[#0A2342] font-bold' 
                       : 'bg-transparent text-white font-semibold'
@@ -175,29 +175,7 @@ const Services = () => {
             })}
           </div>
           
-          {/* Service description overlay */}
-          {hoveredService !== null && (
-            <div 
-              className="mt-16 bg-white p-6 rounded-xl shadow-2xl border border-gray-200 max-w-md animate-in slide-in-from-bottom-2 duration-300"
-              onMouseEnter={() => setHoveredService(hoveredService)}
-              onMouseLeave={() => setHoveredService(null)}
-            >
-              <h3 className="font-bold text-xl text-[#0A2342] mb-3">
-                {coreServices[hoveredService].title}
-              </h3>
-              <p className="text-[#333333] text-sm mb-4 leading-relaxed">
-                {coreServices[hoveredService].description}
-              </p>
-              <ul className="space-y-2">
-                {coreServices[hoveredService].features.map((feature, featureIndex) => (
-                  <li key={featureIndex} className="flex items-center text-xs text-[#333333]">
-                    <div className="w-1.5 h-1.5 bg-[#2CA58D] rounded-full mr-2"></div>
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+
         </div>
 
         {/* Detailed Service Sections */}
