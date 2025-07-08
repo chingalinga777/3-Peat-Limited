@@ -11,23 +11,26 @@ import { apiRequest } from "@/lib/queryClient";
 import { z } from "zod";
 import React from "react";
 
-// Core Services Donut Component
-const CoreServicesDonut = () => {
-  const [hoveredService, setHoveredService] = useState(null);
-  const [hoverTimeoutId, setHoverTimeoutId] = useState(null);
-  
+// Core Services Grid Component
+const CoreServicesGrid = () => {
   const coreServices = [
     {
       title: "AI Readiness",
       description: "Assess your organization's current state and develop a strategic roadmap for AI implementation.",
+      icon: "🎯",
+      color: "from-cyan-500 to-blue-600"
     },
     {
       title: "Workflow Automation",
       description: "Streamline your business processes with intelligent automation solutions.",
+      icon: "⚡",
+      color: "from-purple-500 to-pink-600"
     },
     {
       title: "AI Audit",
       description: "Evaluate your AI systems for performance, compliance, and optimization opportunities.",
+      icon: "📊",
+      color: "from-green-500 to-teal-600"
     }
   ];
 
@@ -35,142 +38,40 @@ const CoreServicesDonut = () => {
     window.location.href = '/services';
   };
 
-  const handleMouseEnter = (index) => {
-    if (hoverTimeoutId) {
-      clearTimeout(hoverTimeoutId);
-      setHoverTimeoutId(null);
-    }
-    setHoveredService(index);
-  };
-
-  const handleMouseLeave = () => {
-    const timeoutId = setTimeout(() => {
-      setHoveredService(null);
-    }, 100); // Small delay to prevent flashing
-    setHoverTimeoutId(timeoutId);
-  };
-
-  const cyanShades = ['#22d3ee', '#06b6d4', '#0891b2'];
-
-  const donutSegments = coreServices.map((service, index) => {
-    const startAngle = (index * 120) - 90;
-    const endAngle = ((index + 1) * 120) - 90;
-    const largeArcFlag = 120 > 180 ? 1 : 0;
-    
-    const startAngleRad = (startAngle * Math.PI) / 180;
-    const endAngleRad = (endAngle * Math.PI) / 180;
-    
-    const outerRadius = hoveredService === index ? 160 : 140;
-    const innerRadius = 80;
-    
-    const offsetDistance = hoveredService === index ? 25 : 0;
-    const centerAngle = (startAngle + endAngle) / 2;
-    const centerAngleRad = (centerAngle * Math.PI) / 180;
-    const offsetX = offsetDistance * Math.cos(centerAngleRad);
-    const offsetY = offsetDistance * Math.sin(centerAngleRad);
-    
-    const centerX = 200 + offsetX;
-    const centerY = 200 + offsetY;
-    
-    const x1 = centerX + outerRadius * Math.cos(startAngleRad);
-    const y1 = centerY + outerRadius * Math.sin(startAngleRad);
-    const x2 = centerX + outerRadius * Math.cos(endAngleRad);
-    const y2 = centerY + outerRadius * Math.sin(endAngleRad);
-    
-    const x3 = centerX + innerRadius * Math.cos(endAngleRad);
-    const y3 = centerY + innerRadius * Math.sin(endAngleRad);
-    const x4 = centerX + innerRadius * Math.cos(startAngleRad);
-    const y4 = centerY + innerRadius * Math.sin(startAngleRad);
-    
-    const pathData = [
-      `M ${x1} ${y1}`,
-      `A ${outerRadius} ${outerRadius} 0 ${largeArcFlag} 1 ${x2} ${y2}`,
-      `L ${x3} ${y3}`,
-      `A ${innerRadius} ${innerRadius} 0 ${largeArcFlag} 0 ${x4} ${y4}`,
-      'Z'
-    ].join(' ');
-    
-    return (
-      <g key={index}>
-        <path
-          d={pathData}
-          fill={cyanShades[index]}
-          stroke="none"
-          className="transition-all duration-500 cursor-pointer"
-          style={{
-            opacity: hoveredService === null || hoveredService === index ? 1 : 0.4,
-            filter: hoveredService === index ? 'drop-shadow(0 10px 20px rgba(0,0,0,0.2))' : 'none'
-          }}
-          onMouseEnter={() => handleMouseEnter(index)}
-          onMouseLeave={handleMouseLeave}
-          onClick={navigateToServices}
-        />
-        <path
-          d={pathData}
-          fill="transparent"
-          stroke="transparent"
-          strokeWidth="20"
-          className="cursor-pointer"
-          onMouseEnter={() => handleMouseEnter(index)}
-          onMouseLeave={handleMouseLeave}
-          onClick={navigateToServices}
-        />
-      </g>
-    );
-  });
-
   return (
-    <div className="flex flex-col items-center mb-8 relative min-h-[500px]">
-      <div className="relative hidden md:block">
-        <svg width="400" height="400" className="overflow-visible">
-          {donutSegments}
-        </svg>
-        
-
-        
-        {coreServices.map((service, index) => {
-          const angle = (index * 120) + 60 - 90;
-          const baseRadius = 220;
-          const hoverRadius = 260; // Move further out when hovered
-          const radius = hoveredService === index ? hoverRadius : baseRadius;
-          const x = 200 + radius * Math.cos((angle * Math.PI) / 180);
-          const y = 200 + radius * Math.sin((angle * Math.PI) / 180);
-          
-          return (
-            <div
-              key={index}
-              className="absolute transform -translate-x-1/2 -translate-y-1/2 text-center cursor-pointer"
-              style={{ left: x, top: y }}
-              onMouseEnter={() => handleMouseEnter(index)}
-              onMouseLeave={handleMouseLeave}
-              onClick={navigateToServices}
-            >
-              <div className={`px-4 py-2 rounded-lg transition-all duration-500 text-lg italic bg-transparent text-white ${
-                hoveredService === index 
-                  ? 'scale-110 font-bold' 
-                  : 'font-semibold'
-              }`}>
-                {service.title}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-      
-      {/* Mobile-friendly service list */}
-      <div className="md:hidden w-full max-w-md space-y-4">
+    <div className="w-full max-w-6xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {coreServices.map((service, index) => (
           <div 
             key={index}
-            className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20 cursor-pointer hover:bg-white/20 transition-all duration-300"
+            className="group cursor-pointer"
             onClick={navigateToServices}
           >
-            <h3 className="text-lg font-bold text-white italic mb-2">{service.title}</h3>
-            <p className="text-sm text-gray-200">{service.description}</p>
+            <div className="relative bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all duration-300 transform hover:scale-105 hover:shadow-2xl">
+              {/* Gradient overlay */}
+              <div className={`absolute inset-0 bg-gradient-to-br ${service.color} opacity-0 group-hover:opacity-10 rounded-xl transition-opacity duration-300`} />
+              
+              {/* Icon */}
+              <div className="text-4xl mb-4 text-center">
+                {service.icon}
+              </div>
+              
+              {/* Title */}
+              <h3 className="text-xl font-bold text-white italic mb-3 text-center group-hover:text-cyan-300 transition-colors duration-300">
+                {service.title}
+              </h3>
+              
+              {/* Description */}
+              <p className="text-gray-200 text-sm leading-relaxed text-center">
+                {service.description}
+              </p>
+              
+              {/* Hover indicator */}
+              <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-1 bg-gradient-to-r from-cyan-400 to-blue-500 group-hover:w-full transition-all duration-300 rounded-full" />
+            </div>
           </div>
         ))}
       </div>
-
     </div>
   );
 };
@@ -307,7 +208,7 @@ const Home = () => {
             
           </div>
           
-          <CoreServicesDonut />
+          <CoreServicesGrid />
           
           {/* Receive a Proposal Button */}
           <div className="text-center mt-12">
