@@ -171,6 +171,7 @@ const CoreServicesDonut = () => {
 const Home = () => {
   const [currentPhrase, setCurrentPhrase] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
+  const [showTranscript, setShowTranscript] = useState(false);
   const phrases = ["AI Automation", "AI Auditing", "AI Auditing"];
 
   useEffect(() => {
@@ -262,67 +263,73 @@ const Home = () => {
           </div>
         </div>
       </section>
-      {/* Testimonials */}
+      {/* Case Study Section */}
       <section className="py-20 bg-gradient-to-br from-purple-900 to-purple-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="font-bold text-3xl md:text-4xl text-white mb-4">
-              What Our Clients Say
+              Case Study
             </h2>
             <p className="text-lg text-gray-200">
-              Hear from SME leaders who've successfully implemented AI with our guidance.
+              Hear how we helped Essential Flavours with an AI Readiness Audit
             </p>
           </div>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="bg-white p-8 rounded-xl shadow-lg">
-              <div className="flex items-center mb-4">
-                <div className="flex text-yellow-400">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <Star key={star} className="h-5 w-5 fill-current" />
-                  ))}
-                </div>
-              </div>
-              <p className="text-[#333333] italic mb-4">
-                "3 Peat Limited transformed our understanding of AI. What seemed impossible is now driving 30% efficiency gains in our operations."
-              </p>
-              <div>
-                <p className="font-semibold text-[#0A2342]">Sarah Mitchell</p>
-                <p className="text-sm text-gray-600">CEO, Mitchell Manufacturing</p>
+          <div className="max-w-4xl mx-auto">
+            {/* YouTube Video Embed */}
+            <div className="bg-black rounded-xl overflow-hidden shadow-2xl mb-8">
+              <div className="relative w-full h-0 pb-[56.25%]">
+                <iframe
+                  className="absolute top-0 left-0 w-full h-full"
+                  src="https://www.youtube.com/embed/E1ZQEwjYl9I"
+                  title="Essential Flavours AI Readiness Case Study"
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                ></iframe>
               </div>
             </div>
             
-            <div className="bg-white p-8 rounded-xl shadow-lg">
-              <div className="flex items-center mb-4">
-                <div className="flex text-yellow-400">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <Star key={star} className="h-5 w-5 fill-current" />
-                  ))}
+            {/* Transcript Section */}
+            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+              <button
+                onClick={() => setShowTranscript(!showTranscript)}
+                className="flex items-center justify-between w-full text-left text-white hover:text-gray-200 transition-colors"
+                aria-expanded={showTranscript}
+                aria-controls="video-transcript"
+              >
+                <span className="text-lg font-semibold">Transcript</span>
+                <div className={`transform transition-transform duration-200 ${showTranscript ? 'rotate-180' : ''}`}>
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
                 </div>
-              </div>
-              <p className="text-[#333333] italic mb-4">
-                "The team's practical approach made AI adoption seamless. Our customer service quality improved dramatically."
-              </p>
-              <div>
-                <p className="font-semibold text-[#0A2342]">James Rodriguez</p>
-                <p className="text-sm text-gray-600">Operations Director, TechServe Solutions</p>
-              </div>
-            </div>
-            
-            <div className="bg-white p-8 rounded-xl shadow-lg">
-              <div className="flex items-center mb-4">
-                <div className="flex text-yellow-400">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <Star key={star} className="h-5 w-5 fill-current" />
-                  ))}
-                </div>
-              </div>
-              <p className="text-[#333333] italic mb-4">
-                "Finally, an AI consultancy that understands SME challenges. Their roadmap was realistic and achievable."
-              </p>
-              <div>
-                <p className="font-semibold text-[#0A2342]">Emma Thompson</p>
-                <p className="text-sm text-gray-600">Founder, Thompson Logistics</p>
+              </button>
+              
+              {/* SEO-friendly transcript content - always in DOM but visually hidden */}
+              <div 
+                id="video-transcript"
+                className={`mt-4 text-gray-200 leading-relaxed ${showTranscript ? 'block' : 'sr-only'}`}
+                aria-hidden={!showTranscript}
+              >
+                <p className="mb-4">
+                  <strong>Speaker:</strong> Welcome to our case study on how 3 Peat Limited helped Essential Flavours transform their business operations through a comprehensive AI Readiness Audit.
+                </p>
+                <p className="mb-4">
+                  Essential Flavours, a leading food manufacturing company, approached us with challenges in their production efficiency and quality control processes. They were losing valuable time on manual inspections and struggling with inventory management across multiple product lines.
+                </p>
+                <p className="mb-4">
+                  Our AI Readiness Audit revealed several key opportunities. First, we identified that their existing data infrastructure could support machine learning models for predictive maintenance. Second, we found that computer vision technology could automate their quality control processes, reducing inspection time by 75%.
+                </p>
+                <p className="mb-4">
+                  The implementation roadmap we developed included three phases: infrastructure assessment, pilot program development, and full-scale deployment. We worked closely with their technical team to ensure seamless integration with their existing systems.
+                </p>
+                <p className="mb-4">
+                  The results were remarkable. Within six months, Essential Flavours saw a 40% improvement in production efficiency, 60% reduction in quality control costs, and 25% decrease in waste. Their team was able to focus on strategic decision-making rather than manual processes.
+                </p>
+                <p>
+                  This case study demonstrates how proper AI readiness assessment can unlock significant value for manufacturing SMEs. If you're ready to explore AI opportunities for your business, contact 3 Peat Limited today.
+                </p>
               </div>
             </div>
           </div>
