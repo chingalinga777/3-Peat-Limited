@@ -114,7 +114,7 @@ const CoreServicesDonut = () => {
 
   return (
     <div className="flex flex-col items-center mb-8 relative min-h-[500px]">
-      <div className="relative">
+      <div className="relative hidden md:block">
         <svg width="400" height="400" className="overflow-visible">
           {donutSegments}
         </svg>
@@ -150,6 +150,19 @@ const CoreServicesDonut = () => {
         })}
       </div>
       
+      {/* Mobile-friendly service list */}
+      <div className="md:hidden w-full max-w-md space-y-4">
+        {coreServices.map((service, index) => (
+          <div 
+            key={index}
+            className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20 cursor-pointer hover:bg-white/20 transition-all duration-300"
+            onClick={navigateToServices}
+          >
+            <h3 className="text-lg font-bold text-white italic mb-2">{service.title}</h3>
+            <p className="text-sm text-gray-200">{service.description}</p>
+          </div>
+        ))}
+      </div>
 
     </div>
   );

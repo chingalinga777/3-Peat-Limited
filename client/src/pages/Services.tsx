@@ -148,8 +148,8 @@ const Services = () => {
           </p>
         </div>
 
-        {/* Interactive Donut */}
-        <div className="flex flex-col items-center mb-16 relative min-h-[600px]">
+        {/* Interactive Donut - Hidden on mobile */}
+        <div className="hidden md:flex flex-col items-center mb-16 relative min-h-[600px]">
           <div className="relative">
             <svg 
               width="400" 
@@ -192,6 +192,23 @@ const Services = () => {
           </div>
           
 
+        </div>
+
+        {/* Mobile-friendly service navigation */}
+        <div className="md:hidden flex flex-col items-center mb-16 space-y-4">
+          <h2 className="text-2xl font-bold text-white mb-6">Our Core Services</h2>
+          <div className="w-full max-w-md space-y-4">
+            {coreServices.map((service, index) => (
+              <div 
+                key={index}
+                className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20 cursor-pointer hover:bg-white/20 transition-all duration-300"
+                onClick={() => scrollToService(index)}
+              >
+                <h3 className="text-lg font-bold text-white italic mb-2">{service.title}</h3>
+                <p className="text-sm text-gray-200">{service.description}</p>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Detailed Service Sections */}
