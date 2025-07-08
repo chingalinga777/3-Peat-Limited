@@ -297,7 +297,7 @@ const AIROICalculator = () => {
                       <Select value={calculationInputs.industry} onValueChange={(value) => 
                         setCalculationInputs({...calculationInputs, industry: value})
                       }>
-                        <SelectTrigger className="bg-white/10 border-white/20 text-white">
+                        <SelectTrigger className="bg-white/10 border-white/20 text-white [&>span]:text-white">
                           <SelectValue placeholder="Select your industry" />
                         </SelectTrigger>
                         <SelectContent>
@@ -319,7 +319,7 @@ const AIROICalculator = () => {
                         placeholder="e.g., Invoice Processing, Customer Support Tickets, Data Entry"
                         value={calculationInputs.processName}
                         onChange={(e) => setCalculationInputs({...calculationInputs, processName: e.target.value})}
-                        className="bg-white/10 border-white/20 text-white placeholder-gray-400"
+                        className="bg-white/10 border-white/20 text-white placeholder-white/60"
                       />
                     </div>
                   </div>
@@ -352,7 +352,7 @@ const AIROICalculator = () => {
                       <Select value={calculationInputs.frequency} onValueChange={(value) => 
                         setCalculationInputs({...calculationInputs, frequency: value})
                       }>
-                        <SelectTrigger className="bg-white/10 border-white/20 text-white">
+                        <SelectTrigger className="bg-white/10 border-white/20 text-white [&>span]:text-white">
                           <SelectValue placeholder="Select frequency" />
                         </SelectTrigger>
                         <SelectContent>
@@ -616,9 +616,8 @@ const AIROICalculator = () => {
             {currentStep > 0 && currentStep < 5 && (
               <div className="flex justify-between mt-8">
                 <Button
-                  variant="outline"
                   onClick={handlePreviousStep}
-                  className="border-white/20 text-white hover:bg-white/10"
+                  className="bg-purple-800 hover:bg-purple-700 text-white border-0"
                 >
                   Previous
                 </Button>
