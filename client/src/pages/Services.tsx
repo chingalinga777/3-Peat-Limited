@@ -1,44 +1,32 @@
 import { Link } from "wouter";
-import { Search, Route, Wrench, GraduationCap, Headphones, Shield } from "lucide-react";
+import { Search, Cog, ClipboardCheck, ChevronRight, ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useState } from "react";
 
 const Services = () => {
-  const services = [
+  const [designOption, setDesignOption] = useState(1);
+  
+  const coreServices = [
     {
       icon: Search,
-      title: "AI Readiness Assessment",
-      description: "Comprehensive evaluation of your business processes, data infrastructure, and team capabilities to identify AI opportunities.",
-      features: ["Process analysis", "Data quality review", "Technology gap analysis", "ROI projections"]
+      title: "AI Readiness",
+      description: "Comprehensive evaluation of your business processes, data infrastructure, and team capabilities to identify AI opportunities and readiness.",
+      features: ["Process analysis", "Data quality review", "Technology gap analysis", "ROI projections"],
+      color: "from-blue-500 to-purple-600"
     },
     {
-      icon: Route,
-      title: "AI Strategy Development",
-      description: "Custom AI roadmaps that align with your business goals, budget constraints, and growth timeline.",
-      features: ["Strategic planning", "Technology selection", "Implementation timeline", "Risk mitigation"]
+      icon: Cog,
+      title: "Workflow Automation",
+      description: "Design and implement automated workflows that streamline your operations and reduce manual tasks while maintaining quality.",
+      features: ["Process mapping", "Automation design", "System integration", "Performance optimization"],
+      color: "from-green-500 to-teal-600"
     },
     {
-      icon: Wrench,
-      title: "AI Implementation",
-      description: "Hands-on implementation of AI solutions with minimal disruption to your daily operations.",
-      features: ["System integration", "Pilot programs", "Quality assurance", "Performance monitoring"]
-    },
-    {
-      icon: GraduationCap,
-      title: "Team Training",
-      description: "Comprehensive training programs to ensure your team can effectively use and maintain AI systems.",
-      features: ["Custom workshops", "Hands-on practice", "Best practices guide", "Certification programs"]
-    },
-    {
-      icon: Headphones,
-      title: "Ongoing Support",
-      description: "Continuous support and optimization to ensure your AI solutions deliver maximum value over time.",
-      features: ["24/7 technical support", "Regular optimization", "System updates", "Performance reports"]
-    },
-    {
-      icon: Shield,
-      title: "AI Ethics & Compliance",
-      description: "Ensure your AI implementations meet ethical standards and regulatory requirements.",
-      features: ["Ethics framework", "Compliance audits", "Data privacy", "Risk assessment"]
+      icon: ClipboardCheck,
+      title: "AI Audit",
+      description: "Thorough review of existing AI systems and processes to ensure they're delivering value, operating efficiently, and meeting compliance standards.",
+      features: ["Performance assessment", "Compliance review", "Security audit", "Optimization recommendations"],
+      color: "from-orange-500 to-red-600"
     }
   ];
 
