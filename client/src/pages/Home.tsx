@@ -39,7 +39,7 @@ const Home = () => {
       {/* Services Overview */}
       <section className="py-20 bg-gradient-to-br from-purple-900 to-purple-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="max-w-4xl mx-auto">
             <div>
               <h2 className="font-bold text-3xl md:text-4xl text-white mb-6">
                 Comprehensive AI Readiness Services
@@ -81,13 +81,7 @@ const Home = () => {
               </Link>
             </div>
             
-            <div className="relative">
-              <img 
-                src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
-                alt="Business professionals working together on strategic planning" 
-                className="rounded-xl shadow-lg w-full h-auto"
-              />
-            </div>
+            
           </div>
         </div>
       </section>
