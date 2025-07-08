@@ -99,10 +99,7 @@ const AIReadiness = () => {
 
   const saveQuizResultMutation = useMutation({
     mutationFn: async (data: any) => {
-      return await apiRequest("/api/quiz-result", {
-        method: "POST",
-        body: JSON.stringify(data),
-      });
+      return await apiRequest("POST", "/api/quiz-result", data);
     },
     onSuccess: () => {
       toast({
