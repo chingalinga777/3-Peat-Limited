@@ -65,7 +65,7 @@ const Services = () => {
     const innerRadius = 80;
     
     // Calculate offset for breakaway effect
-    const offsetDistance = hoveredService === index ? 25 : 0;
+    const offsetDistance = hoveredService === index ? 35 : 0;
     const centerAngle = (startAngle + endAngle) / 2;
     const centerAngleRad = (centerAngle * Math.PI) / 180;
     const offsetX = offsetDistance * Math.cos(centerAngleRad);
@@ -148,9 +148,11 @@ const Services = () => {
             {/* Service titles positioned around the donut */}
             {coreServices.map((service, index) => {
               const angle = (index * 120) + 60 - 90; // Center of each segment
-              const labelRadius = 220;
-              const x = 200 + labelRadius * Math.cos((angle * Math.PI) / 180);
-              const y = 200 + labelRadius * Math.sin((angle * Math.PI) / 180);
+              const baseRadius = 220;
+              const hoverRadius = 280; // Move further out when hovered
+              const radius = hoveredService === index ? hoverRadius : baseRadius;
+              const x = 200 + radius * Math.cos((angle * Math.PI) / 180);
+              const y = 200 + radius * Math.sin((angle * Math.PI) / 180);
               
               return (
                 <div
@@ -163,8 +165,8 @@ const Services = () => {
                 >
                   <div className={`px-4 py-2 rounded-lg transition-all duration-500 ${
                     hoveredService === index 
-                      ? 'bg-white shadow-lg scale-110 text-[#0A2342] font-bold' 
-                      : 'bg-gray-100 text-[#333333] font-semibold'
+                      ? 'bg-white/90 shadow-lg scale-110 text-[#0A2342] font-bold' 
+                      : 'bg-transparent text-white font-semibold'
                   }`}>
                     {service.title}
                   </div>
