@@ -27,8 +27,8 @@ const CoreServicesGrid = () => {
       color: "from-purple-500 to-pink-600"
     },
     {
-      title: "AI Audit",
-      description: "Evaluate your AI systems for performance, compliance, and optimization opportunities.",
+      title: "AI Education",
+      description: "Bespoke face to face or virtual programs designed for senior management leadership teams.",
       icon: BarChart3,
       color: "from-green-500 to-teal-600"
     }
