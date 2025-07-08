@@ -36,52 +36,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Value Proposition Section */}
-      <section className="py-20 bg-gradient-to-br from-purple-900 to-purple-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="font-bold text-3xl md:text-4xl text-white mb-4">
-              Why Choose 3 Peat Limited?
-            </h2>
-            <p className="text-lg text-gray-200 max-w-3xl mx-auto">
-              We understand that AI can feel overwhelming. That's why we've built our consultancy around making AI accessible, practical, and profitable for SMEs.
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
-              <div className="text-[#2CA58D] mb-4">
-                <Handshake className="h-12 w-12" />
-              </div>
-              <h3 className="font-semibold text-xl text-[#0A2342] mb-4">Trusted Partnership</h3>
-              <p className="text-[#333333]">
-                We work alongside your team, not as external consultants. Your success is our mission, and we're committed to long-term partnerships.
-              </p>
-            </div>
-            
-            <div className="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
-              <div className="text-[#2CA58D] mb-4">
-                <ServerCog className="h-12 w-12" />
-              </div>
-              <h3 className="font-semibold text-xl text-[#0A2342] mb-4">Practical Solutions</h3>
-              <p className="text-[#333333]">
-                No buzzwords or theoretical concepts. We deliver concrete, implementable AI solutions that drive real business results.
-              </p>
-            </div>
-            
-            <div className="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
-              <div className="text-[#2CA58D] mb-4">
-                <TrendingUp className="h-12 w-12" />
-              </div>
-              <h3 className="font-semibold text-xl text-[#0A2342] mb-4">Measurable ROI</h3>
-              <p className="text-[#333333]">
-                Every AI implementation we recommend comes with clear metrics and expected returns on your investment.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Services Overview */}
       <section className="py-20 bg-gradient-to-br from-purple-900 to-purple-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
