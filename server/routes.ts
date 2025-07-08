@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertContactInquirySchema, insertNewsletterSubscriptionSchema, insertQuizResultSchema } from "@shared/schema";
+import { insertContactInquirySchema, insertNewsletterSubscriptionSchema, insertQuizResultSchema, insertProposalRequestSchema } from "@shared/schema";
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -58,6 +58,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
         res.status(400).json({ error: "Invalid quiz data", details: error.errors });
       } else {
         res.status(500).json({ error: "Failed to save quiz result" });
+      }
+    }
+  });
+
+  // Proposal request submission
+  app.post("/api/proposal-request", async (req, res) => {
+    try {
+      const validatedData = insertProposalRequestSchema.parse(req.body);
+      const request = await storage.createProposalRequest(validatedData);
+      res.json({ success: true, message: "Proposal request submitted successfully! We'll contact you within 24 hours." });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ error: "Invalid proposal data", details: error.errors });
+      } else {
+        res.status(500).json({ error: "Failed to submit proposal request" });
       }
     }
   });

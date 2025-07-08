@@ -1,4 +1,4 @@
-import { users, contactInquiries, newsletterSubscriptions, quizResults, type User, type InsertUser, type ContactInquiry, type InsertContactInquiry, type NewsletterSubscription, type InsertNewsletterSubscription, type QuizResult, type InsertQuizResult } from "@shared/schema";
+import { users, contactInquiries, newsletterSubscriptions, quizResults, proposalRequests, type User, type InsertUser, type ContactInquiry, type InsertContactInquiry, type NewsletterSubscription, type InsertNewsletterSubscription, type QuizResult, type InsertQuizResult, type ProposalRequest, type InsertProposalRequest } from "@shared/schema";
 
 export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
@@ -13,6 +13,9 @@ export interface IStorage {
   
   createQuizResult(result: InsertQuizResult): Promise<QuizResult>;
   getQuizResults(): Promise<QuizResult[]>;
+  
+  createProposalRequest(request: InsertProposalRequest): Promise<ProposalRequest>;
+  getProposalRequests(): Promise<ProposalRequest[]>;
 }
 
 export class MemStorage implements IStorage {
@@ -20,20 +23,24 @@ export class MemStorage implements IStorage {
   private contactInquiries: Map<number, ContactInquiry>;
   private newsletterSubscriptions: Map<number, NewsletterSubscription>;
   private quizResults: Map<number, QuizResult>;
+  private proposalRequests: Map<number, ProposalRequest>;
   private currentUserId: number;
   private currentInquiryId: number;
   private currentSubscriptionId: number;
   private currentQuizResultId: number;
+  private currentProposalRequestId: number;
 
   constructor() {
     this.users = new Map();
     this.contactInquiries = new Map();
     this.newsletterSubscriptions = new Map();
     this.quizResults = new Map();
+    this.proposalRequests = new Map();
     this.currentUserId = 1;
     this.currentInquiryId = 1;
     this.currentSubscriptionId = 1;
     this.currentQuizResultId = 1;
+    this.currentProposalRequestId = 1;
   }
 
   async getUser(id: number): Promise<User | undefined> {
@@ -108,6 +115,23 @@ export class MemStorage implements IStorage {
 
   async getQuizResults(): Promise<QuizResult[]> {
     return Array.from(this.quizResults.values()).sort(
+      (a, b) => b.createdAt.getTime() - a.createdAt.getTime()
+    );
+  }
+
+  async createProposalRequest(insertRequest: InsertProposalRequest): Promise<ProposalRequest> {
+    const id = this.currentProposalRequestId++;
+    const request: ProposalRequest = { 
+      ...insertRequest, 
+      id, 
+      createdAt: new Date() 
+    };
+    this.proposalRequests.set(id, request);
+    return request;
+  }
+
+  async getProposalRequests(): Promise<ProposalRequest[]> {
+    return Array.from(this.proposalRequests.values()).sort(
       (a, b) => b.createdAt.getTime() - a.createdAt.getTime()
     );
   }

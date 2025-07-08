@@ -1,4 +1,4 @@
-import { pgTable, text, serial, integer, boolean, timestamp } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, boolean, timestamp, numeric } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -43,6 +43,51 @@ export const quizResults = pgTable("quiz_results", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
+export const proposalRequests = pgTable("proposal_requests", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").notNull(),
+  role: text("role").notNull(),
+  companyName: text("company_name").notNull(),
+  companyWebsite: text("company_website"),
+  companySize: text("company_size").notNull(),
+  annualRevenue: text("annual_revenue").notNull(),
+  projectBudget: text("project_budget").notNull(),
+  interestedServices: text("interested_services").array().notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const roiCalculatorResults = pgTable("roi_calculator_results", {
+  id: serial("id").primaryKey(),
+  // Lead information
+  name: text("name").notNull(),
+  company: text("company").notNull(),
+  email: text("email").notNull(),
+  // Calculation inputs
+  industry: text("industry").notNull(),
+  processName: text("process_name").notNull(),
+  timePerProcess: numeric("time_per_process").notNull(),
+  frequency: text("frequency").notNull(),
+  employeesInvolved: integer("employees_involved").notNull(),
+  averageHourlyWage: numeric("average_hourly_wage").notNull(),
+  currentErrorRate: numeric("current_error_rate").notNull(),
+  implementationCost: numeric("implementation_cost").notNull(),
+  maintenanceCost: numeric("maintenance_cost").notNull(),
+  automationLevel: numeric("automation_level").notNull(),
+  errorReduction: numeric("error_reduction").notNull(),
+  speedImprovement: numeric("speed_improvement").notNull(),
+  // Calculation results
+  roiPercentage: numeric("roi_percentage").notNull(),
+  paybackPeriodMonths: numeric("payback_period_months").notNull(),
+  totalAnnualSavings: numeric("total_annual_savings").notNull(),
+  threeYearNetBenefit: numeric("three_year_net_benefit").notNull(),
+  hoursSavedPerWeek: numeric("hours_saved_per_week").notNull(),
+  processSpeedImprovement: numeric("process_speed_improvement").notNull(),
+  employeeProductivityIncrease: numeric("employee_productivity_increase").notNull(),
+  industryBenchmark: text("industry_benchmark").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
   password: true,
@@ -63,6 +108,16 @@ export const insertQuizResultSchema = createInsertSchema(quizResults).omit({
   createdAt: true,
 });
 
+export const insertProposalRequestSchema = createInsertSchema(proposalRequests).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertRoiCalculatorResultSchema = createInsertSchema(roiCalculatorResults).omit({
+  id: true,
+  createdAt: true,
+});
+
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
 export type ContactInquiry = typeof contactInquiries.$inferSelect;
@@ -71,3 +126,5 @@ export type NewsletterSubscription = typeof newsletterSubscriptions.$inferSelect
 export type InsertNewsletterSubscription = z.infer<typeof insertNewsletterSubscriptionSchema>;
 export type QuizResult = typeof quizResults.$inferSelect;
 export type InsertQuizResult = z.infer<typeof insertQuizResultSchema>;
+export type ProposalRequest = typeof proposalRequests.$inferSelect;
+export type InsertProposalRequest = z.infer<typeof insertProposalRequestSchema>;
