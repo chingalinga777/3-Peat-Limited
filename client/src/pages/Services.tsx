@@ -57,6 +57,49 @@ const Services = () => {
           <p className="text-xl text-gray-200 max-w-3xl mx-auto">3 Peat provides comprehensive AI solutions to transform your business operations and drive growth</p>
         </div>
 
+        {/* What We Are / What We Are Not Section */}
+        <div className="max-w-6xl mx-auto mb-16">
+          <div className="grid md:grid-cols-2 gap-12">
+            {/* What We Are */}
+            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-8 border border-white/20">
+              <h2 className="text-2xl font-bold text-white mb-6">What We Are</h2>
+              <ul className="space-y-4">
+                <li className="flex items-start text-gray-200">
+                  <div className="w-2 h-2 bg-[#2CA58D] rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  Real consultants with over 30 years of corporate experience
+                </li>
+                <li className="flex items-start text-gray-200">
+                  <div className="w-2 h-2 bg-[#2CA58D] rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  Problem solvers who utilise AI technologies to help with real world challenges
+                </li>
+                <li className="flex items-start text-gray-200">
+                  <div className="w-2 h-2 bg-[#2CA58D] rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  Business owners; we've faced the same issues as other SMEs and help other navigate the way forward
+                </li>
+              </ul>
+            </div>
+
+            {/* What We Are Not */}
+            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-8 border border-white/20">
+              <h2 className="text-2xl font-bold text-white mb-6">What We Are Not</h2>
+              <ul className="space-y-4">
+                <li className="flex items-start text-gray-200">
+                  <div className="w-2 h-2 bg-red-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  Not Software Developers: Our consultants view your organisation's issues from a business lense
+                </li>
+                <li className="flex items-start text-gray-200">
+                  <div className="w-2 h-2 bg-red-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  Not affiliated to any AI tech stacks, we just focus on providing the best solutions for your business
+                </li>
+                <li className="flex items-start text-gray-200">
+                  <div className="w-2 h-2 bg-red-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  Not Pie in the Sky consultants: Our engagements deliver immediate implementable actions
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
         
 
         {/* Mobile-friendly service navigation */}
