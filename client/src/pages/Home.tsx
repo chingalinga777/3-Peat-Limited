@@ -72,8 +72,7 @@ const CoreServicesDonut = () => {
         <path
           d={pathData}
           fill={cyanShades[index]}
-          stroke="white"
-          strokeWidth="4"
+          stroke="none"
           className="transition-all duration-500 cursor-pointer"
           style={{
             opacity: hoveredService === null || hoveredService === index ? 1 : 0.4,
@@ -104,11 +103,7 @@ const CoreServicesDonut = () => {
           {donutSegments}
         </svg>
         
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div className="text-center bg-white rounded-full w-32 h-32 flex flex-col items-center justify-center shadow-lg border-4 border-white">
-            <div className="text-sm font-bold text-[#0A2342] leading-tight">Core Services</div>
-          </div>
-        </div>
+
         
         {coreServices.map((service, index) => {
           const angle = (index * 120) + 60 - 90;
@@ -119,8 +114,11 @@ const CoreServicesDonut = () => {
           return (
             <div
               key={index}
-              className="absolute transform -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none"
+              className="absolute transform -translate-x-1/2 -translate-y-1/2 text-center cursor-pointer"
               style={{ left: x, top: y }}
+              onMouseEnter={() => setHoveredService(index)}
+              onMouseLeave={() => setHoveredService(null)}
+              onClick={navigateToServices}
             >
               <div className={`px-4 py-2 rounded-lg transition-all duration-500 ${
                 hoveredService === index 
@@ -135,7 +133,11 @@ const CoreServicesDonut = () => {
       </div>
       
       {hoveredService !== null && (
-        <div className="mt-8 bg-white p-6 rounded-xl shadow-2xl border border-gray-200 max-w-md animate-in slide-in-from-bottom-2 duration-300">
+        <div 
+          className="mt-16 bg-white p-6 rounded-xl shadow-2xl border border-gray-200 max-w-md animate-in slide-in-from-bottom-2 duration-300"
+          onMouseEnter={() => setHoveredService(hoveredService)}
+          onMouseLeave={() => setHoveredService(null)}
+        >
           <h3 className="font-bold text-xl text-[#0A2342] mb-3">
             {coreServices[hoveredService].title}
           </h3>
