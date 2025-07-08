@@ -8,7 +8,7 @@ const Services = () => {
   const coreServices = [
     {
       title: "AI Readiness",
-      description: "Assess your organization's current state and develop a strategic roadmap for AI implementation.",
+      description: "What is it? 3 Peat will assess your organization's current state of operations and develop a strategic roadmap for AI implementation, only for parts where it is deemed necessary",
       features: [
         "Comprehensive AI maturity assessment",
         "Strategic roadmap development",
@@ -54,9 +54,7 @@ const Services = () => {
       <div className="container mx-auto px-4 py-20">
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold text-white mb-4">Our Services</h1>
-          <p className="text-xl text-gray-200 max-w-3xl mx-auto">
-            Comprehensive AI solutions to transform your business operations and drive growth
-          </p>
+          <p className="text-xl text-gray-200 max-w-3xl mx-auto">3 Peat provides comprehensive AI solutions to transform your business operations and drive growth</p>
         </div>
 
         
