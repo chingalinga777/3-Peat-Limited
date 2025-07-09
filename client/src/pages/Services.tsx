@@ -74,7 +74,7 @@ const Services = () => {
                 </li>
                 <li className="flex items-start text-gray-200">
                   <div className="w-2 h-2 bg-[#2CA58D] rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                  Business owners; we've faced the same issues as other SMEs and help other navigate the way forward
+                  Business owners; we've faced the same issues as other SMEs and help others navigate the way forward
                 </li>
               </ul>
             </div>
@@ -127,49 +127,91 @@ const Services = () => {
                 <h2 className="text-3xl font-bold text-white mb-6">{service.title}</h2>
                 <p className="text-xl text-gray-200 mb-8">{service.description}</p>
                 
-                <div className="grid md:grid-cols-2 gap-8">
+                {index === 0 ? (
+                  // Timeline for AI Readiness service
                   <div>
-                    <h3 className="text-xl font-semibold text-white mb-4">Key Benefits</h3>
-                    <ul className="space-y-3">
-                      {service.features.map((feature, featureIndex) => (
-                        <li key={featureIndex} className="flex items-start text-gray-200">
-                          <div className="w-2 h-2 bg-[#2CA58D] rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  
-                  <div>
-                    <h3 className="text-xl font-semibold text-white mb-4">What You Get</h3>
-                    <div className="space-y-3 text-gray-200">
-                      {index === 0 && (
-                        <>
-                          <p>• Comprehensive AI readiness assessment</p>
-                          <p>• Strategic roadmap for AI implementation</p>
-                          <p>• Team training and change management</p>
-                          <p>• Ongoing support and optimization</p>
-                        </>
-                      )}
-                      {index === 1 && (
-                        <>
-                          <p>• Process analysis and optimization</p>
-                          <p>• Custom automation solutions</p>
-                          <p>• Integration with existing systems</p>
-                          <p>• Performance monitoring and reporting</p>
-                        </>
-                      )}
-                      {index === 2 && (
-                        <>
-                          <p>• In-depth AI capability assessment</p>
-                          <p>• Risk analysis and mitigation strategies</p>
-                          <p>• Compliance and governance framework</p>
-                          <p>• Actionable improvement recommendations</p>
-                        </>
-                      )}
+                    <h3 className="text-2xl font-semibold text-white mb-8 text-center">Typical AI Readiness Consult</h3>
+                    <div className="relative max-w-3xl mx-auto">
+                      {/* Timeline line */}
+                      <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-[#2ca58d]"></div>
+                      
+                      <div className="space-y-12">
+                        {/* Stage 1 */}
+                        <div className="relative flex items-start">
+                          <div className="flex-shrink-0 w-16 h-16 bg-[#2ca58d] rounded-full flex items-center justify-center text-white font-bold text-xl">
+                            1
+                          </div>
+                          <div className="ml-6 flex-1">
+                            <h4 className="text-xl font-semibold text-white mb-2">Scoping and stakeholder interviews</h4>
+                            <p className="text-[#2ca58d] font-medium mb-2">2-5 days</p>
+                            <p className="text-gray-200">Initial assessment of your business needs, stakeholder alignment, and project scope definition.</p>
+                          </div>
+                        </div>
+                        
+                        {/* Stage 2 */}
+                        <div className="relative flex items-start">
+                          <div className="flex-shrink-0 w-16 h-16 bg-[#2ca58d] rounded-full flex items-center justify-center text-white font-bold text-xl">
+                            2
+                          </div>
+                          <div className="ml-6 flex-1">
+                            <h4 className="text-xl font-semibold text-white mb-2">Database and Systems Analysis</h4>
+                            <p className="text-[#2ca58d] font-medium mb-2">4-7 days</p>
+                            <p className="text-gray-200">Comprehensive evaluation of your current technology infrastructure and data readiness for AI implementation.</p>
+                          </div>
+                        </div>
+                        
+                        {/* Stage 3 */}
+                        <div className="relative flex items-start">
+                          <div className="flex-shrink-0 w-16 h-16 bg-[#2ca58d] rounded-full flex items-center justify-center text-white font-bold text-xl">
+                            3
+                          </div>
+                          <div className="ml-6 flex-1">
+                            <h4 className="text-xl font-semibold text-white mb-2">Strategic Roadmap and Team Training</h4>
+                            <p className="text-[#2ca58d] font-medium mb-2">1-5 days</p>
+                            <p className="text-gray-200">Delivery of actionable AI implementation roadmap with team training and change management support.</p>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </div>
+                ) : (
+                  // Keep existing layout for other services
+                  <div className="grid md:grid-cols-2 gap-8">
+                    <div>
+                      <h3 className="text-xl font-semibold text-white mb-4">Key Benefits</h3>
+                      <ul className="space-y-3">
+                        {service.features.map((feature, featureIndex) => (
+                          <li key={featureIndex} className="flex items-start text-gray-200">
+                            <div className="w-2 h-2 bg-[#2CA58D] rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            {feature}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    
+                    <div>
+                      <h3 className="text-xl font-semibold text-white mb-4">What You Get</h3>
+                      <div className="space-y-3 text-gray-200">
+                        {index === 1 && (
+                          <>
+                            <p>• Process analysis and optimization</p>
+                            <p>• Custom automation solutions</p>
+                            <p>• Integration with existing systems</p>
+                            <p>• Performance monitoring and reporting</p>
+                          </>
+                        )}
+                        {index === 2 && (
+                          <>
+                            <p>• In-depth AI capability assessment</p>
+                            <p>• Risk analysis and mitigation strategies</p>
+                            <p>• Compliance and governance framework</p>
+                            <p>• Actionable improvement recommendations</p>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                )}
                 
                 <div className="mt-8 text-center">
                   <Button 
