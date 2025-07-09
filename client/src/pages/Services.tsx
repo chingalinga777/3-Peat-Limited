@@ -341,27 +341,59 @@ const Services = () => {
                     </div>
                   </div>
                 ) : (
-                  // Keep existing layout for AI Education service
-                  <div className="grid md:grid-cols-2 gap-8">
-                    <div>
-                      <h3 className="text-xl font-semibold text-white mb-4">Key Benefits</h3>
-                      <ul className="space-y-3">
-                        {service.features.map((feature, featureIndex) => (
-                          <li key={featureIndex} className="flex items-start text-gray-200">
-                            <div className="w-2 h-2 bg-[#2CA58D] rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                            {feature}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    
-                    <div>
-                      <h3 className="text-xl font-semibold text-white mb-4">What You Get</h3>
-                      <div className="space-y-3 text-gray-200">
-                        <p>• In-depth AI capability assessment</p>
-                        <p>• Risk analysis and mitigation strategies</p>
-                        <p>• Compliance and governance framework</p>
-                        <p>• Actionable improvement recommendations</p>
+                  // Types of Seminars diagram for AI Education service
+                  <div>
+                    <h3 className="text-2xl font-semibold text-white mb-8 text-center">Types of Seminars</h3>
+                    <div className="max-w-4xl mx-auto">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {/* Seminar Types */}
+                        <div className="bg-white/5 rounded-lg p-6 border border-white/10">
+                          <div className="flex items-center mb-4">
+                            <div className="w-3 h-3 bg-[#2ca58d] rounded-full mr-3"></div>
+                            <h4 className="text-lg font-semibold text-white">Senior Management briefing sessions</h4>
+                          </div>
+                          <p className="text-gray-200 text-sm">Executive-level presentations focused on AI strategy and business impact.</p>
+                        </div>
+                        
+                        <div className="bg-white/5 rounded-lg p-6 border border-white/10">
+                          <div className="flex items-center mb-4">
+                            <div className="w-3 h-3 bg-[#2ca58d] rounded-full mr-3"></div>
+                            <h4 className="text-lg font-semibold text-white">Fireside chats</h4>
+                          </div>
+                          <p className="text-gray-200 text-sm">Informal, conversational sessions for open discussion and Q&A.</p>
+                        </div>
+                        
+                        <div className="bg-white/5 rounded-lg p-6 border border-white/10">
+                          <div className="flex items-center mb-4">
+                            <div className="w-3 h-3 bg-[#2ca58d] rounded-full mr-3"></div>
+                            <h4 className="text-lg font-semibold text-white">One to One consults</h4>
+                          </div>
+                          <p className="text-gray-200 text-sm">Personalized consultations tailored to individual leadership needs.</p>
+                        </div>
+                        
+                        <div className="bg-white/5 rounded-lg p-6 border border-white/10">
+                          <div className="flex items-center mb-4">
+                            <div className="w-3 h-3 bg-[#2ca58d] rounded-full mr-3"></div>
+                            <h4 className="text-lg font-semibold text-white">Company wide virtual presentations</h4>
+                          </div>
+                          <p className="text-gray-200 text-sm">Large-scale presentations delivered to entire organizations remotely.</p>
+                        </div>
+                      </div>
+                      
+                      {/* Duration Options */}
+                      <div className="mt-8 bg-white/5 rounded-lg p-6 border border-white/10">
+                        <h4 className="text-lg font-semibold text-white mb-4 text-center">Program Duration Options</h4>
+                        <div className="flex flex-wrap justify-center gap-4">
+                          <div className="bg-[#2ca58d] text-white px-4 py-2 rounded-full text-sm font-medium">
+                            1 hour programs
+                          </div>
+                          <div className="bg-[#2ca58d] text-white px-4 py-2 rounded-full text-sm font-medium">
+                            Half-day programs
+                          </div>
+                          <div className="bg-[#2ca58d] text-white px-4 py-2 rounded-full text-sm font-medium">
+                            Full day programs
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
