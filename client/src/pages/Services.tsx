@@ -115,7 +115,7 @@ const Services = () => {
     },
     {
       title: "Workflow Automation",
-      description: "Streamline your business processes with intelligent automation solutions.",
+      description: "Workflow Automation projects investigate specific processes as requested by the client. Through 3 Peat's consulting service, automated solutions to the problem are presented.",
       features: [
         "Process analysis and optimization",
         "Custom automation development",
@@ -270,8 +270,79 @@ const Services = () => {
                       </div>
                     </div>
                   </div>
+                ) : index === 1 ? (
+                  // Timeline for Workflow Automation service
+                  <div>
+                    <h3 className="text-2xl font-semibold text-white mb-8 text-center">Typical Workflow Automation Consult</h3>
+                    <div className="relative max-w-3xl mx-auto">
+                      {/* Timeline line */}
+                      <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-[#2ca58d]"></div>
+                      
+                      <div className="space-y-12">
+                        {/* Stage 1 */}
+                        <div className="relative flex items-start">
+                          <div className="flex-shrink-0 w-16 h-16 bg-[#2ca58d] rounded-full flex items-center justify-center text-white font-bold text-xl">
+                            1
+                          </div>
+                          <div className="ml-6 flex-1">
+                            <h4 className="text-xl font-semibold text-white mb-2">Scoping and stakeholder interviews</h4>
+                            <p className="text-[#2ca58d] font-medium mb-2">1-3 days</p>
+                            <p className="text-gray-200">Initial assessment of your workflow processes and stakeholder alignment for automation opportunities.</p>
+                          </div>
+                        </div>
+                        
+                        {/* Stage 2 */}
+                        <div className="relative flex items-start">
+                          <div className="flex-shrink-0 w-16 h-16 bg-[#2ca58d] rounded-full flex items-center justify-center text-white font-bold text-xl">
+                            2
+                          </div>
+                          <div className="ml-6 flex-1">
+                            <h4 className="text-xl font-semibold text-white mb-2">Database and Systems Analysis</h4>
+                            <p className="text-[#2ca58d] font-medium mb-2">2-4 days</p>
+                            <p className="text-gray-200">Comprehensive evaluation of your current systems and data flow for automation readiness.</p>
+                          </div>
+                        </div>
+                        
+                        {/* Stage 3 */}
+                        <div className="relative flex items-start">
+                          <div className="flex-shrink-0 w-16 h-16 bg-[#2ca58d] rounded-full flex items-center justify-center text-white font-bold text-xl">
+                            3
+                          </div>
+                          <div className="ml-6 flex-1">
+                            <h4 className="text-xl font-semibold text-white mb-2">Workflow Automation Development</h4>
+                            <p className="text-[#2ca58d] font-medium mb-2">2-5 days, off-site</p>
+                            <p className="text-gray-200">Custom automation solution development tailored to your specific workflow requirements.</p>
+                          </div>
+                        </div>
+                        
+                        {/* Stage 4 */}
+                        <div className="relative flex items-start">
+                          <div className="flex-shrink-0 w-16 h-16 bg-[#2ca58d] rounded-full flex items-center justify-center text-white font-bold text-xl">
+                            4
+                          </div>
+                          <div className="ml-6 flex-1">
+                            <h4 className="text-xl font-semibold text-white mb-2">On-site testing with client</h4>
+                            <p className="text-[#2ca58d] font-medium mb-2">1-2 days</p>
+                            <p className="text-gray-200">Implementation and testing of automation solutions with your team in your environment.</p>
+                          </div>
+                        </div>
+                        
+                        {/* Stage 5 */}
+                        <div className="relative flex items-start">
+                          <div className="flex-shrink-0 w-16 h-16 bg-[#2ca58d] rounded-full flex items-center justify-center text-white font-bold text-xl">
+                            5
+                          </div>
+                          <div className="ml-6 flex-1">
+                            <h4 className="text-xl font-semibold text-white mb-2">Final Delivery</h4>
+                            <p className="text-[#2ca58d] font-medium mb-2"></p>
+                            <p className="text-gray-200">Complete handover with documentation, training, and ongoing support setup.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 ) : (
-                  // Keep existing layout for other services
+                  // Keep existing layout for AI Education service
                   <div className="grid md:grid-cols-2 gap-8">
                     <div>
                       <h3 className="text-xl font-semibold text-white mb-4">Key Benefits</h3>
@@ -288,22 +359,10 @@ const Services = () => {
                     <div>
                       <h3 className="text-xl font-semibold text-white mb-4">What You Get</h3>
                       <div className="space-y-3 text-gray-200">
-                        {index === 1 && (
-                          <>
-                            <p>• Process analysis and optimization</p>
-                            <p>• Custom automation solutions</p>
-                            <p>• Integration with existing systems</p>
-                            <p>• Performance monitoring and reporting</p>
-                          </>
-                        )}
-                        {index === 2 && (
-                          <>
-                            <p>• In-depth AI capability assessment</p>
-                            <p>• Risk analysis and mitigation strategies</p>
-                            <p>• Compliance and governance framework</p>
-                            <p>• Actionable improvement recommendations</p>
-                          </>
-                        )}
+                        <p>• In-depth AI capability assessment</p>
+                        <p>• Risk analysis and mitigation strategies</p>
+                        <p>• Compliance and governance framework</p>
+                        <p>• Actionable improvement recommendations</p>
                       </div>
                     </div>
                   </div>
