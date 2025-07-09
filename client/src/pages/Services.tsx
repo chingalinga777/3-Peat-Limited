@@ -125,8 +125,8 @@ const Services = () => {
       icon: Zap
     },
     {
-      title: "AI Audit",
-      description: "Evaluate your AI systems for performance, compliance, and optimization opportunities.",
+      title: "AI Education",
+      description: "3 Peat provides comprehensive AI educational content, from one on one C-suite consults to company wide training sessions",
       features: [
         "AI system performance analysis",
         "Risk assessment and mitigation",
@@ -334,7 +334,6 @@ const Services = () => {
                           </div>
                           <div className="ml-6 flex-1">
                             <h4 className="text-xl font-semibold text-white mb-2">Final Delivery</h4>
-                            <p className="text-[#2ca58d] font-medium mb-2"></p>
                             <p className="text-gray-200">Complete handover with documentation, training, and ongoing support setup.</p>
                           </div>
                         </div>
