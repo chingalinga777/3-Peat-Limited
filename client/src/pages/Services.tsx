@@ -1,10 +1,106 @@
 import { Link } from "wouter";
-import { ArrowRight, CheckCircle, Zap, Bot, Target } from "lucide-react";
+import { ArrowRight, CheckCircle, Zap, Bot, Target, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useState } from "react";
+import { useToast } from "@/hooks/use-toast";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { z } from "zod";
 import React from "react";
 
+// Proposal form schema
+const proposalFormSchema = z.object({
+  name: z.string().min(2, "Name is required"),
+  email: z.string().email("Valid email is required"),
+  role: z.string().min(2, "Role is required"),
+  companyName: z.string().min(2, "Company name is required"),
+  companyWebsite: z.string().optional(),
+  companySize: z.string().min(1, "Company size is required"),
+  annualRevenue: z.string().min(1, "Annual revenue is required"),
+  projectBudget: z.string().min(1, "Project budget is required"),
+  interestedServices: z.array(z.string()).min(1, "At least one service must be selected")
+});
+
+type ProposalFormData = z.infer<typeof proposalFormSchema>;
+
 const Services = () => {
+  const [showProposalForm, setShowProposalForm] = useState(false);
+  const [proposalForm, setProposalForm] = useState<ProposalFormData>({
+    name: "",
+    email: "",
+    role: "",
+    companyName: "",
+    companyWebsite: "",
+    companySize: "",
+    annualRevenue: "",
+    projectBudget: "",
+    interestedServices: []
+  });
+  const [formErrors, setFormErrors] = useState<string[]>([]);
+  const { toast } = useToast();
+
+  // Form submission mutation
+  const proposalMutation = useMutation({
+    mutationFn: async (data: ProposalFormData) => {
+      return await apiRequest('/api/proposal-request', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+    },
+    onSuccess: () => {
+      toast({
+        title: "Proposal Request Sent!",
+        description: "We'll get back to you within 24 hours with a customized proposal."
+      });
+      setShowProposalForm(false);
+      setProposalForm({
+        name: "",
+        email: "",
+        role: "",
+        companyName: "",
+        companyWebsite: "",
+        companySize: "",
+        annualRevenue: "",
+        projectBudget: "",
+        interestedServices: []
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to send proposal request. Please try again.",
+        variant: "destructive"
+      });
+    }
+  });
+
+  // Handle service selection toggle
+  const toggleService = (service: string) => {
+    setProposalForm(prev => ({
+      ...prev,
+      interestedServices: prev.interestedServices.includes(service)
+        ? prev.interestedServices.filter(s => s !== service)
+        : [...prev.interestedServices, service]
+    }));
+  };
+
+  // Handle form submission
+  const handleProposalSubmit = () => {
+    try {
+      proposalFormSchema.parse(proposalForm);
+      setFormErrors([]);
+      proposalMutation.mutate(proposalForm);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        setFormErrors(error.errors.map(e => e.message));
+      }
+    }
+  };
+
   const coreServices = [
     {
       title: "AI Readiness",
@@ -216,7 +312,7 @@ const Services = () => {
                 <div className="mt-8 text-center">
                   <Button 
                     className="bg-[#2CA58D] text-white hover:bg-[#249677] text-lg px-8 py-3"
-                    onClick={() => window.location.href = '/contact'}
+                    onClick={() => setShowProposalForm(true)}
                   >
                     Learn More About {service.title}
                   </Button>
@@ -234,11 +330,186 @@ const Services = () => {
           </p>
           <Button 
             className="bg-[#2CA58D] text-white hover:bg-[#249677] text-lg px-8 py-3"
-            onClick={() => window.location.href = '/contact'}
+            onClick={() => setShowProposalForm(true)}
           >
             Get Started Today
           </Button>
         </div>
+
+        {/* Proposal Form Modal */}
+        {showProposalForm && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center">
+            {/* Backdrop */}
+            <div 
+              className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+              onClick={() => setShowProposalForm(false)}
+            />
+            
+            {/* Modal */}
+            <div className="relative bg-white rounded-xl shadow-2xl w-full max-w-2xl mx-4 max-h-[90vh] overflow-y-auto">
+              {/* Header */}
+              <div className="flex items-center justify-between p-6 border-b">
+                <h2 className="text-2xl font-bold text-gray-900">Tell us where you're at</h2>
+                <button
+                  onClick={() => setShowProposalForm(false)}
+                  className="text-gray-400 hover:text-gray-600 transition-colors"
+                >
+                  <X className="h-6 w-6" />
+                </button>
+              </div>
+
+              {/* Form Content */}
+              <div className="p-6 space-y-6">
+                {/* Name and Email Row */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <Label className="text-gray-700 font-medium">What is your name?</Label>
+                    <Input
+                      placeholder="Name"
+                      value={proposalForm.name}
+                      onChange={(e) => setProposalForm({...proposalForm, name: e.target.value})}
+                      className="mt-1 border-b border-gray-300 rounded-none border-t-0 border-l-0 border-r-0 focus:border-gray-500 shadow-none px-0"
+                    />
+                  </div>
+                  <div>
+                    <Label className="text-gray-700 font-medium">What is your email?</Label>
+                    <Input
+                      placeholder="Email"
+                      type="email"
+                      value={proposalForm.email}
+                      onChange={(e) => setProposalForm({...proposalForm, email: e.target.value})}
+                      className="mt-1 border-b border-gray-300 rounded-none border-t-0 border-l-0 border-r-0 focus:border-gray-500 shadow-none px-0"
+                    />
+                  </div>
+                </div>
+
+                {/* Role */}
+                <div>
+                  <Label className="text-gray-700 font-medium">What is your role in the company?</Label>
+                  <Input
+                    placeholder="Enter role"
+                    value={proposalForm.role}
+                    onChange={(e) => setProposalForm({...proposalForm, role: e.target.value})}
+                    className="mt-1 border-b border-gray-300 rounded-none border-t-0 border-l-0 border-r-0 focus:border-gray-500 shadow-none px-0"
+                  />
+                </div>
+
+                {/* Company Name and Website Row */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <Label className="text-gray-700 font-medium">Company Name</Label>
+                    <Input
+                      placeholder="Enter company name"
+                      value={proposalForm.companyName}
+                      onChange={(e) => setProposalForm({...proposalForm, companyName: e.target.value})}
+                      className="mt-1 border-b border-gray-300 rounded-none border-t-0 border-l-0 border-r-0 focus:border-gray-500 shadow-none px-0"
+                    />
+                  </div>
+                  <div>
+                    <Label className="text-gray-700 font-medium">Company Website</Label>
+                    <Input
+                      placeholder="Enter company website"
+                      value={proposalForm.companyWebsite}
+                      onChange={(e) => setProposalForm({...proposalForm, companyWebsite: e.target.value})}
+                      className="mt-1 border-b border-gray-300 rounded-none border-t-0 border-l-0 border-r-0 focus:border-gray-500 shadow-none px-0"
+                    />
+                  </div>
+                </div>
+
+                {/* Company Size and Revenue Row */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <Label className="text-gray-700 font-medium">Company Size</Label>
+                    <Select value={proposalForm.companySize} onValueChange={(value) => setProposalForm({...proposalForm, companySize: value})}>
+                      <SelectTrigger className="mt-1 border-b border-gray-300 rounded-none border-t-0 border-l-0 border-r-0 focus:border-gray-500 shadow-none px-0">
+                        <SelectValue placeholder="Select company size" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="1-10">1-10 employees</SelectItem>
+                        <SelectItem value="11-50">11-50 employees</SelectItem>
+                        <SelectItem value="51-200">51-200 employees</SelectItem>
+                        <SelectItem value="201-500">201-500 employees</SelectItem>
+                        <SelectItem value="500+">500+ employees</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div>
+                    <Label className="text-gray-700 font-medium">Company's Annual Revenue</Label>
+                    <Select value={proposalForm.annualRevenue} onValueChange={(value) => setProposalForm({...proposalForm, annualRevenue: value})}>
+                      <SelectTrigger className="mt-1 border-b border-gray-300 rounded-none border-t-0 border-l-0 border-r-0 focus:border-gray-500 shadow-none px-0">
+                        <SelectValue placeholder="Select revenue range" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="under-1m">Under $1M</SelectItem>
+                        <SelectItem value="1m-5m">$1M - $5M</SelectItem>
+                        <SelectItem value="5m-10m">$5M - $10M</SelectItem>
+                        <SelectItem value="10m-50m">$10M - $50M</SelectItem>
+                        <SelectItem value="50m+">$50M+</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+
+                {/* Project Budget */}
+                <div>
+                  <Label className="text-gray-700 font-medium">Project budget</Label>
+                  <Select value={proposalForm.projectBudget} onValueChange={(value) => setProposalForm({...proposalForm, projectBudget: value})}>
+                    <SelectTrigger className="mt-1 border-b border-gray-300 rounded-none border-t-0 border-l-0 border-r-0 focus:border-gray-500 shadow-none px-0">
+                      <SelectValue placeholder="Select budget range" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="under-10k">Under $10k</SelectItem>
+                      <SelectItem value="10k-25k">$10k - $25k</SelectItem>
+                      <SelectItem value="25k-50k">$25k - $50k</SelectItem>
+                      <SelectItem value="50k-100k">$50k - $100k</SelectItem>
+                      <SelectItem value="100k+">$100k+</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                {/* Services */}
+                <div>
+                  <Label className="text-gray-700 font-medium">What services are you interested in?</Label>
+                  <div className="mt-3 space-y-2">
+                    {['AI Readiness Assessment', 'Workflow Automation', 'AI Education', 'Custom AI Development', 'AI Strategy Consulting'].map((service) => (
+                      <label key={service} className="flex items-center space-x-3 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={proposalForm.interestedServices.includes(service)}
+                          onChange={() => toggleService(service)}
+                          className="w-4 h-4 text-[#2CA58D] border-gray-300 rounded focus:ring-[#2CA58D]"
+                        />
+                        <span className="text-gray-700">{service}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Error Messages */}
+                {formErrors.length > 0 && (
+                  <div className="bg-red-50 border border-red-200 rounded-lg p-4">
+                    <ul className="text-red-600 space-y-1">
+                      {formErrors.map((error, index) => (
+                        <li key={index} className="text-sm">{error}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {/* Submit Button */}
+                <div className="flex justify-end pt-4">
+                  <Button
+                    onClick={handleProposalSubmit}
+                    disabled={proposalMutation.isPending}
+                    className="bg-[#2CA58D] hover:bg-[#249677] text-white px-8 py-3"
+                  >
+                    {proposalMutation.isPending ? "Sending..." : "Send Proposal Request"}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
