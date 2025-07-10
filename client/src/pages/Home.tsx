@@ -109,7 +109,7 @@ const Home = () => {
   });
   const [formErrors, setFormErrors] = useState<string[]>([]);
   
-  const phrases = ["AI Education", "AI Readiness", "Workflow Automation"];
+  const phrases = ["AI Readiness", "AI Readiness", "Workflow Automation"];
   const { toast } = useToast();
 
   // Form submission mutation
@@ -186,7 +186,7 @@ const Home = () => {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative min-h-[60vh] sm:min-h-[70vh] md:min-h-screen flex items-center from-purple-900 to-purple-800 bg-[#5d1d90]">
+      <section className="relative min-h-[60vh] sm:min-h-[70vh] md:min-h-screen flex items-center from-purple-900 to-purple-800 bg-[#37045e]">
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl pt-8 sm:pt-0 mx-auto text-center">
             <h1 className="font-bold text-4xl sm:text-5xl md:text-7xl text-white leading-tight mb-6">
@@ -360,7 +360,6 @@ const Home = () => {
           </Button>
         </div>
       </section>
-
       {/* Proposal Form Modal */}
       {showProposalForm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
