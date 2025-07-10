@@ -481,9 +481,7 @@ const Industries = () => {
             <h1 className="text-4xl md:text-6xl font-bold mb-6">
               AI Industry Transformation in 2025
             </h1>
-            <p className="text-xl md:text-2xl text-gray-300 mb-8 max-w-4xl mx-auto">
-              Discover how AI is revolutionizing your industry and what you need to know to stay competitive.
-            </p>
+            <p className="text-xl md:text-2xl text-gray-300 mb-8 max-w-4xl mx-auto">Take a look at some of the industries where 3 Peat has utilised its expertise to generate tangible benefits</p>
             <div className="flex justify-center">
               <Button 
                 size="lg" 
@@ -499,7 +497,6 @@ const Industries = () => {
           </div>
         </div>
       </section>
-
       {/* Industry Statistics Section */}
       <section className="py-16 bg-[#37045e]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -587,7 +584,6 @@ const Industries = () => {
           </div>
         </div>
       </section>
-
       {/* Interactive Industry Selector */}
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -865,7 +861,6 @@ const Industries = () => {
           </Tabs>
         </div>
       </section>
-
       {/* FAQ Section */}
       <section className="py-16 bg-[#37045e]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -961,7 +956,6 @@ const Industries = () => {
           </div>
         </div>
       </section>
-
       {/* CTA Section */}
       <section className="py-16 bg-[#0A2342] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
