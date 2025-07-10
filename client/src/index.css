@@ -76,11 +76,11 @@
 
 @layer components {
   .gradient-bg {
-    background: linear-gradient(135deg, #0A2342 0%, hsl(207, 86%, 24%) 100%);
+    background: #37045e;
   }
 
   .hero-overlay {
-    background: linear-gradient(rgba(10, 35, 66, 0.8), rgba(10, 35, 66, 0.6));
+    background: rgba(55, 4, 94, 0.8);
   }
 
   .brand-primary {

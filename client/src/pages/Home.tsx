@@ -199,7 +199,7 @@ const Home = () => {
         </div>
       </section>
       {/* Core Services Donut Section */}
-      <section className="py-20 bg-[#611e97]">
+      <section className="py-20 bg-[#37045e]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="font-bold text-4xl md:text-5xl mb-6 text-[#ffffff]">
@@ -222,7 +222,7 @@ const Home = () => {
         </div>
       </section>
       {/* Services Overview */}
-      <section className="py-20 bg-gradient-to-br from-purple-900 to-purple-800">
+      <section className="py-20 bg-[#37045e]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto">
             <div>
@@ -271,7 +271,7 @@ const Home = () => {
         </div>
       </section>
       {/* Case Study Section */}
-      <section className="py-20 bg-gradient-to-br from-purple-900 to-purple-800">
+      <section className="py-20 bg-[#37045e]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="font-bold text-3xl md:text-4xl text-white mb-4">
@@ -343,7 +343,7 @@ const Home = () => {
         </div>
       </section>
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-br from-purple-900 to-purple-800">
+      <section className="py-20 bg-[#37045e]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="font-bold text-3xl md:text-4xl text-white mb-6">
             Ready to Transform Your Business with AI?

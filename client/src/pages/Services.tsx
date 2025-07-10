@@ -146,7 +146,7 @@ const Services = () => {
   };
 
   return (
-    <div className="min-h-screen" style={{background: 'linear-gradient(135deg, #611e96 0%, #4a1875 100%)'}}>
+    <div className="min-h-screen bg-[#37045e]">
       <div className="container mx-auto px-4 py-20">
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold text-white mb-4">Our Services</h1>

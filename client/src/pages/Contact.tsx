@@ -69,13 +69,13 @@ const Contact = () => {
   };
 
   return (
-    <section className="py-20 bg-white">
+    <section className="py-20 bg-[#37045e]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h1 className="font-bold text-4xl md:text-5xl text-[hsl(207,90%,14%)] mb-6">
+          <h1 className="font-bold text-4xl md:text-5xl text-white mb-6">
             Get in Touch
           </h1>
-          <p className="text-xl text-[hsl(0,0%,20%)] max-w-3xl mx-auto">
+          <p className="text-xl text-gray-200 max-w-3xl mx-auto">
             Ready to start your AI journey? We'd love to hear about your business and discuss how we can help you become AI-ready. 
             Get in touch for a free consultation.
           </p>

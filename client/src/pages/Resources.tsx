@@ -121,20 +121,20 @@ const Resources = () => {
   };
 
   return (
-    <section className="py-20 bg-white">
+    <section className="py-20 bg-[#37045e]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h1 className="font-bold text-4xl md:text-5xl text-[hsl(207,90%,14%)] mb-6">
+          <h1 className="font-bold text-4xl md:text-5xl text-white mb-6">
             Resources & Insights
           </h1>
-          <p className="text-xl text-[hsl(0,0%,20%)] max-w-3xl mx-auto">
+          <p className="text-xl text-gray-200 max-w-3xl mx-auto">
             Stay informed with our latest insights, guides, and case studies on AI implementation for SMEs. 
             Learn from our experience and the success stories of our clients.
           </p>
         </div>
 
         {/* Featured Article */}
-        <div className="bg-[hsl(213,27%,96%)] p-8 rounded-xl mb-16">
+        <div className="bg-white/10 backdrop-blur-sm p-8 rounded-xl mb-16">
           <div className="grid lg:grid-cols-2 gap-8 items-center">
             <div>
               <img 
@@ -145,14 +145,14 @@ const Resources = () => {
             </div>
             <div>
               <div className="bg-[hsl(164,35%,46%)] text-white px-3 py-1 rounded-full text-sm font-semibold mb-4 inline-block">Featured</div>
-              <h2 className="font-bold text-2xl text-[hsl(207,90%,14%)] mb-4">
+              <h2 className="font-bold text-2xl text-white mb-4">
                 The SME Guide to AI Implementation: 5 Steps to Success
               </h2>
-              <p className="text-[hsl(0,0%,20%)] mb-6">
+              <p className="text-gray-200 mb-6">
                 Discover our proven methodology for successful AI adoption in small and medium enterprises. 
                 This comprehensive guide covers everything from initial assessment to long-term optimization.
               </p>
-              <div className="flex items-center text-sm text-gray-600 mb-6">
+              <div className="flex items-center text-sm text-gray-300 mb-6">
                 <span>Published: March 15, 2024</span>
                 <span className="mx-2">•</span>
                 <span>8 min read</span>
@@ -173,7 +173,7 @@ const Resources = () => {
               onClick={() => setActiveCategory(category.id)}
               className={activeCategory === category.id 
                 ? "bg-[hsl(164,35%,46%)] text-white hover:bg-[hsl(164,35%,36%)]" 
-                : "bg-gray-200 text-[hsl(0,0%,20%)] hover:bg-gray-300"
+                : "bg-white/10 text-white hover:bg-white/20"
               }
             >
               {category.label}
@@ -184,7 +184,7 @@ const Resources = () => {
         {/* Articles Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredArticles.map((article, index) => (
-            <article key={index} className="bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition-shadow duration-300">
+            <article key={index} className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl overflow-hidden hover:shadow-lg transition-shadow duration-300">
               <img 
                 src={article.image} 
                 alt={article.alt} 
@@ -194,14 +194,14 @@ const Resources = () => {
                 <div className={`${getCategoryLabel(article.category)} text-sm font-semibold mb-2`}>
                   {getCategoryName(article.category)}
                 </div>
-                <h3 className="font-semibold text-lg text-[hsl(207,90%,14%)] mb-3">
+                <h3 className="font-semibold text-lg text-white mb-3">
                   {article.title}
                 </h3>
-                <p className="text-[hsl(0,0%,20%)] text-sm mb-4">
+                <p className="text-gray-200 text-sm mb-4">
                   {article.description}
                 </p>
                 <div className="flex items-center justify-between">
-                  <span className="text-gray-500 text-xs">{article.date}</span>
+                  <span className="text-gray-300 text-xs">{article.date}</span>
                   <span className="text-[hsl(164,35%,46%)] text-sm hover:underline cursor-pointer">Read More →</span>
                 </div>
               </div>
@@ -210,7 +210,7 @@ const Resources = () => {
         </div>
 
         {/* Newsletter Signup */}
-        <div className="bg-[hsl(207,90%,14%)] p-8 rounded-xl text-center mt-16">
+        <div className="bg-white/10 backdrop-blur-sm p-8 rounded-xl text-center mt-16">
           <h2 className="font-bold text-2xl text-white mb-4">Stay Updated</h2>
           <p className="text-gray-200 mb-6">
             Get the latest AI insights and SME success stories delivered to your inbox monthly.

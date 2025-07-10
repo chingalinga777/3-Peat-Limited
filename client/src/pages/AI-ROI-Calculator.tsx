@@ -232,9 +232,9 @@ const AIROICalculator = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-900 to-purple-800">
+    <div className="min-h-screen bg-[#37045e]">
       {/* Header */}
-      <div className="bg-gradient-to-r from-purple-900 to-purple-800 py-16">
+      <div className="bg-[#37045e] py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <Calculator className="mx-auto h-16 w-16 text-[#2CA58D] mb-6" />
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
