@@ -474,11 +474,7 @@ const Industries = () => {
       {/* Page Header */}
       <section className="bg-[#37045e] text-white py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumb */}
-          <nav className="flex items-center space-x-2 text-sm mb-8">
-            <ChevronRight className="h-4 w-4 text-gray-400" />
-            <span className="text-gray-300">Industries</span>
-          </nav>
+          
 
           {/* Header Content */}
           <div className="text-center">
