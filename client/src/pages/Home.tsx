@@ -358,9 +358,7 @@ const Home = () => {
           <Button 
             onClick={() => setShowProposalForm(true)}
             className="bg-[#2CA58D] text-white px-8 py-4 text-lg hover:bg-[#249677]"
-          >
-            Start Your AI Journey Today
-          </Button>
+          >Request a consult today</Button>
         </div>
       </section>
       {/* Proposal Form Modal */}
