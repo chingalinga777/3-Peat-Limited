@@ -6,7 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import Services from "@/pages/Services";
-
+import Industries from "@/pages/Industries";
 import Contact from "@/pages/Contact";
 import Privacy from "@/pages/Privacy";
 import AIReadiness from "@/pages/AI-Readiness";
@@ -22,7 +22,7 @@ function Router() {
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/services" component={Services} />
-          
+          <Route path="/industries" component={Industries} />
           <Route path="/contact" component={Contact} />
           <Route path="/privacy" component={Privacy} />
           <Route path="/ai-readiness" component={AIReadiness} />
