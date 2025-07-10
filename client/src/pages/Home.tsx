@@ -109,7 +109,7 @@ const Home = () => {
   });
   const [formErrors, setFormErrors] = useState<string[]>([]);
   
-  const phrases = ["AI Readiness", "AI Readiness", "Workflow Automation"];
+  const phrases = ["AI Readiness", "Workflow Automation", "AI Education", "3 Peat"];
   const { toast } = useToast();
 
   // Form submission mutation
@@ -175,13 +175,16 @@ const Home = () => {
     const interval = setInterval(() => {
       setIsAnimating(true);
       setTimeout(() => {
-        setCurrentPhrase((prev) => (prev + 1) % phrases.length);
+        setCurrentPhrase((prev) => {
+          const nextPhrase = (prev + 1) % phrases.length;
+          return nextPhrase;
+        });
         setIsAnimating(false);
       }, 200);
-    }, 2500);
+    }, currentPhrase === 3 ? 10000 : 2500); // 10 seconds pause on "3 Peat", 2.5 seconds for others
 
     return () => clearInterval(interval);
-  }, []);
+  }, [currentPhrase, phrases.length]);
 
   return (
     <div>
