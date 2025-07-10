@@ -22,7 +22,8 @@ import {
   Zap,
   Clock,
   DollarSign,
-  Star
+  Star,
+  HelpCircle
 } from "lucide-react";
 
 interface Industry {
@@ -374,6 +375,99 @@ const Industries = () => {
   const legalStats = useAnimatedCounter(79, 2600);
   const complianceStats = useAnimatedCounter(62, 2800);
   const b2bStats = useAnimatedCounter(89, 3000);
+
+  // SEO Meta Tags and Schema Markup
+  useEffect(() => {
+    // Update page title and meta description based on selected industry
+    const baseTitle = "AI Industry Transformation 2025 | Manufacturing, Legal, Education & More";
+    const industrySpecificTitle = `${currentIndustry.name} AI Transformation 2025 | ${currentIndustry.tagline}`;
+    document.title = selectedIndustry ? industrySpecificTitle : baseTitle;
+    
+    // Update meta description based on selected industry
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      const industrySpecificDescription = `Transform your ${currentIndustry.name.toLowerCase()} business with AI. ${currentIndustry.description} Get ${currentIndustry.roi} ROI in ${currentIndustry.timeToValue}.`;
+      const baseDescription = 'Discover how AI is transforming 7 key industries in 2025. Get industry-specific insights, readiness assessments, and automation strategies for Manufacturing, Legal, Education, Professional Services, Compliance, PR, and B2B Sales.';
+      metaDescription.setAttribute('content', selectedIndustry ? industrySpecificDescription : baseDescription);
+    }
+
+    // Add keywords meta tag
+    let metaKeywords = document.querySelector('meta[name="keywords"]');
+    if (!metaKeywords) {
+      metaKeywords = document.createElement('meta');
+      metaKeywords.setAttribute('name', 'keywords');
+      document.head.appendChild(metaKeywords);
+    }
+    metaKeywords.setAttribute('content', 'AI transformation, manufacturing AI, legal AI, education AI, professional services AI, compliance AI, PR automation, B2B sales AI, process automation, AI consulting, AI readiness, digital transformation');
+
+    // Add canonical URL
+    let canonicalLink = document.querySelector('link[rel="canonical"]');
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link');
+      canonicalLink.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.setAttribute('href', `${window.location.origin}/industries`);
+
+    // Add robots meta tag
+    let robotsMeta = document.querySelector('meta[name="robots"]');
+    if (!robotsMeta) {
+      robotsMeta = document.createElement('meta');
+      robotsMeta.setAttribute('name', 'robots');
+      document.head.appendChild(robotsMeta);
+    }
+    robotsMeta.setAttribute('content', 'index, follow');
+
+    // Add structured data (Schema.org)
+    const schemaScript = document.createElement('script');
+    schemaScript.type = 'application/ld+json';
+    schemaScript.innerHTML = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "AI Industry Transformation Services",
+      "description": "Comprehensive AI transformation services for manufacturing, legal, education, professional services, compliance, PR, and B2B sales industries",
+      "provider": {
+        "@type": "Organization",
+        "name": "3 Peat Limited",
+        "description": "AI consultancy specializing in making SMEs AI-Ready"
+      },
+      "serviceType": "AI Consulting and Digital Transformation",
+      "areaServed": "Global",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "AI Industry Solutions",
+        "itemListElement": industries.map(ind => ({
+          "@type": "Offer",
+          "name": `${ind.name} AI Transformation`,
+          "description": ind.description,
+          "category": ind.name
+        }))
+      }
+    });
+    
+    // Remove existing schema script if present
+    const existingSchema = document.querySelector('script[type="application/ld+json"]');
+    if (existingSchema) {
+      existingSchema.remove();
+    }
+    document.head.appendChild(schemaScript);
+
+    // Cleanup function to remove meta tags when component unmounts
+    return () => {
+      if (metaKeywords && metaKeywords.parentNode) {
+        metaKeywords.parentNode.removeChild(metaKeywords);
+      }
+      if (canonicalLink && canonicalLink.parentNode) {
+        canonicalLink.parentNode.removeChild(canonicalLink);
+      }
+      if (robotsMeta && robotsMeta.parentNode) {
+        robotsMeta.parentNode.removeChild(robotsMeta);
+      }
+      if (schemaScript && schemaScript.parentNode) {
+        schemaScript.parentNode.removeChild(schemaScript);
+      }
+    };
+  }, [selectedIndustry, currentIndustry]);
 
   return (
     <div className="min-h-screen bg-white">
@@ -777,6 +871,102 @@ const Industries = () => {
               </TabsContent>
             ))}
           </Tabs>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-16 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-[#0A2342] mb-4">
+              Frequently Asked Questions
+            </h2>
+            <p className="text-lg text-gray-600">
+              Common questions about AI transformation across industries
+            </p>
+          </div>
+
+          <div className="space-y-6">
+            {[
+              {
+                question: "How long does AI implementation typically take?",
+                answer: "Implementation timelines vary by industry and complexity. Manufacturing and Professional Services typically see results in 3-6 months, while Education and Legal sectors may take 4-8 months due to regulatory considerations. Our phased approach ensures you see value early in the process."
+              },
+              {
+                question: "What's the average ROI for AI implementation?",
+                answer: "ROI varies significantly by industry: B2B Sales sees up to 340% ROI, Legal practices achieve 310% ROI, Manufacturing averages 280% ROI, and Compliance operations see 250% ROI. These figures are based on our client implementations over the past 3 years."
+              },
+              {
+                question: "Do I need technical expertise to implement AI?",
+                answer: "No technical expertise is required. Our team handles all technical aspects while training your staff on new processes. We provide comprehensive training programs tailored to your industry and ensure smooth adoption across your organization."
+              },
+              {
+                question: "How do you ensure data security and compliance?",
+                answer: "We implement industry-specific security protocols. For Legal and Compliance sectors, we ensure attorney-client privilege protection. For Education, we comply with FERPA regulations. For Healthcare-adjacent industries, we follow HIPAA guidelines. All implementations include comprehensive data governance frameworks."
+              },
+              {
+                question: "Can AI work with our existing systems?",
+                answer: "Yes, our AI solutions integrate with existing systems including CRM platforms, ERP systems, document management tools, and industry-specific software. We conduct thorough compatibility assessments and provide custom integration solutions when needed."
+              },
+              {
+                question: "What ongoing support do you provide?",
+                answer: "We provide 24/7 technical support, regular system optimization, staff training updates, and performance monitoring. Our support includes system maintenance, feature updates, and strategic consultation to ensure your AI systems continue delivering value."
+              }
+            ].map((faq, index) => (
+              <Card key={index} className="p-6 hover:shadow-lg transition-shadow">
+                <CardContent className="p-0">
+                  <div className="flex items-start space-x-4">
+                    <div className="flex-shrink-0 mt-1">
+                      <div className="w-8 h-8 bg-[#2CA58D] rounded-full flex items-center justify-center">
+                        <HelpCircle className="h-4 w-4 text-white" />
+                      </div>
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-lg font-semibold text-[#0A2342] mb-2">
+                        {faq.question}
+                      </h3>
+                      <p className="text-gray-600 leading-relaxed">
+                        {faq.answer}
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          {/* Internal Links to Related Services */}
+          <div className="mt-12 text-center">
+            <h3 className="text-xl font-semibold text-[#0A2342] mb-6">
+              Explore Our Related Services
+            </h3>
+            <div className="flex flex-wrap justify-center gap-4">
+              <Button variant="outline" asChild>
+                <Link href="/services">
+                  AI Consulting Services
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+              <Button variant="outline" asChild>
+                <Link href="/ai-readiness">
+                  AI Readiness Assessment
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+              <Button variant="outline" asChild>
+                <Link href="/ai-roi-calculator">
+                  ROI Calculator
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+              <Button variant="outline" asChild>
+                <Link href="/resources">
+                  AI Resources & Guides
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+            </div>
+          </div>
         </div>
       </section>
 
