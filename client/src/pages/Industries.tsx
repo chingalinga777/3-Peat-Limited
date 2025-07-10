@@ -470,7 +470,7 @@ const Industries = () => {
   }, [selectedIndustry, currentIndustry]);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#37045e]">
       {/* Page Header */}
       <section className="bg-gradient-to-r from-[#0A2342] to-[#1e3a8a] text-white py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -521,74 +521,74 @@ const Industries = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div ref={manufacturingStats.ref} className="text-center p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow">
+            <div ref={manufacturingStats.ref} className="text-center p-6 bg-white/10 backdrop-blur-sm rounded-lg shadow-sm hover:shadow-md transition-shadow border border-white/20">
               <div className="flex justify-center mb-4">
                 <Factory className="h-8 w-8 text-[#2CA58D]" />
               </div>
               <div className="text-4xl md:text-5xl font-bold text-[#2CA58D] mb-2">
                 {manufacturingStats.count}%
               </div>
-              <div className="text-sm md:text-base text-gray-600">
+              <div className="text-sm md:text-base text-gray-200">
                 of manufacturers are prioritizing AI integration
               </div>
             </div>
 
-            <div ref={professionalStats.ref} className="text-center p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow">
+            <div ref={professionalStats.ref} className="text-center p-6 bg-white/10 backdrop-blur-sm rounded-lg shadow-sm hover:shadow-md transition-shadow border border-white/20">
               <div className="flex justify-center mb-4">
                 <Users className="h-8 w-8 text-[#2CA58D]" />
               </div>
               <div className="text-4xl md:text-5xl font-bold text-[#2CA58D] mb-2">
                 {professionalStats.count}%
               </div>
-              <div className="text-sm md:text-base text-gray-600">
+              <div className="text-sm md:text-base text-gray-200">
                 of professional services firms report improved productivity
               </div>
             </div>
 
-            <div ref={educationStats.ref} className="text-center p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow">
+            <div ref={educationStats.ref} className="text-center p-6 bg-white/10 backdrop-blur-sm rounded-lg shadow-sm hover:shadow-md transition-shadow border border-white/20">
               <div className="flex justify-center mb-4">
                 <GraduationCap className="h-8 w-8 text-[#2CA58D]" />
               </div>
               <div className="text-4xl md:text-5xl font-bold text-[#2CA58D] mb-2">
                 {educationStats.count}%
               </div>
-              <div className="text-sm md:text-base text-gray-600">
+              <div className="text-sm md:text-base text-gray-200">
                 of students already use AI tools in learning
               </div>
             </div>
 
-            <div ref={legalStats.ref} className="text-center p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow">
+            <div ref={legalStats.ref} className="text-center p-6 bg-white/10 backdrop-blur-sm rounded-lg shadow-sm hover:shadow-md transition-shadow border border-white/20">
               <div className="flex justify-center mb-4">
                 <Scale className="h-8 w-8 text-[#2CA58D]" />
               </div>
               <div className="text-4xl md:text-5xl font-bold text-[#2CA58D] mb-2">
                 {legalStats.count}%
               </div>
-              <div className="text-sm md:text-base text-gray-600">
+              <div className="text-sm md:text-base text-gray-200">
                 of legal professionals now use AI
               </div>
             </div>
 
-            <div ref={complianceStats.ref} className="text-center p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow">
+            <div ref={complianceStats.ref} className="text-center p-6 bg-white/10 backdrop-blur-sm rounded-lg shadow-sm hover:shadow-md transition-shadow border border-white/20">
               <div className="flex justify-center mb-4">
                 <Shield className="h-8 w-8 text-[#2CA58D]" />
               </div>
               <div className="text-4xl md:text-5xl font-bold text-[#2CA58D] mb-2">
                 {complianceStats.count}%
               </div>
-              <div className="text-sm md:text-base text-gray-600">
+              <div className="text-sm md:text-base text-gray-200">
                 improvement in compliance efficiency
               </div>
             </div>
 
-            <div ref={b2bStats.ref} className="text-center p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow">
+            <div ref={b2bStats.ref} className="text-center p-6 bg-white/10 backdrop-blur-sm rounded-lg shadow-sm hover:shadow-md transition-shadow border border-white/20">
               <div className="flex justify-center mb-4">
                 <TrendingUp className="h-8 w-8 text-[#2CA58D]" />
               </div>
               <div className="text-4xl md:text-5xl font-bold text-[#2CA58D] mb-2">
                 {b2bStats.count}%
               </div>
-              <div className="text-sm md:text-base text-gray-600">
+              <div className="text-sm md:text-base text-gray-200">
                 of B2B businesses are investing in AI
               </div>
             </div>
@@ -600,10 +600,10 @@ const Industries = () => {
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-[#0A2342] mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
               Select Your Industry
             </h2>
-            <p className="text-lg text-gray-600">
+            <p className="text-lg text-gray-200">
               Explore AI solutions tailored to your specific industry needs
             </p>
           </div>
@@ -636,10 +636,10 @@ const Industries = () => {
                         {industry.icon}
                       </div>
                     </div>
-                    <h3 className="text-3xl md:text-4xl font-bold text-[#0A2342] mb-4">
+                    <h3 className="text-3xl md:text-4xl font-bold text-white mb-4">
                       {industry.name}: {industry.tagline}
                     </h3>
-                    <p className="text-lg text-gray-600 max-w-4xl mx-auto">
+                    <p className="text-lg text-gray-200 max-w-4xl mx-auto">
                       {industry.description}
                     </p>
                   </div>
@@ -875,13 +875,13 @@ const Industries = () => {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-[#37045e]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-[#0A2342] mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
               Frequently Asked Questions
             </h2>
-            <p className="text-lg text-gray-600">
+            <p className="text-lg text-gray-200">
               Common questions about AI transformation across industries
             </p>
           </div>
@@ -937,7 +937,7 @@ const Industries = () => {
 
           {/* Internal Links to Related Services */}
           <div className="mt-12 text-center">
-            <h3 className="text-xl font-semibold text-[#0A2342] mb-6">
+            <h3 className="text-xl font-semibold text-white mb-6">
               Explore Our Related Services
             </h3>
             <div className="flex flex-wrap justify-center gap-4">

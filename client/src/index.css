@@ -29,6 +29,7 @@
   --brand-secondary: hsl(210, 20%, 96%); /* #F4F6F8 */
   --brand-accent: hsl(164, 49%, 42%); /* #2CA58D */
   --brand-text: hsl(0, 0%, 20%); /* #333333 */
+  --brand-background: hsl(282, 90%, 19%); /* #37045e */
 }
 
 .dark {
@@ -57,6 +58,7 @@
   --brand-secondary: hsl(240, 3.7%, 15.9%);
   --brand-accent: hsl(164, 49%, 42%); /* #2CA58D */
   --brand-text: hsl(0, 0%, 98%);
+  --brand-background: hsl(282, 90%, 19%); /* #37045e */
 }
 
 @layer base {
@@ -65,8 +67,10 @@
   }
 
   body {
-    @apply font-sans antialiased bg-background text-foreground;
+    @apply font-sans antialiased;
     font-family: 'Open Sans', sans-serif;
+    background-color: var(--brand-background);
+    color: white;
   }
 
   h1, h2, h3, h4, h5, h6 {
