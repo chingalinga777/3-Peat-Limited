@@ -472,7 +472,7 @@ const Industries = () => {
   return (
     <div className="min-h-screen bg-[#37045e]">
       {/* Page Header */}
-      <section className="bg-gradient-to-r from-[#0A2342] to-[#1e3a8a] text-white py-20">
+      <section className="bg-[#37045e] text-white py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav className="flex items-center space-x-2 text-sm mb-8">
@@ -509,13 +509,13 @@ const Industries = () => {
       </section>
 
       {/* Industry Statistics Section */}
-      <section className="py-16 bg-[#F4F6F8]">
+      <section className="py-16 bg-[#37045e]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-[#0A2342] mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
               AI Adoption Across Industries
             </h2>
-            <p className="text-lg text-gray-600">
+            <p className="text-lg text-gray-200">
               Real statistics showing AI transformation across key industries
             </p>
           </div>
