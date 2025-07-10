@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -250,50 +250,66 @@ const industries: Industry[] = [
   }
 ];
 
-const Industries = () => {
-  const [selectedIndustry, setSelectedIndustry] = useState<string>("manufacturing");
-  const [animatedStats, setAnimatedStats] = useState({
-    companiesTransformed: 0,
-    averageROI: 0,
-    timeSaved: 0,
-    satisfactionRate: 0
-  });
+// Custom hook for animated counter with intersection observer
+const useAnimatedCounter = (targetValue: number, duration: number = 2000) => {
+  const [count, setCount] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
 
-  const currentIndustry = industries.find(ind => ind.id === selectedIndustry) || industries[0];
-
-  // Animate statistics counters
   useEffect(() => {
-    const targetStats = {
-      companiesTransformed: 500,
-      averageROI: 250,
-      timeSaved: 40,
-      satisfactionRate: 98
-    };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !isVisible) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.1 }
+    );
 
-    const duration = 2000; // 2 seconds
-    const steps = 60; // 60 steps for smooth animation
+    if (ref.current) {
+      observer.observe(ref.current);
+    }
+
+    return () => observer.disconnect();
+  }, [isVisible]);
+
+  useEffect(() => {
+    if (!isVisible) return;
+
+    const steps = 60;
     const stepTime = duration / steps;
-
     let currentStep = 0;
+
     const interval = setInterval(() => {
       currentStep++;
       const progress = currentStep / steps;
       const easeOutQuart = 1 - Math.pow(1 - progress, 4);
-
-      setAnimatedStats({
-        companiesTransformed: Math.floor(targetStats.companiesTransformed * easeOutQuart),
-        averageROI: Math.floor(targetStats.averageROI * easeOutQuart),
-        timeSaved: Math.floor(targetStats.timeSaved * easeOutQuart),
-        satisfactionRate: Math.floor(targetStats.satisfactionRate * easeOutQuart)
-      });
+      
+      setCount(Math.floor(targetValue * easeOutQuart));
 
       if (currentStep >= steps) {
         clearInterval(interval);
+        setCount(targetValue);
       }
     }, stepTime);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [isVisible, targetValue, duration]);
+
+  return { count, ref };
+};
+
+const Industries = () => {
+  const [selectedIndustry, setSelectedIndustry] = useState<string>("manufacturing");
+  const currentIndustry = industries.find(ind => ind.id === selectedIndustry) || industries[0];
+
+  // Individual counter hooks for each statistic
+  const manufacturingStats = useAnimatedCounter(90, 2000);
+  const professionalStats = useAnimatedCounter(77, 2200);
+  const educationStats = useAnimatedCounter(86, 2400);
+  const legalStats = useAnimatedCounter(79, 2600);
+  const complianceStats = useAnimatedCounter(62, 2800);
+  const b2bStats = useAnimatedCounter(89, 3000);
 
   return (
     <div className="min-h-screen bg-white">
@@ -334,49 +350,88 @@ const Industries = () => {
         </div>
       </section>
 
-      {/* Statistics Counter Section */}
+      {/* Industry Statistics Section */}
       <section className="py-16 bg-[#F4F6F8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-[#0A2342] mb-4">
-              Transforming Industries Across the Globe
+              AI Adoption Across Industries
             </h2>
             <p className="text-lg text-gray-600">
-              Real results from real companies implementing AI solutions
+              Real statistics showing AI transformation across key industries
             </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            <div className="text-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div ref={manufacturingStats.ref} className="text-center p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow">
+              <div className="flex justify-center mb-4">
+                <Factory className="h-8 w-8 text-[#2CA58D]" />
+              </div>
               <div className="text-4xl md:text-5xl font-bold text-[#2CA58D] mb-2">
-                {animatedStats.companiesTransformed}+
+                {manufacturingStats.count}%
               </div>
               <div className="text-sm md:text-base text-gray-600">
-                Companies Transformed
+                of manufacturers are prioritizing AI integration
               </div>
             </div>
-            <div className="text-center">
+
+            <div ref={professionalStats.ref} className="text-center p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow">
+              <div className="flex justify-center mb-4">
+                <Users className="h-8 w-8 text-[#2CA58D]" />
+              </div>
               <div className="text-4xl md:text-5xl font-bold text-[#2CA58D] mb-2">
-                {animatedStats.averageROI}%
+                {professionalStats.count}%
               </div>
               <div className="text-sm md:text-base text-gray-600">
-                Average ROI
+                of professional services firms report improved productivity
               </div>
             </div>
-            <div className="text-center">
+
+            <div ref={educationStats.ref} className="text-center p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow">
+              <div className="flex justify-center mb-4">
+                <GraduationCap className="h-8 w-8 text-[#2CA58D]" />
+              </div>
               <div className="text-4xl md:text-5xl font-bold text-[#2CA58D] mb-2">
-                {animatedStats.timeSaved}%
+                {educationStats.count}%
               </div>
               <div className="text-sm md:text-base text-gray-600">
-                Time Saved
+                of students already use AI tools in learning
               </div>
             </div>
-            <div className="text-center">
+
+            <div ref={legalStats.ref} className="text-center p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow">
+              <div className="flex justify-center mb-4">
+                <Scale className="h-8 w-8 text-[#2CA58D]" />
+              </div>
               <div className="text-4xl md:text-5xl font-bold text-[#2CA58D] mb-2">
-                {animatedStats.satisfactionRate}%
+                {legalStats.count}%
               </div>
               <div className="text-sm md:text-base text-gray-600">
-                Client Satisfaction
+                of legal professionals now use AI
+              </div>
+            </div>
+
+            <div ref={complianceStats.ref} className="text-center p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow">
+              <div className="flex justify-center mb-4">
+                <Shield className="h-8 w-8 text-[#2CA58D]" />
+              </div>
+              <div className="text-4xl md:text-5xl font-bold text-[#2CA58D] mb-2">
+                {complianceStats.count}%
+              </div>
+              <div className="text-sm md:text-base text-gray-600">
+                improvement in compliance efficiency
+              </div>
+            </div>
+
+            <div ref={b2bStats.ref} className="text-center p-6 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow">
+              <div className="flex justify-center mb-4">
+                <TrendingUp className="h-8 w-8 text-[#2CA58D]" />
+              </div>
+              <div className="text-4xl md:text-5xl font-bold text-[#2CA58D] mb-2">
+                {b2bStats.count}%
+              </div>
+              <div className="text-sm md:text-base text-gray-600">
+                of B2B businesses are investing in AI
               </div>
             </div>
           </div>
