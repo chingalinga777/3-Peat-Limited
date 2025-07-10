@@ -42,6 +42,14 @@ interface Industry {
     company: string;
     position: string;
   };
+  content: {
+    title: string;
+    description: string;
+    keyBenefits: string[];
+    automationAreas: string[];
+    readinessFactors: string[];
+    ctaText: string;
+  };
 }
 
 const industries: Industry[] = [
@@ -72,6 +80,14 @@ const industries: Industry[] = [
       author: "Sarah Johnson",
       company: "Industrial Solutions Ltd",
       position: "Operations Director"
+    },
+    content: {
+      title: "Manufacturing Revolution",
+      description: "Turn your site into an intelligent operation that predicts problems before they happen and optimizes itself in real-time.",
+      keyBenefits: ["12.5% material cost savings", "60% reduction in unplanned downtime", "18% faster cycle times"],
+      automationAreas: ["Predictive maintenance", "Quality control", "Production optimization"],
+      readinessFactors: ["Assess data infrastructure", "Train workforce", "Develop digital twins"],
+      ctaText: "Transform Your Manufacturing Operations"
     }
   },
   {
@@ -101,6 +117,14 @@ const industries: Industry[] = [
       author: "Michael Chen",
       company: "Strategic Consulting Group",
       position: "Managing Partner"
+    },
+    content: {
+      title: "Intelligent Client Delivery",
+      description: "Automate routine tasks so your team can focus on high-value strategic work that clients actually pay for.",
+      keyBenefits: ["77% productivity improvement", "Faster document generation", "24/7 client support"],
+      automationAreas: ["Document generation", "Time tracking", "Client communication", "Project management"],
+      readinessFactors: ["Develop AI strategy", "Digitize processes", "Automate client onboarding"],
+      ctaText: "Enhance Your Service Delivery"
     }
   },
   {
@@ -130,6 +154,14 @@ const industries: Industry[] = [
       author: "Dr. Emma Williams",
       company: "Cambridge Academy",
       position: "Head of Innovation"
+    },
+    content: {
+      title: "Personalized Learning Revolution",
+      description: "Create adaptive learning environments that respond to each student's unique needs and learning style in real-time.",
+      keyBenefits: ["86% of students using AI tools", "50% reduction in grading time", "30% improvement in learning outcomes"],
+      automationAreas: ["Personalized content delivery", "Automated assessment", "Student progress tracking", "Curriculum adaptation"],
+      readinessFactors: ["Digital learning infrastructure", "Teacher training programs", "Student data privacy protocols"],
+      ctaText: "Revolutionize Your Educational Institution"
     }
   },
   {
@@ -159,6 +191,14 @@ const industries: Industry[] = [
       author: "James Patterson",
       company: "Patterson & Associates",
       position: "Senior Partner"
+    },
+    content: {
+      title: "Automated Legal Practice",
+      description: "Transform legal work from manual document review to intelligent case analysis and strategic counsel.",
+      keyBenefits: ["79% of legal professionals using AI", "70% faster contract review", "50% reduction in research time"],
+      automationAreas: ["Contract analysis", "Legal research", "Document drafting", "Case management"],
+      readinessFactors: ["Client confidentiality protocols", "Legal AI training", "Workflow digitization"],
+      ctaText: "Modernize Your Legal Practice"
     }
   },
   {
@@ -188,6 +228,14 @@ const industries: Industry[] = [
       author: "Lisa Rodriguez",
       company: "Global Financial Services",
       position: "Chief Compliance Officer"
+    },
+    content: {
+      title: "AI-Powered Risk Management",
+      description: "Move from reactive compliance checking to proactive risk prevention with intelligent monitoring systems.",
+      keyBenefits: ["62% improvement in compliance efficiency", "Real-time risk detection", "Automated regulatory reporting"],
+      automationAreas: ["Compliance monitoring", "Risk assessment", "Regulatory reporting", "Audit preparation"],
+      readinessFactors: ["Regulatory framework mapping", "Data governance protocols", "Compliance team training"],
+      ctaText: "Strengthen Your Compliance Strategy"
     }
   },
   {
@@ -217,6 +265,14 @@ const industries: Industry[] = [
       author: "Mark Thompson",
       company: "Creative Communications",
       position: "Creative Director"
+    },
+    content: {
+      title: "Automated Draft Copywriting",
+      description: "Scale your content production while maintaining brand voice and quality across all marketing channels.",
+      keyBenefits: ["5x faster content creation", "Consistent brand messaging", "Real-time campaign optimization"],
+      automationAreas: ["Content generation", "Social media management", "Campaign optimization", "Brand monitoring"],
+      readinessFactors: ["Brand voice guidelines", "Content approval workflows", "Performance metrics setup"],
+      ctaText: "Amplify Your Marketing Impact"
     }
   },
   {
@@ -246,6 +302,14 @@ const industries: Industry[] = [
       author: "David Kim",
       company: "TechSolutions Inc",
       position: "VP of Sales"
+    },
+    content: {
+      title: "Intelligent Business Growth",
+      description: "Transform your sales team from reactive order-takers to proactive revenue generators with intelligent insights.",
+      keyBenefits: ["89% of B2B businesses investing in AI", "60% increase in conversion rates", "30% shorter sales cycles"],
+      automationAreas: ["Lead scoring", "Sales forecasting", "Customer relationship management", "Pipeline optimization"],
+      readinessFactors: ["CRM integration", "Sales process standardization", "Team AI training"],
+      ctaText: "Accelerate Your Sales Growth"
     }
   }
 ];
@@ -603,6 +667,112 @@ const Industries = () => {
                       </div>
                     </CardContent>
                   </Card>
+
+                  {/* Dynamic Content Section */}
+                  <div className="mt-12 space-y-8">
+                    <div className="text-center">
+                      <h3 className="text-2xl md:text-3xl font-bold text-[#0A2342] mb-4">
+                        {industry.content.title}
+                      </h3>
+                      <p className="text-lg text-gray-600 max-w-4xl mx-auto">
+                        {industry.content.description}
+                      </p>
+                    </div>
+
+                    {/* Key Benefits Grid */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                      {industry.content.keyBenefits.map((benefit, index) => (
+                        <Card key={index} className="p-6 text-center hover:shadow-lg transition-shadow">
+                          <CardContent className="p-0">
+                            <div className="text-3xl font-bold text-[#2CA58D] mb-2">
+                              {benefit}
+                            </div>
+                            <div className="text-sm text-gray-600">
+                              Key Performance Indicator
+                            </div>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+
+                    {/* Automation Areas and Readiness Factors */}
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                      <Card className="p-6">
+                        <CardHeader className="p-0 mb-4">
+                          <CardTitle className="text-xl text-[#0A2342] flex items-center">
+                            <Zap className="h-5 w-5 text-[#2CA58D] mr-2" />
+                            Automation Areas
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-0">
+                          <ul className="space-y-3">
+                            {industry.content.automationAreas.map((area, index) => (
+                              <li key={index} className="flex items-start">
+                                <CheckCircle className="h-5 w-5 text-[#2CA58D] mr-3 mt-0.5 flex-shrink-0" />
+                                <span className="text-gray-700">{area}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </CardContent>
+                      </Card>
+
+                      <Card className="p-6">
+                        <CardHeader className="p-0 mb-4">
+                          <CardTitle className="text-xl text-[#0A2342] flex items-center">
+                            <Target className="h-5 w-5 text-[#2CA58D] mr-2" />
+                            Readiness Factors
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-0">
+                          <ul className="space-y-3">
+                            {industry.content.readinessFactors.map((factor, index) => (
+                              <li key={index} className="flex items-start">
+                                <CheckCircle className="h-5 w-5 text-[#2CA58D] mr-3 mt-0.5 flex-shrink-0" />
+                                <span className="text-gray-700">{factor}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </CardContent>
+                      </Card>
+                    </div>
+
+                    {/* Industry-Specific CTA */}
+                    <div className="text-center">
+                      <Card className="p-8 bg-gradient-to-r from-[#0A2342] to-[#1e3a8a] text-white">
+                        <CardContent className="p-0">
+                          <h4 className="text-2xl font-bold mb-4">
+                            Ready to Get Started?
+                          </h4>
+                          <p className="text-gray-300 mb-6">
+                            Join industry leaders who are already transforming their operations with AI
+                          </p>
+                          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                            <Button 
+                              size="lg" 
+                              className="bg-[#2CA58D] hover:bg-[#238a73] text-white"
+                              asChild
+                            >
+                              <Link href="/ai-readiness">
+                                {industry.content.ctaText}
+                                <ArrowRight className="ml-2 h-5 w-5" />
+                              </Link>
+                            </Button>
+                            <Button 
+                              size="lg" 
+                              variant="outline" 
+                              className="border-white text-white hover:bg-white hover:text-[#0A2342]"
+                              asChild
+                            >
+                              <Link href="/contact">
+                                Schedule Consultation
+                                <ArrowRight className="ml-2 h-5 w-5" />
+                              </Link>
+                            </Button>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </div>
                 </div>
               </TabsContent>
             ))}
