@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
 import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { useMutation } from "@tanstack/react-query";
@@ -85,8 +86,8 @@ const proposalFormSchema = z.object({
   companyWebsite: z.string().optional(),
   companySize: z.string().min(1, "Company size is required"),
   annualRevenue: z.string().min(1, "Annual revenue is required"),
-  projectBudget: z.string().min(1, "Project budget is required"),
-  interestedServices: z.array(z.string()).min(1, "At least one service must be selected")
+  interestedServices: z.array(z.string()).min(1, "At least one service must be selected"),
+  specificExploration: z.string().min(10, "Please tell us more about what you want to explore")
 });
 
 type ProposalFormData = z.infer<typeof proposalFormSchema>;
@@ -104,8 +105,8 @@ const Home = () => {
     companyWebsite: "",
     companySize: "",
     annualRevenue: "",
-    projectBudget: "",
-    interestedServices: []
+    interestedServices: [],
+    specificExploration: ""
   });
   const [formErrors, setFormErrors] = useState<string[]>([]);
   
@@ -135,8 +136,8 @@ const Home = () => {
         companyWebsite: "",
         companySize: "",
         annualRevenue: "",
-        projectBudget: "",
-        interestedServices: []
+        interestedServices: [],
+        specificExploration: ""
       });
     },
     onError: () => {
@@ -480,22 +481,7 @@ const Home = () => {
                 </div>
               </div>
 
-              {/* Project Budget */}
-              <div>
-                <Label className="text-gray-700 font-medium">Project budget</Label>
-                <Select value={proposalForm.projectBudget} onValueChange={(value) => setProposalForm({...proposalForm, projectBudget: value})}>
-                  <SelectTrigger className="mt-1 border-b border-gray-300 rounded-none border-t-0 border-l-0 border-r-0 focus:border-gray-500 shadow-none px-0">
-                    <SelectValue placeholder="Select budget range" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="under-10k">Under $10k</SelectItem>
-                    <SelectItem value="10k-25k">$10k - $25k</SelectItem>
-                    <SelectItem value="25k-50k">$25k - $50k</SelectItem>
-                    <SelectItem value="50k-100k">$50k - $100k</SelectItem>
-                    <SelectItem value="100k+">$100k+</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
+
 
               {/* Services */}
               <div>
@@ -513,6 +499,18 @@ const Home = () => {
                     </label>
                   ))}
                 </div>
+              </div>
+
+              {/* Specific Exploration */}
+              <div>
+                <Label className="text-gray-700 font-medium">Tell us in a few sentences what you want to specifically explore</Label>
+                <Textarea
+                  placeholder="Please describe what you want to explore in detail..."
+                  value={proposalForm.specificExploration}
+                  onChange={(e) => setProposalForm({...proposalForm, specificExploration: e.target.value})}
+                  className="mt-1 min-h-[100px] border border-gray-300 rounded-md p-3 focus:border-[#2CA58D] focus:ring-[#2CA58D]"
+                  rows={4}
+                />
               </div>
 
               {/* Error Messages */}

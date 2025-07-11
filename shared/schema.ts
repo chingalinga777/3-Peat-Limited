@@ -52,8 +52,8 @@ export const proposalRequests = pgTable("proposal_requests", {
   companyWebsite: text("company_website"),
   companySize: text("company_size").notNull(),
   annualRevenue: text("annual_revenue").notNull(),
-  projectBudget: text("project_budget").notNull(),
   interestedServices: text("interested_services").array().notNull(),
+  specificExploration: text("specific_exploration").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
