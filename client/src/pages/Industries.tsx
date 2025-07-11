@@ -59,7 +59,7 @@ const industries: Industry[] = [
     name: "Manufacturing",
     tagline: "Supply Chain Optimisation",
     icon: <Factory className="h-6 w-6" />,
-    description: "Transform your manufacturing operations with AI-powered predictive maintenance, quality control, and supply chain optimization.",
+    description: "At an Australian food ingredient manufacturer, 3 Peat utilised AI tools to automate and increase efficiency of raw material purchases, with downstream benefits to production planning",
     keyBenefits: [
       "Reduce downtime by up to 50% with predictive maintenance",
       "Improve quality control accuracy by 95%",
