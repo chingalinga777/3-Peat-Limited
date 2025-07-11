@@ -811,12 +811,7 @@ const Industries = () => {
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
-              <Button className="bg-[#2CA58D] hover:bg-[#238a73] text-white" asChild>
-                <Link href="/resources">
-                  AI Resources & Guides
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
+              
             </div>
           </div>
         </div>
