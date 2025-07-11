@@ -77,10 +77,10 @@ const industries: Industry[] = [
     timeToValue: "3-6 months",
     successMetrics: ["50% reduction in unplanned downtime", "30% improvement in OEE", "25% reduction in maintenance costs"],
     testimonial: {
-      quote: "AI implementation revolutionized our production line. We've seen a 40% reduction in defects and 35% improvement in efficiency.",
-      author: "Sarah Johnson",
-      company: "Industrial Solutions Ltd",
-      position: "Operations Director"
+      quote: "Workflow automation dramatically transformed our purchasing processes. We've seen tangible benefits working with the new system",
+      author: "J. Johnston",
+      company: "Essential Flavours",
+      position: "Production Manager"
     },
     content: {
       title: "Manufacturing Revolution",
