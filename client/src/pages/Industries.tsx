@@ -61,10 +61,10 @@ const industries: Industry[] = [
     icon: <Factory className="h-6 w-6" />,
     description: "At an Australian food ingredient manufacturer, 3 Peat utilised AI tools to automate and increase efficiency of raw material purchases, with downstream benefits to production planning",
     keyBenefits: [
-      "Reduce downtime by up to 50% with predictive maintenance",
-      "Improve quality control accuracy by 95%",
-      "Optimize supply chain efficiency by 30%",
-      "Automate inspection processes with computer vision"
+      "Reduced raw material purchasing process times by 50%",
+      "Automated raw material expiry notification system, resulting in fewer RM purchases",
+      "Increased production planning accuracy by 32% due to increased availability of raw materials",
+      "Less expenditure on raw materials resulting in increased cashflow"
     ],
     useCases: [
       "Predictive Equipment Maintenance",
