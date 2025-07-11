@@ -701,26 +701,7 @@ const Industries = () => {
                     </Card>
                   </div>
 
-                  {/* Success Metrics */}
-                  <Card className="p-6">
-                    <CardHeader className="p-0 mb-4">
-                      <CardTitle className="text-xl text-[#0A2342] flex items-center">
-                        <Star className="h-5 w-5 text-[#2CA58D] mr-2" />
-                        Success Metrics
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="p-0">
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        {industry.successMetrics.map((metric, index) => (
-                          <div key={index} className="text-center p-4 bg-[#F4F6F8] rounded-lg">
-                            <div className="text-lg font-semibold text-[#0A2342]">
-                              {metric}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
+                  
 
                   {/* Testimonial */}
                   <Card className="p-6 bg-[#F4F6F8]">
