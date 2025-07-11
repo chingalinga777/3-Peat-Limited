@@ -839,7 +839,7 @@ const Industries = () => {
               className="bg-[#2CA58D] hover:bg-[#238a73] text-white px-8 py-4 text-lg"
               asChild
             >
-              <Link href="/contact">
+              <Link href="/?proposal=true">
                 Request Proposal
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Link>

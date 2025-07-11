@@ -171,6 +171,14 @@ const Home = () => {
     }
   };
 
+  // Check URL parameters to auto-open proposal form
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('proposal') === 'true') {
+      setShowProposalForm(true);
+    }
+  }, []);
+
   useEffect(() => {
     const interval = setInterval(() => {
       setIsAnimating(true);
