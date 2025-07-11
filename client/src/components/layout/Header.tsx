@@ -43,7 +43,7 @@ const Header = () => {
                 </span>
               </Link>
             ))}
-            <Link href="/contact">
+            <Link href="/?proposal=true">
               <Button className="bg-[#2CA58D] text-white hover:bg-[#249677] transition-colors duration-200">
                 Contact Us
               </Button>
@@ -82,7 +82,7 @@ const Header = () => {
                 </span>
               </Link>
             ))}
-            <Link href="/contact">
+            <Link href="/?proposal=true">
               <Button 
                 className="w-full mt-2 bg-[#2CA58D] text-white hover:bg-[#249677]"
                 onClick={() => setMobileMenuOpen(false)}
