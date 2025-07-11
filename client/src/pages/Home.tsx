@@ -399,7 +399,7 @@ const Home = () => {
                     placeholder="Name"
                     value={proposalForm.name}
                     onChange={(e) => setProposalForm({...proposalForm, name: e.target.value})}
-                    className="mt-1 border-b border-gray-300 rounded-none border-t-0 border-l-0 border-r-0 focus:border-gray-500 shadow-none px-0"
+                    className="mt-1 border-b border-gray-300 rounded-none border-t-0 border-l-0 border-r-0 focus:border-gray-500 shadow-none px-0 text-black"
                   />
                 </div>
                 <div>
@@ -409,7 +409,7 @@ const Home = () => {
                     type="email"
                     value={proposalForm.email}
                     onChange={(e) => setProposalForm({...proposalForm, email: e.target.value})}
-                    className="mt-1 border-b border-gray-300 rounded-none border-t-0 border-l-0 border-r-0 focus:border-gray-500 shadow-none px-0"
+                    className="mt-1 border-b border-gray-300 rounded-none border-t-0 border-l-0 border-r-0 focus:border-gray-500 shadow-none px-0 text-black"
                   />
                 </div>
               </div>
@@ -421,7 +421,7 @@ const Home = () => {
                   placeholder="Enter role"
                   value={proposalForm.role}
                   onChange={(e) => setProposalForm({...proposalForm, role: e.target.value})}
-                  className="mt-1 border-b border-gray-300 rounded-none border-t-0 border-l-0 border-r-0 focus:border-gray-500 shadow-none px-0"
+                  className="mt-1 border-b border-gray-300 rounded-none border-t-0 border-l-0 border-r-0 focus:border-gray-500 shadow-none px-0 text-black"
                 />
               </div>
 
@@ -433,7 +433,7 @@ const Home = () => {
                     placeholder="Enter company name"
                     value={proposalForm.companyName}
                     onChange={(e) => setProposalForm({...proposalForm, companyName: e.target.value})}
-                    className="mt-1 border-b border-gray-300 rounded-none border-t-0 border-l-0 border-r-0 focus:border-gray-500 shadow-none px-0"
+                    className="mt-1 border-b border-gray-300 rounded-none border-t-0 border-l-0 border-r-0 focus:border-gray-500 shadow-none px-0 text-black"
                   />
                 </div>
                 <div>
@@ -442,7 +442,7 @@ const Home = () => {
                     placeholder="Enter company website"
                     value={proposalForm.companyWebsite}
                     onChange={(e) => setProposalForm({...proposalForm, companyWebsite: e.target.value})}
-                    className="mt-1 border-b border-gray-300 rounded-none border-t-0 border-l-0 border-r-0 focus:border-gray-500 shadow-none px-0"
+                    className="mt-1 border-b border-gray-300 rounded-none border-t-0 border-l-0 border-r-0 focus:border-gray-500 shadow-none px-0 text-black"
                   />
                 </div>
               </div>
@@ -508,7 +508,7 @@ const Home = () => {
                   placeholder="Please describe what you want to explore in detail..."
                   value={proposalForm.specificExploration}
                   onChange={(e) => setProposalForm({...proposalForm, specificExploration: e.target.value})}
-                  className="mt-1 min-h-[100px] border border-gray-300 rounded-md p-3 focus:border-[#2CA58D] focus:ring-[#2CA58D]"
+                  className="mt-1 min-h-[100px] border border-gray-300 rounded-md p-3 focus:border-[#2CA58D] focus:ring-[#2CA58D] text-black"
                   rows={4}
                 />
               </div>
