@@ -452,10 +452,10 @@ const Home = () => {
                 <div>
                   <Label className="text-gray-700 font-medium">Company Size</Label>
                   <Select value={proposalForm.companySize} onValueChange={(value) => setProposalForm({...proposalForm, companySize: value})}>
-                    <SelectTrigger className="mt-1 border-b border-gray-300 rounded-none border-t-0 border-l-0 border-r-0 focus:border-gray-500 shadow-none px-0">
+                    <SelectTrigger className="mt-1 border-b border-gray-300 rounded-none border-t-0 border-l-0 border-r-0 focus:border-gray-500 shadow-none px-0 text-black">
                       <SelectValue placeholder="Select company size" />
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent className="text-black">
                       <SelectItem value="1-10">1-10 employees</SelectItem>
                       <SelectItem value="11-50">11-50 employees</SelectItem>
                       <SelectItem value="51-200">51-200 employees</SelectItem>
@@ -467,10 +467,10 @@ const Home = () => {
                 <div>
                   <Label className="text-gray-700 font-medium">Company's Annual Revenue</Label>
                   <Select value={proposalForm.annualRevenue} onValueChange={(value) => setProposalForm({...proposalForm, annualRevenue: value})}>
-                    <SelectTrigger className="mt-1 border-b border-gray-300 rounded-none border-t-0 border-l-0 border-r-0 focus:border-gray-500 shadow-none px-0">
+                    <SelectTrigger className="mt-1 border-b border-gray-300 rounded-none border-t-0 border-l-0 border-r-0 focus:border-gray-500 shadow-none px-0 text-black">
                       <SelectValue placeholder="Select revenue range" />
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent className="text-black">
                       <SelectItem value="under-1m">Under $1M</SelectItem>
                       <SelectItem value="1m-5m">$1M - $5M</SelectItem>
                       <SelectItem value="5m-10m">$5M - $10M</SelectItem>
