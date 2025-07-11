@@ -793,25 +793,25 @@ const Industries = () => {
               Explore Our Related Services
             </h3>
             <div className="flex flex-wrap justify-center gap-4">
-              <Button variant="outline" asChild>
+              <Button className="bg-[#2CA58D] hover:bg-[#238a73] text-white" asChild>
                 <Link href="/services">
                   AI Consulting Services
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
-              <Button variant="outline" asChild>
+              <Button className="bg-[#2CA58D] hover:bg-[#238a73] text-white" asChild>
                 <Link href="/ai-readiness">
                   AI Readiness Assessment
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
-              <Button variant="outline" asChild>
+              <Button className="bg-[#2CA58D] hover:bg-[#238a73] text-white" asChild>
                 <Link href="/ai-roi-calculator">
                   ROI Calculator
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
-              <Button variant="outline" asChild>
+              <Button className="bg-[#2CA58D] hover:bg-[#238a73] text-white" asChild>
                 <Link href="/resources">
                   AI Resources & Guides
                   <ArrowRight className="ml-2 h-4 w-4" />
