@@ -822,10 +822,7 @@ const Industries = () => {
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
             Ready to Transform Your {currentIndustry.name} Business?
           </h2>
-          <p className="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
-            Join hundreds of companies that have already started their AI transformation journey. 
-            Get your personalized AI strategy today.
-          </p>
+          <p className="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">Take an AI Readiness Assessment or contact us for a more detailed proposal</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button 
               size="lg" 
