@@ -686,7 +686,7 @@ const Industries = () => {
                       <CardHeader className="p-0 mb-4">
                         <CardTitle className="text-xl text-[#0A2342] flex items-center">
                           <Zap className="h-5 w-5 text-[#2CA58D] mr-2" />
-                          Use Cases
+                          Use Cases for AI in {industry.name}
                         </CardTitle>
                       </CardHeader>
                       <CardContent className="p-0">
