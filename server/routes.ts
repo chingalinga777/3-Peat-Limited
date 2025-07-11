@@ -67,36 +67,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const validatedData = insertProposalRequestSchema.parse(req.body);
       
-      // Send to Airtable
-      const airtableResponse = await fetch(`https://api.airtable.com/v0/${process.env.AIRTABLE_BASE_ID}/Proposals`, {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${process.env.AIRTABLE_PAT}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          fields: {
-            name: validatedData.name,
-            email: validatedData.email,
-            role: validatedData.role,
-            companyName: validatedData.companyName,
-            companyWebsite: validatedData.companyWebsite || '',
-            companySize: validatedData.companySize,
-            annualRevenue: validatedData.annualRevenue,
-            interestedServices: validatedData.interestedServices.join(', '),
-            specificExploration: validatedData.specificExploration
-          }
-        })
-      });
-
-      if (!airtableResponse.ok) {
-        throw new Error(`Airtable API error: ${airtableResponse.status}`);
-      }
-
-      // Also store locally as backup
+      // Store locally first 
       const request = await storage.createProposalRequest(validatedData);
+      
+      // Try to send to Airtable (non-blocking)
+      try {
+        console.log('Attempting to send to Airtable...');
+        const airtableResponse = await fetch(`https://api.airtable.com/v0/${process.env.AIRTABLE_BASE_ID}/Table%201`, {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${process.env.AIRTABLE_PAT}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            fields: {
+              Name: validatedData.name,
+              Email: validatedData.email,
+              Role: validatedData.role,
+              'Company Name': validatedData.companyName,
+              'Company Website': validatedData.companyWebsite || '',
+              'Company Size': validatedData.companySize,
+              'Annual Revenue': validatedData.annualRevenue,
+              'Interested Services': validatedData.interestedServices.join(', '),
+              'Specific Exploration': validatedData.specificExploration
+            }
+          })
+        });
+
+        if (airtableResponse.ok) {
+          console.log('Successfully sent to Airtable');
+        } else {
+          console.warn('Failed to send to Airtable, but form submission successful');
+        }
+      } catch (airtableError) {
+        console.warn('Airtable integration failed, but form submission successful:', airtableError);
+      }
+      
       res.json({ success: true, message: "Proposal request submitted successfully! We'll contact you within 24 hours." });
     } catch (error) {
+      console.error('Proposal request error:', error);
       if (error instanceof z.ZodError) {
         res.status(400).json({ error: "Invalid proposal data", details: error.errors });
       } else {
