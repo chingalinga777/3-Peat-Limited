@@ -837,17 +837,7 @@ const Industries = () => {
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
-            <Button 
-              size="lg" 
-              variant="outline" 
-              className="border-white text-white hover:bg-white hover:text-[#0A2342] px-8 py-4 text-lg"
-              asChild
-            >
-              <Link href="/ai-roi-calculator">
-                Calculate Your ROI
-                <DollarSign className="ml-2 h-5 w-5" />
-              </Link>
-            </Button>
+            
           </div>
         </div>
       </section>
