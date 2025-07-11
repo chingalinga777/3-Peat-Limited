@@ -66,6 +66,34 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/proposal-request", async (req, res) => {
     try {
       const validatedData = insertProposalRequestSchema.parse(req.body);
+      
+      // Send to Airtable
+      const airtableResponse = await fetch(`https://api.airtable.com/v0/${process.env.AIRTABLE_BASE_ID}/Proposals`, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${process.env.AIRTABLE_PAT}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          fields: {
+            name: validatedData.name,
+            email: validatedData.email,
+            role: validatedData.role,
+            companyName: validatedData.companyName,
+            companyWebsite: validatedData.companyWebsite || '',
+            companySize: validatedData.companySize,
+            annualRevenue: validatedData.annualRevenue,
+            interestedServices: validatedData.interestedServices.join(', '),
+            specificExploration: validatedData.specificExploration
+          }
+        })
+      });
+
+      if (!airtableResponse.ok) {
+        throw new Error(`Airtable API error: ${airtableResponse.status}`);
+      }
+
+      // Also store locally as backup
       const request = await storage.createProposalRequest(validatedData);
       res.json({ success: true, message: "Proposal request submitted successfully! We'll contact you within 24 hours." });
     } catch (error) {
