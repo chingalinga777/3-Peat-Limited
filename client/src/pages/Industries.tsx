@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { 
   Factory, 
   Users, 
@@ -748,7 +749,7 @@ const Industries = () => {
             </p>
           </div>
 
-          <div className="space-y-6">
+          <Accordion type="single" collapsible className="w-full">
             {[
               {
                 question: "How long does AI implementation typically take?",
@@ -775,27 +776,16 @@ const Industries = () => {
                 answer: "We provide 24/7 technical support, regular system optimization, staff training updates, and performance monitoring. Our support includes system maintenance, feature updates, and strategic consultation to ensure your AI systems continue delivering value."
               }
             ].map((faq, index) => (
-              <Card key={index} className="p-6 hover:shadow-lg transition-shadow">
-                <CardContent className="p-0">
-                  <div className="flex items-start space-x-4">
-                    <div className="flex-shrink-0 mt-1">
-                      <div className="w-8 h-8 bg-[#2CA58D] rounded-full flex items-center justify-center">
-                        <HelpCircle className="h-4 w-4 text-white" />
-                      </div>
-                    </div>
-                    <div className="flex-1">
-                      <h3 className="text-lg font-semibold text-[#0A2342] mb-2">
-                        {faq.question}
-                      </h3>
-                      <p className="text-gray-600 leading-relaxed">
-                        {faq.answer}
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+              <AccordionItem key={index} value={`item-${index}`} className="border-b border-gray-300/20">
+                <AccordionTrigger className="text-lg font-semibold text-white hover:text-[#2CA58D] transition-colors py-6">
+                  {faq.question}
+                </AccordionTrigger>
+                <AccordionContent className="text-gray-200 leading-relaxed pb-6">
+                  {faq.answer}
+                </AccordionContent>
+              </AccordionItem>
             ))}
-          </div>
+          </Accordion>
 
           {/* Internal Links to Related Services */}
           <div className="mt-12 text-center">
