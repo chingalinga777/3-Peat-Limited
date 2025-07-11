@@ -834,7 +834,16 @@ const Industries = () => {
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
-            
+            <Button 
+              size="lg" 
+              className="bg-[#2CA58D] hover:bg-[#238a73] text-white px-8 py-4 text-lg"
+              asChild
+            >
+              <Link href="/contact">
+                Request Proposal
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
