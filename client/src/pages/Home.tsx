@@ -281,8 +281,8 @@ const Home = () => {
           </div>
         </div>
       </section>
-      {/* Case Study Section */}
-      <section className="py-20 bg-[#37045e]">
+      {/* Case Study Section - Hidden for now (not ready yet) */}
+      {/* <section className="py-20 bg-[#37045e]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="font-bold text-3xl md:text-4xl text-white mb-4">
@@ -294,7 +294,6 @@ const Home = () => {
           </div>
           
           <div className="max-w-4xl mx-auto">
-            {/* YouTube Video Embed */}
             <div className="bg-black rounded-xl overflow-hidden shadow-2xl mb-8">
               <div className="relative w-full h-0 pb-[56.25%]">
                 <iframe
@@ -308,7 +307,6 @@ const Home = () => {
               </div>
             </div>
             
-            {/* Transcript Section */}
             <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
               <button
                 onClick={() => setShowTranscript(!showTranscript)}
@@ -324,7 +322,6 @@ const Home = () => {
                 </div>
               </button>
               
-              {/* SEO-friendly transcript content - always in DOM but visually hidden */}
               <div 
                 id="video-transcript"
                 className={`mt-4 text-gray-200 leading-relaxed ${showTranscript ? 'block' : 'sr-only'}`}
@@ -352,7 +349,7 @@ const Home = () => {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
       {/* CTA Section */}
       <section className="py-20 bg-[#37045e]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
