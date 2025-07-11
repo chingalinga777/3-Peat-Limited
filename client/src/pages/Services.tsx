@@ -45,11 +45,7 @@ const Services = () => {
   // Form submission mutation
   const proposalMutation = useMutation({
     mutationFn: async (data: ProposalFormData) => {
-      return await apiRequest('/api/proposal-request', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
-      });
+      return await apiRequest('POST', '/api/proposal-request', data);
     },
     onSuccess: () => {
       toast({
