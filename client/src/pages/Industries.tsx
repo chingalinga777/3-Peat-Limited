@@ -57,7 +57,7 @@ const industries: Industry[] = [
   {
     id: "manufacturing",
     name: "Manufacturing",
-    tagline: "Smart Factory Revolution",
+    tagline: "Supply Chain Optimisation",
     icon: <Factory className="h-6 w-6" />,
     description: "Transform your manufacturing operations with AI-powered predictive maintenance, quality control, and supply chain optimization.",
     keyBenefits: [
