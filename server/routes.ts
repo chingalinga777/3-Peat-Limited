@@ -67,26 +67,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const validatedData = insertProposalRequestSchema.parse(req.body);
       
-      // Send to Airtable
+      // Send to Airtable - trying different table names and field formats
+      console.log('Attempting to send to Airtable with Base ID:', process.env.AIRTABLE_BASE_ID);
+      
+      const airtableData = {
+        fields: {
+          // Try different field name variations
+          name: validatedData.name,
+          email: validatedData.email,
+          role: validatedData.role,
+          companyName: validatedData.companyName,
+          companyWebsite: validatedData.companyWebsite || '',
+          companySize: validatedData.companySize,
+          annualRevenue: validatedData.annualRevenue,
+          interestedServices: validatedData.interestedServices.join(', '),
+          specificExploration: validatedData.specificExploration
+        }
+      };
+      
+      console.log('Sending data:', airtableData);
+      
       const airtableResponse = await fetch(`https://api.airtable.com/v0/${process.env.AIRTABLE_BASE_ID}/Leads%20Form`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${process.env.AIRTABLE_PAT}`,
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          fields: {
-            Name: validatedData.name,
-            Email: validatedData.email,
-            Role: validatedData.role,
-            'Company Name': validatedData.companyName,
-            'Company Website': validatedData.companyWebsite || '',
-            'Company Size': validatedData.companySize,
-            'Annual Revenue': validatedData.annualRevenue,
-            'Interested Services': validatedData.interestedServices.join(', '),
-            'Specific Exploration': validatedData.specificExploration
-          }
-        })
+        body: JSON.stringify(airtableData)
       });
 
       if (!airtableResponse.ok) {
