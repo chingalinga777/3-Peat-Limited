@@ -483,18 +483,7 @@ const Industries = () => {
               AI Industry Transformation in 2025
             </h1>
             <p className="text-xl md:text-2xl text-gray-300 mb-8 max-w-4xl mx-auto">Take a look at some of the industries where 3 Peat has utilised its expertise to generate tangible benefits</p>
-            <div className="flex justify-center">
-              <Button 
-                size="lg" 
-                className="bg-[#2CA58D] hover:bg-[#238a73] text-white px-8 py-4 text-lg"
-                asChild
-              >
-                <Link href="/ai-readiness">
-                  Assess Your AI Readiness
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
-            </div>
+            
           </div>
         </div>
       </section>
