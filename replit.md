@@ -129,6 +129,21 @@ This is a modern, full-stack web application for 3 Peat Limited, an AI consultan
 └── migrations/      # Database migration files
 ```
 
+## Deployment
+
+### Custom Domain Setup
+- **Domain**: 3peat.ai
+- **Deployment Target**: Replit Autoscale
+- **Build Command**: `npm run build`
+- **Start Command**: `npm run start`
+- **Port**: 5000 (mapped to external port 80)
+
+### Domain Configuration Steps
+1. Purchase and configure 3peat.ai domain
+2. Configure DNS settings to point to Replit deployment
+3. Deploy project through Replit interface
+4. Configure custom domain in Replit deployment settings
+
 ## Changelog
 
 ```
@@ -142,6 +157,9 @@ Changelog:
 - January 10, 2025. Added dynamic content sections that change based on industry selection, including automation areas and readiness factors
 - January 10, 2025. Implemented comprehensive SEO optimization for Industries page including dynamic meta tags, schema markup, FAQ section, and internal linking
 - January 10, 2025. Updated global background color to #37045e (deep purple) across all pages for consistent branding
+- January 14, 2025. Configured deployment for custom domain 3peat.ai with proper build and start commands
+- January 14, 2025. Hidden Contact Us button from homepage only while keeping it visible on all other pages
+- January 14, 2025. Added scroll-to-top functionality for "Explore All Services" button navigation
 ```
 
 ## User Preferences
