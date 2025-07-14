@@ -183,16 +183,13 @@ const Home = () => {
     const interval = setInterval(() => {
       setIsAnimating(true);
       setTimeout(() => {
-        setCurrentPhrase((prev) => {
-          const nextPhrase = (prev + 1) % phrases.length;
-          return nextPhrase;
-        });
+        setCurrentPhrase((prev) => (prev + 1) % phrases.length);
         setIsAnimating(false);
-      }, 200);
-    }, currentPhrase === 3 ? 10000 : 2500); // 10 seconds pause on "3 Peat", 2.5 seconds for others
+      }, 300);
+    }, 3000); // 3 seconds for each phrase
 
     return () => clearInterval(interval);
-  }, [currentPhrase, phrases.length]);
+  }, []);
 
   return (
     <div>
