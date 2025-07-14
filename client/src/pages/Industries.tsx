@@ -474,7 +474,7 @@ const Industries = () => {
     <div className="min-h-screen bg-[#37045e]">
       {/* Page Header */}
       <section className="bg-[#37045e] text-white py-20 pt-[0px] pb-[0px]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[32px] pb-[32px]">
           
 
           {/* Header Content */}
