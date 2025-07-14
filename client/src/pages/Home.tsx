@@ -197,7 +197,7 @@ const Home = () => {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative min-h-[40vh] sm:min-h-[45vh] md:min-h-[60vh] flex items-center from-purple-900 to-purple-800 bg-[#37045e]">
+      <section className="relative min-h-[52vh] sm:min-h-[58vh] md:min-h-[78vh] flex items-center from-purple-900 to-purple-800 bg-[#37045e]">
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl py-12 sm:py-16 md:py-20 mx-auto text-center">
             <h1 className="font-bold text-5xl sm:text-6xl md:text-8xl text-white leading-tight mb-6">
