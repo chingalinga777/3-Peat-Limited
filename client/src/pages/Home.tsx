@@ -1,4 +1,4 @@
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Handshake, ServerCog, TrendingUp, CheckCircle, Star, X, Target, Zap, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -93,6 +93,7 @@ const proposalFormSchema = z.object({
 type ProposalFormData = z.infer<typeof proposalFormSchema>;
 
 const Home = () => {
+  const [location] = useLocation();
   const [currentPhrase, setCurrentPhrase] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const [showTranscript, setShowTranscript] = useState(false);
@@ -173,8 +174,10 @@ const Home = () => {
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get('proposal') === 'true') {
       setShowProposalForm(true);
+      // Clear the URL parameter to avoid reopening on refresh
+      window.history.replaceState({}, '', window.location.pathname);
     }
-  }, []);
+  }, [location]); // Re-run when location changes
 
   useEffect(() => {
     const interval = setInterval(() => {
