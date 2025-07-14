@@ -72,33 +72,60 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       const airtableData = {
         fields: {
-          // Try different field name variations
-          name: validatedData.name,
-          email: validatedData.email,
-          role: validatedData.role,
-          companyName: validatedData.companyName,
-          companyWebsite: validatedData.companyWebsite || '',
-          companySize: validatedData.companySize,
-          annualRevenue: validatedData.annualRevenue,
-          interestedServices: validatedData.interestedServices.join(', '),
-          specificExploration: validatedData.specificExploration
+          'Name': validatedData.name,
+          'Email': validatedData.email,
+          'Role': validatedData.role,
+          'Company Name': validatedData.companyName,
+          'Company Website': validatedData.companyWebsite || '',
+          'Company Size': validatedData.companySize,
+          'Company\'s Annual Revenue': validatedData.annualRevenue,
+          'Services Interested': validatedData.interestedServices.join(', '),
+          'Additional Info': validatedData.specificExploration
         }
       };
       
       console.log('Sending data:', airtableData);
       
-      const airtableResponse = await fetch(`https://api.airtable.com/v0/${process.env.AIRTABLE_BASE_ID}/Leads%20Form`, {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${process.env.AIRTABLE_PAT}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(airtableData)
-      });
+      // Try different table name encodings
+      const tableNames = [
+        encodeURIComponent('Leads Form'),
+        'Leads%20Form',
+        'Leads+Form',
+        'LeadsForm',
+        'Leads_Form'
+      ];
+      
+      let airtableResponse;
+      let lastError;
+      
+      for (const tableName of tableNames) {
+        try {
+          console.log(`Trying table name: ${tableName}`);
+          airtableResponse = await fetch(`https://api.airtable.com/v0/${process.env.AIRTABLE_BASE_ID}/${tableName}`, {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${process.env.AIRTABLE_PAT}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(airtableData)
+          });
 
-      if (!airtableResponse.ok) {
-        const errorText = await airtableResponse.text();
-        throw new Error(`Airtable API error: ${airtableResponse.status} - ${errorText}`);
+          if (airtableResponse.ok) {
+            console.log(`Successfully connected with table name: ${tableName}`);
+            break;
+          } else {
+            const errorText = await airtableResponse.text();
+            lastError = `Table ${tableName}: ${airtableResponse.status} - ${errorText}`;
+            console.log(`Failed with table name ${tableName}:`, lastError);
+          }
+        } catch (error) {
+          lastError = `Table ${tableName}: ${error.message}`;
+          console.log(`Error with table name ${tableName}:`, error.message);
+        }
+      }
+
+      if (!airtableResponse || !airtableResponse.ok) {
+        throw new Error(`Airtable API error - tried all table names. Last error: ${lastError}`);
       }
 
       res.json({ success: true, message: "Proposal request submitted successfully! We'll contact you within 24 hours." });
