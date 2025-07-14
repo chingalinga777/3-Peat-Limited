@@ -171,8 +171,14 @@ const Home = () => {
 
   // Check URL parameters to auto-open proposal form
   useEffect(() => {
+    console.log('Location changed, checking for proposal param:', location);
     const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('proposal') === 'true') {
+    console.log('URL params:', urlParams.toString());
+    const proposalParam = urlParams.get('proposal');
+    console.log('Proposal param:', proposalParam);
+    
+    if (proposalParam === 'true') {
+      console.log('Opening proposal form');
       setShowProposalForm(true);
       // Clear the URL parameter to avoid reopening on refresh
       window.history.replaceState({}, '', window.location.pathname);
