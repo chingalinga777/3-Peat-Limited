@@ -43,11 +43,13 @@ const Header = () => {
                 </span>
               </Link>
             ))}
-            <Link href="/?proposal=true">
-              <Button className="bg-[#2CA58D] text-white hover:bg-[#249677] transition-colors duration-200">
-                Contact Us
-              </Button>
-            </Link>
+            {!isActive("/") && (
+              <Link href="/?proposal=true">
+                <Button className="bg-[#2CA58D] text-white hover:bg-[#249677] transition-colors duration-200">
+                  Contact Us
+                </Button>
+              </Link>
+            )}
           </nav>
 
           {/* Mobile Menu Button */}
@@ -82,14 +84,16 @@ const Header = () => {
                 </span>
               </Link>
             ))}
-            <Link href="/?proposal=true">
-              <Button 
-                className="w-full mt-2 bg-[#2CA58D] text-white hover:bg-[#249677]"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Contact Us
-              </Button>
-            </Link>
+            {!isActive("/") && (
+              <Link href="/?proposal=true">
+                <Button 
+                  className="w-full mt-2 bg-[#2CA58D] text-white hover:bg-[#249677]"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Contact Us
+                </Button>
+              </Link>
+            )}
           </div>
         </div>
       )}
