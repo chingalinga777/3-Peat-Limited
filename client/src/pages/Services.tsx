@@ -400,9 +400,9 @@ const Services = () => {
                   </div>
                 )}
                 
-                <div className="mt-8 text-center">
+                <div className="mt-8 text-center px-4">
                   <Button 
-                    className="bg-[#2CA58D] text-white hover:bg-[#249677] text-lg px-8 py-3"
+                    className="bg-[#2CA58D] text-white hover:bg-[#249677] text-sm sm:text-lg px-4 sm:px-8 py-3 w-full sm:w-auto break-words"
                     onClick={() => setShowProposalForm(true)}
                   >
                     Learn More About {service.title}
