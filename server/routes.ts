@@ -68,8 +68,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const validatedData = insertProposalRequestSchema.parse(req.body);
       
       // Send to Airtable - trying different table names and field formats
-      console.log('Attempting to send to Airtable with Base ID:', process.env.AIRTABLE_BASE_ID);
+      console.log('Attempting to send to Airtable with Base ID: app1QSIn7GK4YRYBU');
       
+      // Map form values to Airtable exact options
+      const companySizeMap = {
+        '1-10': '1-10 employees',
+        '11-50': '11-50 employees',
+        '51-200': '51-200 employees',
+        '201-500': '201-500 employees',
+        '500+': '500+ employees'
+      };
+
+      const revenueMap = {
+        'under-1m': 'Under $1M',
+        '1m-5m': '$1M - $5M',
+        '5m-10m': '$5M - $10M',
+        '10m-50m': '$10M - $50M',
+        '50m+': '$50M+'
+      };
+
+      const serviceMap = {
+        'AI Readiness Assessment': 'AI Readiness',
+        'Workflow Automation': 'Workflow Automation',
+        'AI Education': 'AI Education',
+        'Custom AI Solutions': 'Custom AI Development',
+        'AI Strategy Consulting': 'AI Strategy Consulting'
+      };
+
       const airtableData = {
         fields: {
           'Name': validatedData.name,
@@ -77,9 +102,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
           'Role': validatedData.role,
           'Company Name': validatedData.companyName,
           'Company Website': validatedData.companyWebsite || '',
-          'Company Size': validatedData.companySize,
-          'Company\'s Annual Revenue': validatedData.annualRevenue,
-          'Services Interested': validatedData.interestedServices.join(', '),
+          'Company Size': companySizeMap[validatedData.companySize] || validatedData.companySize,
+          'Company\'s Annual Revenue': revenueMap[validatedData.annualRevenue] || validatedData.annualRevenue,
+          'Services Interested': validatedData.interestedServices.map(service => serviceMap[service] || service),
           'Additional Info': validatedData.specificExploration
         }
       };
@@ -101,7 +126,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       for (const tableName of tableNames) {
         try {
           console.log(`Trying table name: ${tableName}`);
-          airtableResponse = await fetch(`https://api.airtable.com/v0/${process.env.AIRTABLE_BASE_ID}/${tableName}`, {
+          airtableResponse = await fetch(`https://api.airtable.com/v0/app1QSIn7GK4YRYBU/${tableName}`, {
             method: 'POST',
             headers: {
               'Authorization': `Bearer ${process.env.AIRTABLE_PAT}`,
