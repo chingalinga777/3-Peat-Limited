@@ -186,10 +186,10 @@ const Home = () => {
         setCurrentPhrase((prev) => (prev + 1) % phrases.length);
         setIsAnimating(false);
       }, 300);
-    }, 3000); // 3 seconds for each phrase
+    }, currentPhrase === 3 ? 10000 : 3000); // 10 seconds for "3 Peat", 3 seconds for others
 
     return () => clearInterval(interval);
-  }, []);
+  }, [currentPhrase, phrases.length]);
 
   return (
     <div>
