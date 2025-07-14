@@ -5,7 +5,7 @@ const Footer = () => {
   const navItems = [
     { name: "Home", path: "/" },
     { name: "Services", path: "/services" },
-    { name: "Contact Us", path: "/contact" },
+    { name: "Contact Us", path: "/?proposal=true" },
   ];
 
   return (
