@@ -232,9 +232,9 @@ const AIROICalculator = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#37045e]">
+    <div className="min-h-screen bg-black">
       {/* Header */}
-      <div className="bg-[#37045e] py-16">
+      <div className="bg-black py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <Calculator className="mx-auto h-16 w-16 text-[#2CA58D] mb-6" />
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
@@ -617,7 +617,7 @@ const AIROICalculator = () => {
               <div className="flex justify-between mt-8">
                 <Button
                   onClick={handlePreviousStep}
-                  className="bg-purple-800 hover:bg-purple-700 text-white border border-white"
+                  className="bg-gray-800 hover:bg-gray-700 text-white border border-white"
                 >
                   Previous
                 </Button>

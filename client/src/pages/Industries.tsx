@@ -471,9 +471,9 @@ const Industries = () => {
   }, [selectedIndustry, currentIndustry]);
 
   return (
-    <div className="min-h-screen bg-[#37045e]">
+    <div className="min-h-screen bg-black">
       {/* Page Header */}
-      <section className="bg-[#37045e] text-white py-20 pt-[0px] pb-[0px]">
+      <section className="bg-black text-white py-20 pt-[0px] pb-[0px]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[32px] pb-[32px]">
           
 
@@ -488,7 +488,7 @@ const Industries = () => {
         </div>
       </section>
       {/* Industry Statistics Section */}
-      <section className="py-16 bg-[#37045e]">
+      <section className="py-16 bg-black">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
           </div>
@@ -723,7 +723,7 @@ const Industries = () => {
         </div>
       </section>
       {/* FAQ Section */}
-      <section className="py-16 bg-[#37045e]">
+      <section className="py-16 bg-black">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
@@ -802,7 +802,7 @@ const Industries = () => {
         </div>
       </section>
       {/* CTA Section */}
-      <section className="py-16 text-white bg-[#37045e]">
+      <section className="py-16 text-white bg-black">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
             Ready to Transform Your {currentIndustry.name} Business?

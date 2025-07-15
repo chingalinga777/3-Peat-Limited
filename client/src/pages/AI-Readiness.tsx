@@ -233,7 +233,7 @@ const AIReadiness = () => {
   const canProceed = true; // Always allow proceeding since we default to neutral
 
   return (
-    <div className="min-h-screen bg-[#37045e]">
+    <div className="min-h-screen bg-black">
       <div className="container mx-auto px-4 py-8">
         {/* Start Screen */}
         {currentStep === 'start' && (

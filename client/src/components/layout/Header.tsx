@@ -18,7 +18,7 @@ const Header = () => {
   const isActive = (path: string) => location === path;
 
   return (
-    <header className="fixed top-0 left-0 right-0 bg-[#37045e] shadow-lg z-50 border-b border-gray-100">
+    <header className="fixed top-0 left-0 right-0 bg-black shadow-lg z-50 border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
@@ -68,7 +68,7 @@ const Header = () => {
 
       {/* Mobile Navigation */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#37045e] border-t border-purple-700">
+        <div className="md:hidden bg-black border-t border-gray-700">
           <div className="px-4 py-2 space-y-1">
             {navItems.map((item) => (
               <Link key={item.path} href={item.path}>

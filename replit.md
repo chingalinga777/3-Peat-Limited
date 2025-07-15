@@ -160,6 +160,9 @@ Changelog:
 - January 14, 2025. Configured deployment for custom domain 3peat.ai with proper build and start commands
 - January 14, 2025. Hidden Contact Us button from homepage only while keeping it visible on all other pages
 - January 14, 2025. Added scroll-to-top functionality for "Explore All Services" button navigation
+- January 15, 2025. Added Google Analytics tracking (G-9FZTXLWWE3) across all pages with automatic page view tracking
+- January 15, 2025. Fixed mobile responsiveness issues with proposal modal forms and service buttons
+- January 15, 2025. Changed all background colors from purple (#37045e) to black across entire website including headers, footers, and all pages
 ```
 
 ## User Preferences
