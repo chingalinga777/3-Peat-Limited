@@ -194,7 +194,7 @@ const Home = () => {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative min-h-[52vh] sm:min-h-[58vh] md:min-h-[78vh] flex items-center from-purple-900 to-purple-800 bg-[#37045e]">
+      <section className="relative min-h-[52vh] sm:min-h-[58vh] md:min-h-[78vh] flex items-center from-purple-900 to-purple-800 bg-black">
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl py-12 sm:py-16 md:py-20 mx-auto text-center">
             <h1 className="font-bold text-5xl sm:text-6xl md:text-8xl text-white leading-tight mb-6">
@@ -207,7 +207,7 @@ const Home = () => {
         </div>
       </section>
       {/* Core Services Donut Section */}
-      <section className="py-20 bg-[#37045e]">
+      <section className="py-20 bg-black">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="font-bold text-4xl md:text-5xl mb-6 text-[#ffffff]">
@@ -230,7 +230,7 @@ const Home = () => {
         </div>
       </section>
       {/* Services Overview */}
-      <section className="py-20 bg-[#37045e]">
+      <section className="py-20 bg-black">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto">
             <div>
@@ -279,7 +279,7 @@ const Home = () => {
         </div>
       </section>
       {/* Case Study Section - Hidden for now (not ready yet) */}
-      {/* <section className="py-20 bg-[#37045e]">
+      {/* <section className="py-20 bg-black">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="font-bold text-3xl md:text-4xl text-white mb-4">
@@ -348,7 +348,7 @@ const Home = () => {
         </div>
       </section> */}
       {/* CTA Section */}
-      <section className="py-20 bg-[#37045e]">
+      <section className="py-20 bg-black">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="font-bold text-3xl md:text-4xl text-white mb-6">
             Ready to Transform Your Business with AI?
