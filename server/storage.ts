@@ -1,4 +1,4 @@
-import { users, contactInquiries, newsletterSubscriptions, quizResults, proposalRequests, type User, type InsertUser, type ContactInquiry, type InsertContactInquiry, type NewsletterSubscription, type InsertNewsletterSubscription, type QuizResult, type InsertQuizResult, type ProposalRequest, type InsertProposalRequest } from "@shared/schema";
+import { users, contactInquiries, newsletterSubscriptions, quizResults, proposalRequests, portalClients, portalResources, portalSessions, type User, type InsertUser, type ContactInquiry, type InsertContactInquiry, type NewsletterSubscription, type InsertNewsletterSubscription, type QuizResult, type InsertQuizResult, type ProposalRequest, type InsertProposalRequest, type PortalClient, type InsertPortalClient, type PortalResource, type InsertPortalResource, type PortalSession, type InsertPortalSession } from "@shared/schema";
 
 export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
@@ -16,6 +16,21 @@ export interface IStorage {
   
   createProposalRequest(request: InsertProposalRequest): Promise<ProposalRequest>;
   getProposalRequests(): Promise<ProposalRequest[]>;
+  
+  // Portal client methods
+  getPortalClient(id: number): Promise<PortalClient | undefined>;
+  getPortalClientByUsername(username: string): Promise<PortalClient | undefined>;
+  createPortalClient(client: InsertPortalClient): Promise<PortalClient>;
+  
+  // Portal resource methods
+  createPortalResource(resource: InsertPortalResource): Promise<PortalResource>;
+  getPortalResourcesByClientId(clientId: number): Promise<PortalResource[]>;
+  
+  // Portal session methods
+  createPortalSession(session: InsertPortalSession): Promise<PortalSession>;
+  getPortalSession(sessionId: string): Promise<PortalSession | undefined>;
+  deletePortalSession(sessionId: string): Promise<void>;
+  cleanExpiredSessions(): Promise<void>;
 }
 
 export class MemStorage implements IStorage {
@@ -24,11 +39,16 @@ export class MemStorage implements IStorage {
   private newsletterSubscriptions: Map<number, NewsletterSubscription>;
   private quizResults: Map<number, QuizResult>;
   private proposalRequests: Map<number, ProposalRequest>;
+  private portalClients: Map<number, PortalClient>;
+  private portalResources: Map<number, PortalResource>;
+  private portalSessions: Map<string, PortalSession>;
   private currentUserId: number;
   private currentInquiryId: number;
   private currentSubscriptionId: number;
   private currentQuizResultId: number;
   private currentProposalRequestId: number;
+  private currentPortalClientId: number;
+  private currentPortalResourceId: number;
 
   constructor() {
     this.users = new Map();
@@ -36,11 +56,19 @@ export class MemStorage implements IStorage {
     this.newsletterSubscriptions = new Map();
     this.quizResults = new Map();
     this.proposalRequests = new Map();
+    this.portalClients = new Map();
+    this.portalResources = new Map();
+    this.portalSessions = new Map();
     this.currentUserId = 1;
     this.currentInquiryId = 1;
     this.currentSubscriptionId = 1;
     this.currentQuizResultId = 1;
     this.currentProposalRequestId = 1;
+    this.currentPortalClientId = 1;
+    this.currentPortalResourceId = 1;
+    
+    // Initialize with demo client data
+    this.initializeDemoData();
   }
 
   async getUser(id: number): Promise<User | undefined> {
@@ -63,7 +91,11 @@ export class MemStorage implements IStorage {
   async createContactInquiry(insertInquiry: InsertContactInquiry): Promise<ContactInquiry> {
     const id = this.currentInquiryId++;
     const inquiry: ContactInquiry = { 
-      ...insertInquiry, 
+      ...insertInquiry,
+      company: insertInquiry.company ?? null,
+      phone: insertInquiry.phone ?? null,
+      message: insertInquiry.message ?? null,
+      consent: insertInquiry.consent ?? false,
       id, 
       createdAt: new Date() 
     };
@@ -122,7 +154,8 @@ export class MemStorage implements IStorage {
   async createProposalRequest(insertRequest: InsertProposalRequest): Promise<ProposalRequest> {
     const id = this.currentProposalRequestId++;
     const request: ProposalRequest = { 
-      ...insertRequest, 
+      ...insertRequest,
+      companyWebsite: insertRequest.companyWebsite ?? null,
       id, 
       createdAt: new Date() 
     };
@@ -134,6 +167,116 @@ export class MemStorage implements IStorage {
     return Array.from(this.proposalRequests.values()).sort(
       (a, b) => b.createdAt.getTime() - a.createdAt.getTime()
     );
+  }
+
+  // Portal client methods
+  async getPortalClient(id: number): Promise<PortalClient | undefined> {
+    return this.portalClients.get(id);
+  }
+
+  async getPortalClientByUsername(username: string): Promise<PortalClient | undefined> {
+    return Array.from(this.portalClients.values()).find(
+      (client) => client.username === username,
+    );
+  }
+
+  async createPortalClient(insertClient: InsertPortalClient): Promise<PortalClient> {
+    const id = this.currentPortalClientId++;
+    const client: PortalClient = { 
+      ...insertClient,
+      logoUrl: insertClient.logoUrl ?? null,
+      id, 
+      createdAt: new Date() 
+    };
+    this.portalClients.set(id, client);
+    return client;
+  }
+
+  // Portal resource methods
+  async createPortalResource(insertResource: InsertPortalResource): Promise<PortalResource> {
+    const id = this.currentPortalResourceId++;
+    const resource: PortalResource = { 
+      ...insertResource,
+      description: insertResource.description ?? null,
+      id, 
+      createdAt: new Date() 
+    };
+    this.portalResources.set(id, resource);
+    return resource;
+  }
+
+  async getPortalResourcesByClientId(clientId: number): Promise<PortalResource[]> {
+    return Array.from(this.portalResources.values())
+      .filter(resource => resource.clientId === clientId)
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+  }
+
+  // Portal session methods
+  async createPortalSession(insertSession: InsertPortalSession): Promise<PortalSession> {
+    const session: PortalSession = { 
+      ...insertSession,
+      id: Math.floor(Math.random() * 1000000), // Simple ID for sessions
+      createdAt: new Date() 
+    };
+    this.portalSessions.set(insertSession.sessionId, session);
+    return session;
+  }
+
+  async getPortalSession(sessionId: string): Promise<PortalSession | undefined> {
+    const session = this.portalSessions.get(sessionId);
+    if (session && session.expiresAt > new Date()) {
+      return session;
+    }
+    if (session) {
+      // Session expired, remove it
+      this.portalSessions.delete(sessionId);
+    }
+    return undefined;
+  }
+
+  async deletePortalSession(sessionId: string): Promise<void> {
+    this.portalSessions.delete(sessionId);
+  }
+
+  async cleanExpiredSessions(): Promise<void> {
+    const now = new Date();
+    for (const [sessionId, session] of Array.from(this.portalSessions.entries())) {
+      if (session.expiresAt <= now) {
+        this.portalSessions.delete(sessionId);
+      }
+    }
+  }
+
+  private async initializeDemoData(): Promise<void> {
+    // Create demo client
+    const demoClient = await this.createPortalClient({
+      username: "demo",
+      password: "password123",
+      clientName: "Demo Company Ltd",
+      logoUrl: "https://via.placeholder.com/200x80/2563eb/ffffff?text=Demo+Company"
+    });
+
+    // Create demo resources
+    await this.createPortalResource({
+      clientId: demoClient.id,
+      title: "Monthly Report - January 2025",
+      url: "https://example.com/reports/jan-2025.pdf",
+      description: "Comprehensive monthly performance analysis and insights"
+    });
+
+    await this.createPortalResource({
+      clientId: demoClient.id,
+      title: "AI Implementation Roadmap",
+      url: "https://example.com/roadmaps/ai-implementation.pdf",
+      description: "Strategic roadmap for AI integration across your organization"
+    });
+
+    await this.createPortalResource({
+      clientId: demoClient.id,
+      title: "Best Practices Guide",
+      url: "https://example.com/guides/best-practices.pdf",
+      description: "Industry best practices and recommendations"
+    });
   }
 }
 

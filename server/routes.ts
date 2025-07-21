@@ -3,8 +3,31 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertContactInquirySchema, insertNewsletterSubscriptionSchema, insertQuizResultSchema, insertProposalRequestSchema } from "@shared/schema";
 import { z } from "zod";
+import crypto from "crypto";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Serve static files for portal login
+  app.get('/portal/login', (req, res) => {
+    res.sendFile(path.join(__dirname, '..', 'public', 'index.html'));
+  });
+
+  // Portal route protection middleware - simplified for client-side authentication
+  app.get('/portal/', (req, res) => {
+    res.sendFile(path.join(__dirname, '..', 'public', 'portal', 'index.html'));
+  });
+
+  app.get('/portal/style.css', (req, res) => {
+    res.sendFile(path.join(__dirname, '..', 'public', 'portal', 'style.css'));
+  });
+
+  app.get('/portal/script.js', (req, res) => {
+    res.sendFile(path.join(__dirname, '..', 'public', 'portal', 'script.js'));
+  });
   // Contact form submission
   app.post("/api/contact", async (req, res) => {
     try {
@@ -161,6 +184,92 @@ export async function registerRoutes(app: Express): Promise<Server> {
       } else {
         res.status(500).json({ error: "Failed to submit proposal request" });
       }
+    }
+  });
+
+  // Portal login endpoint
+  app.post("/api/portal/login", async (req, res) => {
+    try {
+      const { username, password } = req.body;
+      
+      if (!username || !password) {
+        return res.status(400).json({ error: "Username and password are required" });
+      }
+
+      const client = await storage.getPortalClientByUsername(username);
+      
+      if (!client || client.password !== password) {
+        return res.status(401).json({ error: "Invalid username or password" });
+      }
+
+      // Create session
+      const sessionId = crypto.randomUUID();
+      const expiresAt = new Date();
+      expiresAt.setHours(expiresAt.getHours() + 24); // 24 hour session
+
+      await storage.createPortalSession({
+        sessionId,
+        clientId: client.id,
+        expiresAt
+      });
+
+      res.json({ 
+        success: true, 
+        sessionId,
+        redirectUrl: "/portal/" 
+      });
+    } catch (error) {
+      console.error('Portal login error:', error);
+      res.status(500).json({ error: "Login failed" });
+    }
+  });
+
+  // Portal data endpoint
+  app.get("/api/portal/data", async (req, res) => {
+    try {
+      const sessionId = req.headers.authorization?.replace('Bearer ', '');
+      
+      if (!sessionId) {
+        return res.status(401).json({ error: "No session provided" });
+      }
+
+      const session = await storage.getPortalSession(sessionId);
+      
+      if (!session) {
+        return res.status(401).json({ error: "Invalid or expired session" });
+      }
+
+      const client = await storage.getPortalClient(session.clientId);
+      const resources = await storage.getPortalResourcesByClientId(session.clientId);
+
+      if (!client) {
+        return res.status(404).json({ error: "Client not found" });
+      }
+
+      res.json({
+        clientName: client.clientName,
+        logoUrl: client.logoUrl,
+        resources: resources
+      });
+    } catch (error) {
+      console.error('Portal data error:', error);
+      res.status(500).json({ error: "Failed to fetch portal data" });
+    }
+  });
+
+  // Portal logout endpoint
+  app.post("/api/portal/logout", async (req, res) => {
+    try {
+      const sessionId = req.headers.authorization?.replace('Bearer ', '');
+      
+      if (sessionId) {
+        await storage.deletePortalSession(sessionId);
+      }
+
+      res.json({ success: true });
+    } catch (error) {
+      console.error('Portal logout error:', error);
+      res.status(500).json({ error: "Logout failed" });
     }
   });
 

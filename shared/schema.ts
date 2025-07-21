@@ -8,6 +8,32 @@ export const users = pgTable("users", {
   password: text("password").notNull(),
 });
 
+export const portalClients = pgTable("portal_clients", {
+  id: serial("id").primaryKey(),
+  username: text("username").notNull().unique(),
+  password: text("password").notNull(),
+  clientName: text("client_name").notNull(),
+  logoUrl: text("logo_url"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const portalResources = pgTable("portal_resources", {
+  id: serial("id").primaryKey(),
+  clientId: integer("client_id").notNull().references(() => portalClients.id),
+  title: text("title").notNull(),
+  url: text("url").notNull(),
+  description: text("description"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const portalSessions = pgTable("portal_sessions", {
+  id: serial("id").primaryKey(),
+  sessionId: text("session_id").notNull().unique(),
+  clientId: integer("client_id").notNull().references(() => portalClients.id),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  expiresAt: timestamp("expires_at").notNull(),
+});
+
 export const contactInquiries = pgTable("contact_inquiries", {
   id: serial("id").primaryKey(),
   firstName: text("first_name").notNull(),
@@ -118,6 +144,21 @@ export const insertRoiCalculatorResultSchema = createInsertSchema(roiCalculatorR
   createdAt: true,
 });
 
+export const insertPortalClientSchema = createInsertSchema(portalClients).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertPortalResourceSchema = createInsertSchema(portalResources).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertPortalSessionSchema = createInsertSchema(portalSessions).omit({
+  id: true,
+  createdAt: true,
+});
+
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
 export type ContactInquiry = typeof contactInquiries.$inferSelect;
@@ -128,3 +169,9 @@ export type QuizResult = typeof quizResults.$inferSelect;
 export type InsertQuizResult = z.infer<typeof insertQuizResultSchema>;
 export type ProposalRequest = typeof proposalRequests.$inferSelect;
 export type InsertProposalRequest = z.infer<typeof insertProposalRequestSchema>;
+export type PortalClient = typeof portalClients.$inferSelect;
+export type InsertPortalClient = z.infer<typeof insertPortalClientSchema>;
+export type PortalResource = typeof portalResources.$inferSelect;
+export type InsertPortalResource = z.infer<typeof insertPortalResourceSchema>;
+export type PortalSession = typeof portalSessions.$inferSelect;
+export type InsertPortalSession = z.infer<typeof insertPortalSessionSchema>;
