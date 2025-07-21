@@ -32,7 +32,7 @@ interface EditUserData {
   password: string;
   client_name: string;
   logo_url: string;
-  resources: { title: string; url: string; description: string }[];
+  resources: { title: string; description: string }[];
 }
 
 export default function AdminPanel() {
@@ -54,8 +54,20 @@ export default function AdminPanel() {
     password: '',
     client_name: '',
     logo_url: '',
-    resources: [{ title: '', url: '', description: '' }]
+    resources: [{ title: '', description: '' }]
   });
+  const [newUserLogoFile, setNewUserLogoFile] = useState<File | null>(null);
+  const [editUserLogoFile, setEditUserLogoFile] = useState<File | null>(null);
+
+  // Helper function to convert file to base64 data URL
+  const fileToDataURL = (file: File): Promise<string> => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  };
 
   // Check admin authentication on component mount
   useEffect(() => {
@@ -146,10 +158,27 @@ export default function AdminPanel() {
   // Update client mutation
   const updateClientMutation = useMutation({
     mutationFn: async ({ clientId, data }: { clientId: number; data: EditUserData }) => {
+      let logoUrl = data.logo_url;
+      
+      // If a file was uploaded, convert it to data URL
+      if (editUserLogoFile) {
+        logoUrl = await fileToDataURL(editUserLogoFile);
+      }
+      
+      const clientData = {
+        ...data,
+        logo_url: logoUrl,
+        resources: data.resources.map(resource => ({
+          title: resource.title,
+          url: `/portal/resources/${data.username}/${encodeURIComponent(resource.title)}`,
+          description: resource.description
+        }))
+      };
+      
       const response = await fetch(`/api/admin/clients/${clientId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
+        body: JSON.stringify(clientData)
       });
       
       if (!response.ok) {
@@ -161,6 +190,7 @@ export default function AdminPanel() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/admin/clients'] });
       setEditingUser(null);
+      setEditUserLogoFile(null);
       toast({
         title: "User updated",
         description: "Client information has been successfully updated"
@@ -178,10 +208,27 @@ export default function AdminPanel() {
   // Create client mutation
   const createClientMutation = useMutation({
     mutationFn: async (data: typeof newUser) => {
+      let logoUrl = data.logo_url;
+      
+      // If a file was uploaded, convert it to data URL
+      if (newUserLogoFile) {
+        logoUrl = await fileToDataURL(newUserLogoFile);
+      }
+      
+      const clientData = {
+        ...data,
+        logo_url: logoUrl,
+        resources: data.resources.map(resource => ({
+          title: resource.title,
+          url: `/portal/resources/${data.username}/${encodeURIComponent(resource.title)}`,
+          description: resource.description
+        }))
+      };
+      
       const response = await fetch('/api/admin/clients', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
+        body: JSON.stringify(clientData)
       });
       
       if (!response.ok) {
@@ -197,8 +244,9 @@ export default function AdminPanel() {
         password: '',
         client_name: '',
         logo_url: '',
-        resources: [{ title: '', url: '', description: '' }]
+        resources: [{ title: '', description: '' }]
       });
+      setNewUserLogoFile(null);
       toast({
         title: "User created",
         description: "New client has been successfully added"
@@ -232,7 +280,6 @@ export default function AdminPanel() {
         logo_url: client.logo_url || '',
         resources: resources.map(r => ({
           title: r.title,
-          url: r.url,
           description: r.description || ''
         }))
       });
@@ -249,14 +296,14 @@ export default function AdminPanel() {
   const addResourceToEdit = () => {
     setEditUserData(prev => ({
       ...prev,
-      resources: [...prev.resources, { title: '', url: '', description: '' }]
+      resources: [...prev.resources, { title: '', description: '' }]
     }));
   };
 
   const addResourceToNew = () => {
     setNewUser(prev => ({
       ...prev,
-      resources: [...prev.resources, { title: '', url: '', description: '' }]
+      resources: [...prev.resources, { title: '', description: '' }]
     }));
   };
 
@@ -494,18 +541,43 @@ export default function AdminPanel() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="new-logo-url" className="text-gray-300">Logo URL</Label>
-                <Input
-                  id="new-logo-url"
-                  value={newUser.logo_url}
-                  onChange={(e) => setNewUser(prev => ({ ...prev, logo_url: e.target.value }))}
-                  placeholder="Enter logo image URL"
-                  className="bg-gray-800 border-gray-700 text-white"
-                />
+                <Label htmlFor="new-logo-file" className="text-gray-300">Client Logo</Label>
+                <div className="space-y-2">
+                  <Input
+                    id="new-logo-file"
+                    type="file"
+                    accept=".png,.jpeg,.jpg,.webp"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      setNewUserLogoFile(file || null);
+                    }}
+                    className="bg-gray-800 border-gray-700 text-white file:bg-gray-700 file:border-0 file:text-gray-300"
+                  />
+                  {newUserLogoFile && (
+                    <div className="flex items-center space-x-2 text-sm text-gray-400">
+                      <span>Selected: {newUserLogoFile.name}</span>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => setNewUserLogoFile(null)}
+                        className="text-red-400 hover:text-red-300 h-auto p-1"
+                      >
+                        <Trash2 className="h-3 w-3" />
+                      </Button>
+                    </div>
+                  )}
+                  <p className="text-xs text-gray-500">
+                    Upload PNG, JPEG, or WebP files. Max size: 5MB
+                  </p>
+                </div>
               </div>
 
               <div className="space-y-2">
-                <Label className="text-gray-300">Resources</Label>
+                <Label className="text-gray-300">Portal Resources</Label>
+                <p className="text-xs text-gray-500 mb-3">
+                  Resources will appear as dedicated pages within the client's portal. Each resource becomes accessible through the client dashboard.
+                </p>
                 {newUser.resources.map((resource, index) => (
                   <div key={index} className="bg-gray-800 p-3 rounded-lg space-y-2">
                     <div className="flex justify-between items-center">
@@ -528,17 +600,7 @@ export default function AdminPanel() {
                         newResources[index].title = e.target.value;
                         setNewUser(prev => ({ ...prev, resources: newResources }));
                       }}
-                      placeholder="Resource title"
-                      className="bg-gray-700 border-gray-600 text-white"
-                    />
-                    <Input
-                      value={resource.url}
-                      onChange={(e) => {
-                        const newResources = [...newUser.resources];
-                        newResources[index].url = e.target.value;
-                        setNewUser(prev => ({ ...prev, resources: newResources }));
-                      }}
-                      placeholder="Resource URL"
+                      placeholder="Resource title (e.g., Monthly Report, Strategy Guide)"
                       className="bg-gray-700 border-gray-600 text-white"
                     />
                     <Textarea
@@ -548,7 +610,7 @@ export default function AdminPanel() {
                         newResources[index].description = e.target.value;
                         setNewUser(prev => ({ ...prev, resources: newResources }));
                       }}
-                      placeholder="Resource description"
+                      placeholder="Resource description (what this resource contains)"
                       className="bg-gray-700 border-gray-600 text-white"
                       rows={2}
                     />
@@ -622,17 +684,53 @@ export default function AdminPanel() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="edit-logo-url" className="text-gray-300">Logo URL</Label>
-              <Input
-                id="edit-logo-url"
-                value={editUserData.logo_url}
-                onChange={(e) => setEditUserData(prev => ({ ...prev, logo_url: e.target.value }))}
-                className="bg-gray-800 border-gray-700 text-white"
-              />
+              <Label htmlFor="edit-logo-file" className="text-gray-300">Client Logo</Label>
+              <div className="space-y-2">
+                {editUserData.logo_url && !editUserLogoFile && (
+                  <div className="flex items-center space-x-2 p-2 bg-gray-800 rounded">
+                    <img 
+                      src={editUserData.logo_url} 
+                      alt="Current logo" 
+                      className="w-8 h-8 rounded object-cover" 
+                    />
+                    <span className="text-sm text-gray-400">Current logo</span>
+                  </div>
+                )}
+                <Input
+                  id="edit-logo-file"
+                  type="file"
+                  accept=".png,.jpeg,.jpg,.webp"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    setEditUserLogoFile(file || null);
+                  }}
+                  className="bg-gray-800 border-gray-700 text-white file:bg-gray-700 file:border-0 file:text-gray-300"
+                />
+                {editUserLogoFile && (
+                  <div className="flex items-center space-x-2 text-sm text-gray-400">
+                    <span>New logo: {editUserLogoFile.name}</span>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => setEditUserLogoFile(null)}
+                      className="text-red-400 hover:text-red-300 h-auto p-1"
+                    >
+                      <Trash2 className="h-3 w-3" />
+                    </Button>
+                  </div>
+                )}
+                <p className="text-xs text-gray-500">
+                  Upload PNG, JPEG, or WebP files to replace current logo
+                </p>
+              </div>
             </div>
 
             <div className="space-y-2">
-              <Label className="text-gray-300">Resources</Label>
+              <Label className="text-gray-300">Portal Resources</Label>
+              <p className="text-xs text-gray-500 mb-3">
+                Resources will appear as dedicated pages within the client's portal. Each resource becomes accessible through the client dashboard.
+              </p>
               {editUserData.resources.map((resource, index) => (
                 <div key={index} className="bg-gray-800 p-3 rounded-lg space-y-2">
                   <div className="flex justify-between items-center">
@@ -653,17 +751,7 @@ export default function AdminPanel() {
                       newResources[index].title = e.target.value;
                       setEditUserData(prev => ({ ...prev, resources: newResources }));
                     }}
-                    placeholder="Resource title"
-                    className="bg-gray-700 border-gray-600 text-white"
-                  />
-                  <Input
-                    value={resource.url}
-                    onChange={(e) => {
-                      const newResources = [...editUserData.resources];
-                      newResources[index].url = e.target.value;
-                      setEditUserData(prev => ({ ...prev, resources: newResources }));
-                    }}
-                    placeholder="Resource URL"
+                    placeholder="Resource title (e.g., Monthly Report, Strategy Guide)"
                     className="bg-gray-700 border-gray-600 text-white"
                   />
                   <Textarea
@@ -673,7 +761,7 @@ export default function AdminPanel() {
                       newResources[index].description = e.target.value;
                       setEditUserData(prev => ({ ...prev, resources: newResources }));
                     }}
-                    placeholder="Resource description"
+                    placeholder="Resource description (what this resource contains)"
                     className="bg-gray-700 border-gray-600 text-white"
                     rows={2}
                   />
