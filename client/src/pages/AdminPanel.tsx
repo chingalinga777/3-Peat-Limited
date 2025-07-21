@@ -10,7 +10,6 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { useToast } from '@/hooks/use-toast';
 import { Pencil, Trash2, Plus, Users, Shield, LogOut } from 'lucide-react';
 import { useLocation } from 'wouter';
-import { apiRequest } from '@/lib/queryClient';
 
 interface PortalClient {
   id: number;
@@ -69,10 +68,17 @@ export default function AdminPanel() {
   // Admin authentication mutation
   const adminLoginMutation = useMutation({
     mutationFn: async (password: string) => {
-      return apiRequest('/api/admin/auth', {
+      const response = await fetch('/api/admin/auth', {
         method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ password })
       });
+      
+      if (!response.ok) {
+        throw new Error('Authentication failed');
+      }
+      
+      return response.json();
     },
     onSuccess: () => {
       setIsAuthenticated(true);
@@ -99,15 +105,27 @@ export default function AdminPanel() {
 
   // Fetch resources for a specific client
   const fetchUserResources = async (clientId: number): Promise<PortalResource[]> => {
-    return apiRequest(`/api/admin/clients/${clientId}/resources`);
+    const response = await fetch(`/api/admin/clients/${clientId}/resources`);
+    
+    if (!response.ok) {
+      throw new Error('Failed to fetch client resources');
+    }
+    
+    return response.json();
   };
 
   // Delete client mutation
   const deleteClientMutation = useMutation({
     mutationFn: async (clientId: number) => {
-      return apiRequest(`/api/admin/clients/${clientId}`, {
+      const response = await fetch(`/api/admin/clients/${clientId}`, {
         method: 'DELETE'
       });
+      
+      if (!response.ok) {
+        throw new Error('Failed to delete client');
+      }
+      
+      return response.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/admin/clients'] });
@@ -128,10 +146,17 @@ export default function AdminPanel() {
   // Update client mutation
   const updateClientMutation = useMutation({
     mutationFn: async ({ clientId, data }: { clientId: number; data: EditUserData }) => {
-      return apiRequest(`/api/admin/clients/${clientId}`, {
+      const response = await fetch(`/api/admin/clients/${clientId}`, {
         method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)
       });
+      
+      if (!response.ok) {
+        throw new Error('Failed to update client');
+      }
+      
+      return response.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/admin/clients'] });
@@ -153,10 +178,17 @@ export default function AdminPanel() {
   // Create client mutation
   const createClientMutation = useMutation({
     mutationFn: async (data: typeof newUser) => {
-      return apiRequest('/api/admin/clients', {
+      const response = await fetch('/api/admin/clients', {
         method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)
       });
+      
+      if (!response.ok) {
+        throw new Error('Failed to create client');
+      }
+      
+      return response.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/admin/clients'] });
