@@ -4,30 +4,8 @@ import { storage } from "./storage";
 import { insertContactInquirySchema, insertNewsletterSubscriptionSchema, insertQuizResultSchema, insertProposalRequestSchema } from "@shared/schema";
 import { z } from "zod";
 import crypto from "crypto";
-import path from "path";
-import { fileURLToPath } from "url";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Serve static files for portal login
-  app.get('/portal/login', (req, res) => {
-    res.sendFile(path.join(__dirname, '..', 'public', 'index.html'));
-  });
-
-  // Portal route protection middleware - simplified for client-side authentication
-  app.get('/portal/', (req, res) => {
-    res.sendFile(path.join(__dirname, '..', 'public', 'portal', 'index.html'));
-  });
-
-  app.get('/portal/style.css', (req, res) => {
-    res.sendFile(path.join(__dirname, '..', 'public', 'portal', 'style.css'));
-  });
-
-  app.get('/portal/script.js', (req, res) => {
-    res.sendFile(path.join(__dirname, '..', 'public', 'portal', 'script.js'));
-  });
   // Contact form submission
   app.post("/api/contact", async (req, res) => {
     try {

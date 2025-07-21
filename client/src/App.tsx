@@ -11,6 +11,8 @@ import Contact from "@/pages/Contact";
 import Privacy from "@/pages/Privacy";
 import AIReadiness from "@/pages/AI-Readiness";
 import AIROICalculator from "@/pages/AI-ROI-Calculator";
+import PortalLogin from "@/pages/PortalLogin";
+import PortalDashboard from "@/pages/PortalDashboard";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { useEffect } from "react";
@@ -22,22 +24,33 @@ function Router() {
   useAnalytics();
   
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-      <main className="flex-1 pt-16">
-        <Switch>
-          <Route path="/" component={Home} />
-          <Route path="/services" component={Services} />
-          <Route path="/industries" component={Industries} />
-          <Route path="/contact" component={Contact} />
-          <Route path="/privacy" component={Privacy} />
-          <Route path="/ai-readiness" component={AIReadiness} />
-          <Route path="/ai-roi-calculator" component={AIROICalculator} />
-          <Route component={NotFound} />
-        </Switch>
-      </main>
-      <Footer />
-    </div>
+    <Switch>
+      {/* Portal routes without main site header/footer */}
+      <Route path="/portal/login" component={PortalLogin} />
+      <Route path="/portal" component={PortalDashboard} />
+      
+      {/* Main site routes with header/footer */}
+      <Route>
+        {() => (
+          <div className="min-h-screen flex flex-col">
+            <Header />
+            <main className="flex-1 pt-16">
+              <Switch>
+                <Route path="/" component={Home} />
+                <Route path="/services" component={Services} />
+                <Route path="/industries" component={Industries} />
+                <Route path="/contact" component={Contact} />
+                <Route path="/privacy" component={Privacy} />
+                <Route path="/ai-readiness" component={AIReadiness} />
+                <Route path="/ai-roi-calculator" component={AIROICalculator} />
+                <Route component={NotFound} />
+              </Switch>
+            </main>
+            <Footer />
+          </div>
+        )}
+      </Route>
+    </Switch>
   );
 }
 

@@ -43,6 +43,11 @@ const Header = () => {
                 </span>
               </Link>
             ))}
+            <Link href="/portal/login">
+              <Button variant="outline" className="border-[#2CA58D] text-[#2CA58D] hover:bg-[#2CA58D] hover:text-white transition-colors duration-200">
+                Client Portal
+              </Button>
+            </Link>
             {!isActive("/") && (
               <Link href="/?proposal=true">
                 <Button className="bg-[#2CA58D] text-white hover:bg-[#249677] transition-colors duration-200">
@@ -84,6 +89,15 @@ const Header = () => {
                 </span>
               </Link>
             ))}
+            <Link href="/portal/login">
+              <Button 
+                variant="outline" 
+                className="w-full mt-2 border-[#2CA58D] text-[#2CA58D] hover:bg-[#2CA58D] hover:text-white"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Client Portal
+              </Button>
+            </Link>
             {!isActive("/") && (
               <Link href="/?proposal=true">
                 <Button 

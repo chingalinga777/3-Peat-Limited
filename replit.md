@@ -4,6 +4,16 @@
 
 This is a modern, full-stack web application for 3 Peat Limited, an AI consultancy specializing in making Small and Medium Enterprises (SMEs) "AI-Ready". The application is built with React/TypeScript on the frontend, Express.js on the backend, and uses PostgreSQL with Drizzle ORM for data management.
 
+## Recent Changes (January 21, 2025)
+
+✓ Created comprehensive Client Portal system with React-based architecture
+✓ Added secure authentication with session management and automatic expiration
+✓ Implemented protected dashboard displaying client-specific resources and documents
+✓ Added portal login link to main site navigation (desktop and mobile)
+✓ Created dedicated database schema for portal clients, resources, and sessions
+✓ Configured separate portal routing that bypasses main site header/footer for clean portal UX
+→ Ready for deployment and client testing with demo credentials (username: demo, password: password123)
+
 ## System Architecture
 
 ### Frontend Architecture
@@ -43,6 +53,8 @@ This is a modern, full-stack web application for 3 Peat Limited, an AI consultan
 - **Privacy**: Privacy policy and data handling information
 - **AI Readiness**: Interactive quiz to assess AI readiness with lead capture
 - **AI ROI Calculator**: Multi-step calculator to estimate ROI from AI implementation with lead capture
+- **Client Portal Login**: Secure authentication for client access
+- **Client Portal Dashboard**: Protected resource access for authenticated clients
 
 ### Shared Components
 - **Header**: Sticky navigation with responsive mobile menu
@@ -54,6 +66,9 @@ This is a modern, full-stack web application for 3 Peat Limited, an AI consultan
 - **contact_inquiries**: Contact form submissions with service tracking
 - **newsletter_subscriptions**: Email subscription management
 - **quiz_results**: AI readiness quiz results with lead capture and scoring
+- **portal_clients**: Client portal user accounts with authentication credentials
+- **portal_resources**: Client-specific resources and documents
+- **portal_sessions**: Session management for client portal authentication
 
 ## Data Flow
 
@@ -79,6 +94,15 @@ This is a modern, full-stack web application for 3 Peat Limited, an AI consultan
 4. Quiz results and lead data sent to `/api/quiz-result` endpoint
 5. Backend validates and stores comprehensive quiz results
 6. Personalized results displayed with action recommendations
+
+### Client Portal Flow
+1. Client accesses portal login via `/portal/login` route or header navigation
+2. Credentials validated against `portal_clients` table via `/api/portal/login`
+3. Session created with unique ID and expiration timestamp
+4. Client redirected to `/portal` dashboard with session stored locally
+5. Dashboard fetches client data and resources via `/api/portal/data`
+6. Resources displayed with secure links for document access
+7. Session management handles automatic logout and expired session cleanup
 
 ## External Dependencies
 
