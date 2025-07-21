@@ -251,6 +251,160 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Admin authentication endpoint
+  app.post("/api/admin/auth", async (req, res) => {
+    try {
+      const { password } = req.body;
+      
+      // Simple hardcoded password check for initial version
+      const ADMIN_PASSWORD = "admin123!";
+      
+      if (password === ADMIN_PASSWORD) {
+        res.json({ success: true });
+      } else {
+        res.status(401).json({ error: "Invalid admin password" });
+      }
+    } catch (error) {
+      console.error('Admin auth error:', error);
+      res.status(500).json({ error: "Authentication failed" });
+    }
+  });
+
+  // Get all clients (admin only)
+  app.get("/api/admin/clients", async (req, res) => {
+    try {
+      const clients = await storage.getAllPortalClients();
+      res.json(clients);
+    } catch (error) {
+      console.error('Get clients error:', error);
+      res.status(500).json({ error: "Failed to fetch clients" });
+    }
+  });
+
+  // Get resources for a specific client (admin only)
+  app.get("/api/admin/clients/:clientId/resources", async (req, res) => {
+    try {
+      const clientId = parseInt(req.params.clientId);
+      const resources = await storage.getPortalResourcesByClientId(clientId);
+      res.json(resources);
+    } catch (error) {
+      console.error('Get client resources error:', error);
+      res.status(500).json({ error: "Failed to fetch client resources" });
+    }
+  });
+
+  // Create new client (admin only)
+  app.post("/api/admin/clients", async (req, res) => {
+    try {
+      const { username, password, client_name, logo_url, resources } = req.body;
+      
+      if (!username || !password || !client_name) {
+        return res.status(400).json({ error: "Username, password, and client name are required" });
+      }
+
+      // Check if username already exists
+      const existingClient = await storage.getPortalClientByUsername(username);
+      if (existingClient) {
+        return res.status(409).json({ error: "Username already exists" });
+      }
+
+      // Create client
+      const client = await storage.createPortalClient({
+        username,
+        password,
+        clientName: client_name,
+        logoUrl: logo_url || null
+      });
+
+      // Create resources if provided
+      if (resources && Array.isArray(resources)) {
+        for (const resource of resources) {
+          if (resource.title && resource.url) {
+            await storage.createPortalResource({
+              clientId: client.id,
+              title: resource.title,
+              url: resource.url,
+              description: resource.description || null
+            });
+          }
+        }
+      }
+
+      res.json({ success: true, client });
+    } catch (error) {
+      console.error('Create client error:', error);
+      res.status(500).json({ error: "Failed to create client" });
+    }
+  });
+
+  // Update client (admin only)
+  app.put("/api/admin/clients/:clientId", async (req, res) => {
+    try {
+      const clientId = parseInt(req.params.clientId);
+      const { username, password, client_name, logo_url, resources } = req.body;
+      
+      if (!username || !client_name) {
+        return res.status(400).json({ error: "Username and client name are required" });
+      }
+
+      // Update client
+      const updateData: any = {
+        username,
+        clientName: client_name,
+        logoUrl: logo_url || null
+      };
+      
+      // Only update password if provided
+      if (password && password.trim() !== '') {
+        updateData.password = password;
+      }
+
+      await storage.updatePortalClient(clientId, updateData);
+
+      // Delete existing resources and create new ones
+      await storage.deletePortalResourcesByClientId(clientId);
+      
+      if (resources && Array.isArray(resources)) {
+        for (const resource of resources) {
+          if (resource.title && resource.url) {
+            await storage.createPortalResource({
+              clientId,
+              title: resource.title,
+              url: resource.url,
+              description: resource.description || null
+            });
+          }
+        }
+      }
+
+      res.json({ success: true });
+    } catch (error) {
+      console.error('Update client error:', error);
+      res.status(500).json({ error: "Failed to update client" });
+    }
+  });
+
+  // Delete client (admin only)
+  app.delete("/api/admin/clients/:clientId", async (req, res) => {
+    try {
+      const clientId = parseInt(req.params.clientId);
+      
+      // Delete client resources first
+      await storage.deletePortalResourcesByClientId(clientId);
+      
+      // Delete client sessions
+      await storage.deletePortalSessionsByClientId(clientId);
+      
+      // Delete client
+      await storage.deletePortalClient(clientId);
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error('Delete client error:', error);
+      res.status(500).json({ error: "Failed to delete client" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

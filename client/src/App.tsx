@@ -13,6 +13,7 @@ import AIReadiness from "@/pages/AI-Readiness";
 import AIROICalculator from "@/pages/AI-ROI-Calculator";
 import PortalLogin from "@/pages/PortalLogin";
 import PortalDashboard from "@/pages/PortalDashboard";
+import AdminPanel from "@/pages/AdminPanel";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { useEffect } from "react";
@@ -28,6 +29,7 @@ function Router() {
       {/* Portal routes without main site header/footer */}
       <Route path="/portal/login" component={PortalLogin} />
       <Route path="/portal" component={PortalDashboard} />
+      <Route path="/admin" component={AdminPanel} />
       
       {/* Main site routes with header/footer */}
       <Route>

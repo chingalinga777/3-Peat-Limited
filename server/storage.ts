@@ -21,15 +21,20 @@ export interface IStorage {
   getPortalClient(id: number): Promise<PortalClient | undefined>;
   getPortalClientByUsername(username: string): Promise<PortalClient | undefined>;
   createPortalClient(client: InsertPortalClient): Promise<PortalClient>;
+  getAllPortalClients(): Promise<PortalClient[]>;
+  updatePortalClient(id: number, updates: Partial<PortalClient>): Promise<void>;
+  deletePortalClient(id: number): Promise<void>;
   
   // Portal resource methods
   createPortalResource(resource: InsertPortalResource): Promise<PortalResource>;
   getPortalResourcesByClientId(clientId: number): Promise<PortalResource[]>;
+  deletePortalResourcesByClientId(clientId: number): Promise<void>;
   
   // Portal session methods
   createPortalSession(session: InsertPortalSession): Promise<PortalSession>;
   getPortalSession(sessionId: string): Promise<PortalSession | undefined>;
   deletePortalSession(sessionId: string): Promise<void>;
+  deletePortalSessionsByClientId(clientId: number): Promise<void>;
   cleanExpiredSessions(): Promise<void>;
 }
 
@@ -236,6 +241,40 @@ export class MemStorage implements IStorage {
 
   async deletePortalSession(sessionId: string): Promise<void> {
     this.portalSessions.delete(sessionId);
+  }
+
+  async getAllPortalClients(): Promise<PortalClient[]> {
+    return Array.from(this.portalClients.values());
+  }
+
+  async updatePortalClient(id: number, updates: Partial<PortalClient>): Promise<void> {
+    const client = this.portalClients.get(id);
+    if (!client) {
+      throw new Error(`Portal client with id ${id} not found`);
+    }
+    
+    const updatedClient = { ...client, ...updates };
+    this.portalClients.set(id, updatedClient);
+  }
+
+  async deletePortalClient(id: number): Promise<void> {
+    this.portalClients.delete(id);
+  }
+
+  async deletePortalResourcesByClientId(clientId: number): Promise<void> {
+    for (const [id, resource] of Array.from(this.portalResources.entries())) {
+      if (resource.clientId === clientId) {
+        this.portalResources.delete(id);
+      }
+    }
+  }
+
+  async deletePortalSessionsByClientId(clientId: number): Promise<void> {
+    for (const [sessionId, session] of Array.from(this.portalSessions.entries())) {
+      if (session.clientId === clientId) {
+        this.portalSessions.delete(sessionId);
+      }
+    }
   }
 
   async cleanExpiredSessions(): Promise<void> {

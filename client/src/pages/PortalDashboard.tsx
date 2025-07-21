@@ -3,7 +3,7 @@ import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Loader2, ExternalLink, LogOut, AlertTriangle, FileText, Download } from "lucide-react";
+import { Loader2, ExternalLink, LogOut, AlertTriangle, FileText, Download, Shield } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 
 interface PortalResource {
@@ -231,14 +231,24 @@ export default function PortalDashboard() {
                 <p className="text-blue-100">Access your dedicated resources below</p>
               </div>
             </div>
-            <Button 
-              variant="outline" 
-              onClick={handleLogout}
-              className="bg-white/10 border-white/30 text-white hover:bg-white/20"
-            >
-              <LogOut className="h-4 w-4 mr-2" />
-              Logout
-            </Button>
+            <div className="flex space-x-3">
+              <Button 
+                variant="outline" 
+                onClick={() => setLocation('/admin')}
+                className="bg-white/10 border-white/30 text-white hover:bg-white/20"
+              >
+                <Shield className="h-4 w-4 mr-2" />
+                Admin
+              </Button>
+              <Button 
+                variant="outline" 
+                onClick={handleLogout}
+                className="bg-white/10 border-white/30 text-white hover:bg-white/20"
+              >
+                <LogOut className="h-4 w-4 mr-2" />
+                Logout
+              </Button>
+            </div>
           </div>
         </div>
       </header>
